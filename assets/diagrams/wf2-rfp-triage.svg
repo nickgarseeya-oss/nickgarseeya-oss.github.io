@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" width="760" height="235" role="img" aria-labelledby="t2r d2r">
+  <title id="t2r">Public-sector RFP and security questionnaire triage workflow</title>
+  <desc id="d2r">A synthetic RFP item and an approved fact sheet with numbered sections are combined with a manager-editable prompt template and sent to a local Qwen 3.5 9B model on the laptop. The model returns structured JSON with a status, a draft response, section citations, an SME owner, and a review note. A code guardrail rejects any answered item without a valid citation. Confirmed items become cited drafts for proposal sign-off; unconfirmed or near-miss items go to a Security, Legal, or Product review queue.</desc>
+  <defs>
+    <marker id="ar2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .hw{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff}
+    .sw{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#D8EEF0}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.06em}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+  </style>
+
+  <text x="16" y="22" class="lbl">100% SYNTHETIC RFP ITEMS · FICTIONAL PRODUCT · NO CUSTOMER DATA</text>
+
+  <!-- laptop boundary -->
+  <rect x="160" y="38" width="420" height="140" rx="12" fill="#F4F6F9" stroke="#0E7C86" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="370" y="54" text-anchor="middle" class="s" font-weight="600" fill="#0E7C86">On the laptop: nothing leaves the device · $0 cloud cost</text>
+
+  <rect x="16" y="78" width="124" height="80" rx="10" class="box"/>
+  <text x="78" y="104" text-anchor="middle" class="h">RFP item</text>
+  <text x="78" y="123" text-anchor="middle" class="s">security, SLA, a11y</text>
+  <text x="78" y="138" text-anchor="middle" class="s">15 synthetic tests</text>
+
+  <rect x="176" y="70" width="120" height="96" rx="10" class="box"/>
+  <text x="236" y="94" text-anchor="middle" class="h">Fact sheet</text>
+  <text x="236" y="110" text-anchor="middle" class="s">SEC-01 to SEC-10</text>
+  <text x="236" y="130" text-anchor="middle" class="h">+ rules</text>
+  <text x="236" y="146" text-anchor="middle" class="s">plain text, owned by</text>
+  <text x="236" y="159" text-anchor="middle" class="s">proposal ops</text>
+
+  <rect x="316" y="78" width="112" height="80" rx="10" fill="#0B1F3A"/>
+  <text x="372" y="104" text-anchor="middle" class="hw">Local model</text>
+  <text x="372" y="123" text-anchor="middle" class="sw">Qwen 3.5 9B</text>
+  <text x="372" y="138" text-anchor="middle" class="sw">LM Studio</text>
+
+  <rect x="448" y="78" width="120" height="80" rx="10" class="box"/>
+  <text x="508" y="100" text-anchor="middle" class="h">Structured JSON</text>
+  <text x="508" y="118" text-anchor="middle" class="s">status · draft</text>
+  <text x="508" y="132" text-anchor="middle" class="s">citations · SME owner</text>
+  <text x="508" y="146" text-anchor="middle" class="s">review note</text>
+
+  <path d="M140,118 L174,118" class="ln" marker-end="url(#ar2r)"/>
+  <path d="M296,118 L314,118" class="ln" marker-end="url(#ar2r)"/>
+  <path d="M428,118 L446,118" class="ln" marker-end="url(#ar2r)"/>
+
+  <!-- routing -->
+  <path d="M568,104 L608,104 L608,90 L614,90" class="ln" marker-end="url(#ar2r)"/>
+  <rect x="616" y="62" width="128" height="56" rx="9" fill="#E8F5EC" stroke="#1E8E3E" stroke-width="1.4"/>
+  <text x="680" y="84" text-anchor="middle" class="h">ANSWERED</text>
+  <text x="680" y="101" text-anchor="middle" class="s">cited draft · sign-off</text>
+
+  <path d="M568,132 L608,132 L608,150 L614,150" class="ln" stroke="#8A5A00" marker-end="url(#ar2r)"/>
+  <rect x="616" y="126" width="128" height="56" rx="9" fill="#FFF6E0" stroke="#8A5A00" stroke-width="1.4"/>
+  <text x="680" y="148" text-anchor="middle" class="h" fill="#8A5A00">NEEDS SME REVIEW</text>
+  <text x="680" y="165" text-anchor="middle" class="s">Security · Legal · Product</text>
+
+  <text x="16" y="204" class="s" font-weight="600" fill="#0E7C86">Guardrails:</text>
+  <text x="16" y="220" class="s">a similar fact is not the same fact · no answer without a valid citation · a proposal lead signs off before anything is submitted</text>
+</svg>

@@ -115,6 +115,11 @@ section.block.alt { background: var(--bg); }
 .value-card:nth-child(4) { border-top-color: var(--green); }
 .value-card h3 { margin: 0 0 8px; font-size: 16px; color: var(--navy); }
 .value-card p { margin: 0; font-size: 14px; color: var(--muted); }
+.values-grid.five { grid-template-columns: repeat(5, 1fr); }
+.value-card:nth-child(5) { border-top-color: var(--teal-dark); }
+.role-card { display: flex; flex-direction: column; gap: 8px; }
+.role-card p { flex: 1; }
+.role-ref { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-dark); }
 
 /* ---------- workflow ---------- */
 .workflow { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 34px; margin-bottom: 28px; }
@@ -236,6 +241,11 @@ input:focus { border-color: var(--teal); outline: 2px solid rgba(14, 124, 134, .
 .result-card b { display: block; font-size: 26px; letter-spacing: -.02em; line-height: 1.15; }
 .result-card span { display: block; font-size: 13px; color: #C6D1DF; margin-top: 6px; }
 .calc-method { margin: 16px 0 0; font-size: 12.5px; color: var(--muted); }
+table.calc-table.with-spend { min-width: 1120px; }
+.calc-table.with-spend td:first-child { min-width: 112px; }
+.calc-table.with-spend td:nth-child(2) { min-width: 230px; }
+.calc-table select { width: 100%; min-width: 108px; padding: 8px 6px; border: 1px solid var(--line); border-radius: 8px; font: inherit; color: var(--ink); background: #fff; }
+.calc-embed { margin-top: 20px; }
 
 /* ---------- footer ---------- */
 .site-footer { background: var(--navy); color: #C6D1DF; padding: 48px 0; font-size: 14px; }
@@ -314,7 +324,7 @@ section.block.tight { padding-top: 36px; }
   .hero-grid, .footer-grid { grid-template-columns: 1fr; }
   .project-grid, .tool-grid { grid-template-columns: 1fr 1fr; }
   .principles { grid-template-columns: 1fr 1fr; }
-  .values-grid { grid-template-columns: 1fr 1fr; }
+  .values-grid, .values-grid.five { grid-template-columns: 1fr 1fr; }
   .matrix { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi:nth-child(odd):last-child { grid-column: span 2; }
@@ -327,7 +337,7 @@ section.block.tight { padding-top: 36px; }
   section.block { padding: 56px 0; }
 }
 @media (max-width: 520px) {
-  .values-grid, .hero-stats, .kpi-grid, .project-grid, .tool-grid, .principles, .pager { grid-template-columns: 1fr; }
+  .values-grid, .values-grid.five, .hero-stats, .kpi-grid, .project-grid, .tool-grid, .principles, .pager { grid-template-columns: 1fr; }
   .stat.wide, .kpi:nth-child(odd):last-child { grid-column: auto; }
   .brand span { display: none; }
 }
@@ -363,6 +373,7 @@ section.block.tight { padding-top: 36px; }
   .matrix { grid-template-columns: repeat(3, 1fr); }
   .hero-stats { grid-template-columns: repeat(5, 1fr); }
   .values-grid { grid-template-columns: repeat(4, 1fr); }
+  .values-grid.five { grid-template-columns: repeat(5, 1fr); }
   .stat.wide { grid-column: auto; }
   .checks { columns: 2; }
   details.prompt summary .chev { display: none; }

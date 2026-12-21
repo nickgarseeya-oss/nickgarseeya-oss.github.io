@@ -19,6 +19,8 @@
   const AUD = AUD_KEY ? P.audiences[AUD_KEY] : null;
   const ORDER = (AUD && AUD.projectOrder) || P.projectOrder;
   const STATS = (AUD && AUD.stats) || P.stats;
+  const VARIANTS = (AUD && AUD.variants) || P.variantOrder;
+  const CSV_TEMPLATE = (AUD && AUD.csvTemplate) || P.links.csvTemplate;
 
   const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ESC[c]);
@@ -28,6 +30,10 @@
   const generalLink = (page, hash) => ROOT + (page || "") + (hash || "");
   const telHref = (p) => "tel:+1" + p.replace(/\D/g, "");
 
+  function proj(id) {
+    const o = AUD && AUD.overrides && AUD.overrides[id];
+    return o ? Object.assign({}, P.projects[id], o) : P.projects[id];
+  }
   function projectTitle(p) {
     return (AUD && AUD.titles && AUD.titles[p.id]) || p.title;
   }
@@ -100,7 +106,7 @@
           <h3>Data &amp; honesty notes</h3>
           <ul>
             <li>No employer, client, or proprietary data appears anywhere in this portfolio.</li>
-            <li>${ORDER.includes("intakeTriage") ? "The intake triage test set, enablement kit, playbook," : "The enablement kit, playbook,"} and calculator defaults use 100% synthetic sample data.</li>
+            <li>${ORDER.includes("intakeTriage") ? "The intake triage test set, enablement kit, playbook," : ORDER.includes("rfpTriage") ? "The RFP triage fact sheet and test questions, enablement kit, playbook," : "The enablement kit, playbook,"} and calculator defaults use 100% synthetic sample data.</li>
             <li>All metrics come from my own builds and logs.${ORDER.includes("multiAgent") ? " The 40+ hours/week figure is my own estimate, not a timed study." : ""} Response times were measured on a standard laptop CPU, not enterprise hardware.</li>
           </ul>
         </div>
@@ -119,7 +125,7 @@
   function projectCards(showFit) {
     return `<div class="project-grid">${ORDER
       .map((id) => {
-        const p = P.projects[id];
+        const p = proj(id);
         return `<a class="project-card" href="${link("work/" + p.slug + "/")}">
           <div class="pc-thumb"><img src="${asset(p.diagram)}" alt="" loading="lazy"></div>
           <div class="pc-body">
@@ -135,23 +141,29 @@
   }
 
   function toolkitCards() {
+    const t = Object.assign({
+      playbook: "A Green/Yellow/Red When-to-Use-AI checklist, human-verification rules, and 5 copy-paste prompts with owners.",
+      calculator: "Enter baseline and post-AI minutes, rework, and adoption to see hours and FTE capacity absorbed per quarter.",
+      csvTitle: "ROI &amp; Adoption Tracker (CSV)",
+      csv: "A departmental KPI tracker with built-in formulas for Excel or Google Sheets."
+    }, AUD && AUD.toolkit);
     return `<div class="tool-grid">
       <a class="tool-card" href="${link("toolkit/playbook/")}">
         <span class="tool-icon" aria-hidden="true">&#9776;</span>
         <h3>Manager Enablement Playbook</h3>
-        <p>A Green/Yellow/Red When-to-Use-AI checklist, human-verification rules, and 5 copy-paste prompts with owners.</p>
+        <p>${esc(t.playbook)}</p>
         <span class="pc-more">Open the playbook &rarr;</span>
       </a>
       <a class="tool-card" href="${link("toolkit/roi-calculator/")}">
         <span class="tool-icon" aria-hidden="true">&#8721;</span>
         <h3>Baseline-to-ROI Calculator</h3>
-        <p>Enter baseline and post-AI minutes, rework, and adoption to see hours and FTE capacity absorbed per quarter.</p>
+        <p>${esc(t.calculator)}</p>
         <span class="pc-more">Try the calculator &rarr;</span>
       </a>
-      <a class="tool-card" href="${asset(P.links.csvTemplate)}" download>
+      <a class="tool-card" href="${asset(CSV_TEMPLATE)}" download>
         <span class="tool-icon" aria-hidden="true">&#8681;</span>
-        <h3>ROI &amp; Adoption Tracker (CSV)</h3>
-        <p>A departmental KPI tracker with built-in formulas for Excel or Google Sheets.</p>
+        <h3>${t.csvTitle}</h3>
+        <p>${esc(t.csv)}</p>
         <span class="pc-more">Download the template &darr;</span>
       </a>
     </div>`;
@@ -282,11 +294,11 @@
 
   function pageProject() {
     const id = body.dataset.project;
-    const p = P.projects[id];
+    const p = proj(id);
     const order = ORDER.includes(id) ? ORDER : Object.keys(P.projects);
     const i = order.indexOf(id);
-    const prev = P.projects[order[(i - 1 + order.length) % order.length]];
-    const next = P.projects[order[(i + 1) % order.length]];
+    const prev = proj(order[(i - 1 + order.length) % order.length]);
+    const next = proj(order[(i + 1) % order.length]);
     document.title = `${projectTitle(p)} | ${P.person.name}`;
     $("#main").innerHTML = `
       <section class="page-hero"><div class="container">
@@ -308,7 +320,7 @@
   function variantToggle(active) {
     return `<div class="variant" role="group" aria-label="Example industry">
       <span>Examples for:</span>
-      ${P.variantOrder.map((v) => `<button type="button" data-variant="${v}" aria-pressed="${v === active}">${esc(P.playbook[v].label)}</button>`).join("")}
+      ${VARIANTS.map((v) => `<button type="button" data-variant="${v}" aria-pressed="${v === active}">${esc(P.playbook[v].label)}</button>`).join("")}
     </div>`;
   }
 
@@ -396,11 +408,25 @@
     { key: "afterRework", label: "Post-AI rework %", step: 0.5 },
     { key: "adoption", label: "Adoption %", step: 1 }
   ];
+  // Example sets whose rows carry a "spend" value also track department, model route, and monthly AI spend.
+  const SPEND_LEAD = [{ key: "dept", label: "Department", type: "text" }];
+  const SPEND_TAIL = [
+    { key: "route", label: "Model route", type: "select", options: ["Local", "Fast cloud", "Frontier"] },
+    { key: "spend", label: "AI spend / month ($)", step: 1 }
+  ];
+  const CSV_LABELS = {
+    dept: "Department", task: "Workflow / Task", perMonth: "Tasks per Month", baseMin: "Baseline Min per Task",
+    afterMin: "Post-AI Min per Task", baseRework: "Baseline Rework Rate (%)", afterRework: "Post-AI Rework Rate (%)",
+    adoption: "Adoption Rate (%)", route: "Model Route", spend: "Monthly AI Spend ($)"
+  };
   let rows = [];
   let settings = {};
   let calcVariant = "general";
+  let fields = FIELDS;
+  let withSpend = false;
   const num = (v) => (Number.isFinite(+v) ? +v : 0);
   const fmt = (n, d = 1) => n.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+  const money = (n, d = 0) => (n < 0 ? "−$" : "$") + fmt(Math.abs(n), d);
 
   function rowSaved(r) {
     const b = num(r.baseMin) * (1 + num(r.baseRework) / 100);
@@ -410,12 +436,52 @@
 
   function resetCalc() {
     rows = P.calculator.rows[calcVariant].map((r) => Object.assign({}, r));
-    settings = { fte: P.calculator.fteHoursPerMonth || 160, rate: P.calculator.hourlyCost || 0 };
+    withSpend = rows.some((r) => "spend" in r);
+    fields = withSpend ? SPEND_LEAD.concat(FIELDS, SPEND_TAIL) : FIELDS;
+    const d = (P.calculator.defaults && P.calculator.defaults[calcVariant]) || {};
+    settings = { fte: d.fte || P.calculator.fteHoursPerMonth || 160, rate: d.rate != null ? d.rate : P.calculator.hourlyCost || 0 };
+  }
+
+  function blankRow() {
+    const r = { task: "New task", perMonth: 0, baseMin: 0, afterMin: 0, baseRework: 0, afterRework: 0, adoption: 0 };
+    return withSpend ? Object.assign({ dept: "" }, r, { route: "Local", spend: 0 }) : r;
+  }
+
+  function calcMarkup() {
+    return `<div class="calc">
+          <div class="calc-global">
+            <label>FTE hours / month <input type="number" min="1" step="1" id="calc-fte"></label>
+            <label>Loaded hourly cost, optional ($) <input type="number" min="0" step="1" id="calc-rate"></label>
+          </div>
+          <div class="calc-table-wrap"><table class="calc-table">
+            <thead id="calc-head"></thead>
+            <tbody id="calc-body"></tbody>
+          </table></div>
+          <div class="calc-actions">
+            <button class="btn ghost small" type="button" id="calc-add">+ Add task</button>
+            <button class="btn ghost small" type="button" id="calc-reset">Reset to synthetic example</button>
+            <button class="btn primary small" type="button" id="calc-export">Download my numbers (CSV)</button>
+            <a class="btn ghost small" href="${asset(CSV_TEMPLATE)}" download>Download blank tracker template (CSV)</a>
+          </div>
+          <div class="calc-results" id="calc-results" aria-live="polite"></div>
+          <p class="calc-method" id="calc-method"></p>
+        </div>`;
+  }
+
+  function initCalc(variant) {
+    calcVariant = variant;
+    resetCalc();
+    $("#calc-add").addEventListener("click", () => { rows.push(blankRow()); drawRows(); });
+    $("#calc-reset").addEventListener("click", () => { resetCalc(); syncSettings(); drawRows(); });
+    $("#calc-export").addEventListener("click", exportCsv);
+    $("#calc-fte").addEventListener("input", (e) => { settings.fte = num(e.target.value) || 160; drawResults(); });
+    $("#calc-rate").addEventListener("input", (e) => { settings.rate = num(e.target.value); drawResults(); });
+    syncSettings();
+    drawRows();
   }
 
   function pageCalculator() {
-    calcVariant = currentVariant();
-    resetCalc();
+    const variant = currentVariant();
     $("#main").innerHTML = `
       <section class="page-hero"><div class="container">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="${link("")}">Home</a> / <a href="${link("", "#toolkit")}">Toolkit</a> / <span>ROI Calculator</span></nav>
@@ -423,43 +489,18 @@
         <p class="lede">Enter a team's baseline minutes per task, post-AI minutes, rework rates, and adoption to see monthly hours saved and the
         quarterly capacity absorbed without adding headcount. Everything runs in your browser, with no backend and no data sent anywhere.</p>
         <span class="badge-synthetic">Pre-filled with synthetic example inputs. These are not measured results; replace them with your team's baseline.</span>
-        ${variantToggle(calcVariant)}
+        ${variantToggle(variant)}
       </div></section>
       <section class="block alt tight"><div class="container">
-        <div class="calc">
-          <div class="calc-global">
-            <label>FTE hours / month <input type="number" min="1" step="1" id="calc-fte"></label>
-            <label>Loaded hourly cost, optional ($) <input type="number" min="0" step="1" id="calc-rate"></label>
-          </div>
-          <div class="calc-table-wrap"><table class="calc-table">
-            <thead><tr>${FIELDS.map((f) => `<th scope="col">${esc(f.label)}</th>`).join("")}<th scope="col">Hours saved / month</th><th class="no-print"><span class="sr-only">Remove</span></th></tr></thead>
-            <tbody id="calc-body"></tbody>
-          </table></div>
-          <div class="calc-actions">
-            <button class="btn ghost small" type="button" id="calc-add">+ Add task</button>
-            <button class="btn ghost small" type="button" id="calc-reset">Reset to synthetic example</button>
-            <button class="btn primary small" type="button" id="calc-export">Download my numbers (CSV)</button>
-            <a class="btn ghost small" href="${asset(P.links.csvTemplate)}" download>Download blank tracker template (CSV)</a>
-          </div>
-          <div class="calc-results" id="calc-results" aria-live="polite"></div>
-          <p class="calc-method">Method: effective minutes = minutes &times; (1 + rework %). Hours saved per month = tasks &times; adoption % &times;
-          (baseline effective &minus; post-AI effective) &divide; 60. Quarterly = &times; 3. FTE capacity = quarterly hours &divide; (FTE hours/month &times; 3).</p>
-        </div>
+        ${calcMarkup()}
         <div class="next-step"><span>Need the prompts behind these tasks?</span><a class="btn primary" href="${link("toolkit/playbook/")}">Open the playbook &rarr;</a></div>
       </div></section>`;
-
-    $("#calc-add").addEventListener("click", () => { rows.push({ task: "New task", perMonth: 0, baseMin: 0, afterMin: 0, baseRework: 0, afterRework: 0, adoption: 0 }); drawRows(); });
-    $("#calc-reset").addEventListener("click", () => { resetCalc(); syncSettings(); drawRows(); });
-    $("#calc-export").addEventListener("click", exportCsv);
-    $("#calc-fte").addEventListener("input", (e) => { settings.fte = num(e.target.value) || 160; drawResults(); });
-    $("#calc-rate").addEventListener("input", (e) => { settings.rate = num(e.target.value); drawResults(); });
+    initCalc(variant);
     bindVariant((v) => {
       calcVariant = v;
       document.querySelectorAll("[data-variant]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.variant === v));
       resetCalc(); syncSettings(); drawRows();
     });
-    syncSettings();
-    drawRows();
   }
 
   function syncSettings() {
@@ -467,16 +508,28 @@
     $("#calc-rate").value = settings.rate || "";
   }
 
+  function cellInput(f, r, i) {
+    const attrs = `aria-label="${esc(f.label)}" data-i="${i}" data-k="${f.key}"`;
+    if (f.type === "select") {
+      return `<td><select ${attrs}>${f.options.map((o) => `<option${o === r[f.key] ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></td>`;
+    }
+    if (f.type === "text") return `<td><input type="text" ${attrs} value="${esc(r[f.key])}"></td>`;
+    return `<td><input type="number" min="0" step="${f.step}" ${attrs} value="${esc(r[f.key])}"></td>`;
+  }
+
   function drawRows() {
+    document.querySelector(".calc-table").classList.toggle("with-spend", withSpend);
+    $("#calc-head").innerHTML = `<tr>${fields.map((f) => `<th scope="col">${esc(f.label)}</th>`).join("")}<th scope="col">Hours saved / month</th><th class="no-print"><span class="sr-only">Remove</span></th></tr>`;
+    $("#calc-method").innerHTML = "Method: effective minutes = minutes &times; (1 + rework %). Hours saved per month = tasks &times; adoption % &times; " +
+      "(baseline effective &minus; post-AI effective) &divide; 60. Quarterly = &times; 3. FTE capacity = quarterly hours &divide; (FTE hours/month &times; 3)." +
+      (withSpend ? " AI spend per hour saved = monthly AI spend &divide; hours saved. Net value = hours saved &times; loaded hourly cost &minus; AI spend." : "");
     const tb = $("#calc-body");
     tb.innerHTML = rows.map((r, i) => `<tr>
-      ${FIELDS.map((f) => f.type === "text"
-        ? `<td><input type="text" aria-label="${esc(f.label)}" data-i="${i}" data-k="${f.key}" value="${esc(r[f.key])}"></td>`
-        : `<td><input type="number" min="0" step="${f.step}" aria-label="${esc(f.label)}" data-i="${i}" data-k="${f.key}" value="${esc(r[f.key])}"></td>`).join("")}
+      ${fields.map((f) => cellInput(f, r, i)).join("")}
       <td class="saved" id="saved-${i}"></td>
       <td class="no-print"><button class="row-del" type="button" data-del="${i}" aria-label="Remove row">&times;</button></td>
     </tr>`).join("");
-    tb.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", (e) => {
+    tb.querySelectorAll("input, select").forEach((inp) => inp.addEventListener(inp.tagName === "SELECT" ? "change" : "input", (e) => {
       const { i, k } = e.target.dataset;
       rows[+i][k] = e.target.type === "number" ? num(e.target.value) : e.target.value;
       drawResults();
@@ -486,23 +539,26 @@
   }
 
   function totals() {
-    let monthly = 0, tasks = 0, rb = 0, ra = 0, ad = 0;
+    let monthly = 0, tasks = 0, rb = 0, ra = 0, ad = 0, spend = 0, local = 0;
     rows.forEach((r, i) => {
       const s = rowSaved(r);
       monthly += s;
       const t = num(r.perMonth);
       tasks += t; rb += t * num(r.baseRework); ra += t * num(r.afterRework); ad += t * num(r.adoption);
+      spend += num(r.spend);
+      if (r.route === "Local") local += 1;
       const cell = document.getElementById("saved-" + i);
       if (cell) cell.textContent = fmt(s);
     });
     const quarterly = monthly * 3;
     return {
-      monthly, quarterly,
+      monthly, quarterly, spend, local,
       fte: quarterly / (settings.fte * 3),
       reworkB: tasks ? rb / tasks : 0,
       reworkA: tasks ? ra / tasks : 0,
       adoption: tasks ? ad / tasks : 0,
-      value: settings.rate > 0 ? quarterly * settings.rate : null
+      value: settings.rate > 0 ? quarterly * settings.rate : null,
+      perHour: monthly > 0 ? spend / monthly : null
     };
   }
 
@@ -514,7 +570,12 @@
       { v: fmt(t.fte, 2), l: "FTE capacity absorbed per quarter, without adding headcount" },
       { v: `${fmt(t.reworkB)}% → ${fmt(t.reworkA)}%`, l: `task-weighted rework rate · adoption ${fmt(t.adoption, 0)}%` }
     ];
-    if (t.value !== null) cards.push({ v: "$" + fmt(t.value, 0), l: "quarterly capacity value at the loaded hourly cost" });
+    if (withSpend) {
+      cards.push({ v: money(t.spend), l: "AI spend per month (tokens, hosting, and licenses)" + (t.perHour !== null ? ` · ${money(t.perHour, 2)} per hour saved` : "") });
+      cards.push({ v: `${t.local} of ${rows.length}`, l: "workflows routed to local models; frontier models reserved for synthesis and complex reasoning" });
+    }
+    if (t.value !== null) cards.push({ v: money(t.value), l: "quarterly capacity value at the loaded hourly cost" });
+    if (withSpend && t.value !== null) cards.push({ v: money(t.value - t.spend * 3), l: "net quarterly value after AI spend" });
     $("#calc-results").innerHTML = cards.map((c) => `<div class="result-card"><b>${esc(c.v)}</b><span>${esc(c.l)}</span></div>`).join("");
   }
 
@@ -524,20 +585,23 @@
   }
 
   function exportCsv() {
-    const header = ["Workflow / Task", "Tasks per Month", "Baseline Min per Task", "Post-AI Min per Task", "Baseline Rework Rate (%)",
-      "Post-AI Rework Rate (%)", "Adoption Rate (%)", "Hours Saved per Month", "Quarterly Hours Absorbed", "FTE Capacity Absorbed per Quarter"];
+    const header = fields.map((f) => CSV_LABELS[f.key]).concat(["Hours Saved per Month", "Quarterly Hours Absorbed", "FTE Capacity Absorbed per Quarter"]);
+    if (withSpend) header.push("AI Spend per Hour Saved ($)", "Net Monthly Value After AI Spend ($)");
     const lines = [header.map(csvCell).join(",")];
     rows.forEach((r) => {
       const m = rowSaved(r);
-      lines.push([r.task, r.perMonth, r.baseMin, r.afterMin, r.baseRework, r.afterRework, r.adoption,
-        m.toFixed(1), (m * 3).toFixed(1), ((m * 3) / (settings.fte * 3)).toFixed(3)].map(csvCell).join(","));
+      const line = fields.map((f) => r[f.key]).concat([m.toFixed(1), (m * 3).toFixed(1), ((m * 3) / (settings.fte * 3)).toFixed(3)]);
+      if (withSpend) line.push(m > 0 ? (num(r.spend) / m).toFixed(2) : "", settings.rate > 0 ? (m * settings.rate - num(r.spend)).toFixed(0) : "");
+      lines.push(line.map(csvCell).join(","));
     });
     const t = totals();
-    lines.push(["TOTAL", "", "", "", t.reworkB.toFixed(1), t.reworkA.toFixed(1), t.adoption.toFixed(0),
-      t.monthly.toFixed(1), t.quarterly.toFixed(1), t.fte.toFixed(3)].map(csvCell).join(","));
+    const totalCells = { baseRework: t.reworkB.toFixed(1), afterRework: t.reworkA.toFixed(1), adoption: t.adoption.toFixed(0), spend: t.spend.toFixed(0) };
+    const total = fields.map((f, i) => (i === 0 ? "TOTAL" : totalCells[f.key] || "")).concat([t.monthly.toFixed(1), t.quarterly.toFixed(1), t.fte.toFixed(3)]);
+    if (withSpend) total.push(t.perHour !== null ? t.perHour.toFixed(2) : "", t.value !== null ? (t.value / 3 - t.spend).toFixed(0) : "");
+    lines.push(total.map(csvCell).join(","));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
-    a.download = "ai-roi-adoption-tracker.csv";
+    a.download = withSpend ? "ai-spend-roi-tracker.csv" : "ai-roi-adoption-tracker.csv";
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
@@ -549,6 +613,28 @@
     const a = AUD;
     const p = P.person;
     document.title = `${p.name} | AI Enablement Portfolio for ${a.company}`;
+    const sections = [
+      (alt) => `<section class="block${alt}"><div class="container">
+        ${sectionHead("Why " + esc(a.company), a.valuesHeading || "Built around accuracy, confidentiality, and people.", esc(a.valuesIntro))}
+        <div class="values-grid${a.values.length === 5 ? " five" : ""}">${a.values.map((v) => `<div class="value-card"><h3>${esc(v.name)}</h3><p>${esc(v.text)}</p></div>`).join("")}</div>
+      </div></section>`,
+      a.roleMap && ((alt) => roleMapBlock(a.roleMap, alt)),
+      (alt) => `<section class="block${alt}" id="projects"><div class="container">
+        ${sectionHead("The workflows", "Three AI workflows, mapped to the role.",
+          "Each case study covers the problem, the tools used, what I built (including governance and how a nontechnical manager maintains it), and the measured result. Click through for the full detail.")}
+        ${projectCards(true)}
+      </div></section>`,
+      a.principles && ((alt) => principlesBlock(a.principles, alt)),
+      a.calculator && ((alt) => `<section class="block${alt}" id="calculator"><div class="container">
+        ${sectionHead(a.calculator.eyebrow, a.calculator.title, esc(a.calculator.text))}
+        <span class="badge-synthetic">Pre-filled with synthetic example inputs. These are not measured results; replace them with your team's baseline.</span>
+        <div class="calc-embed">${calcMarkup()}</div>
+      </div></section>`),
+      (alt) => `<section class="block${alt}"><div class="container">
+        ${sectionHead("Toolkit", a.toolkitHeading || "The enablement kit, with litigation-support examples.")}
+        ${toolkitCards()}
+      </div></section>`
+    ].filter(Boolean);
     $("#main").innerHTML = `
       <section class="hero"><div class="container hero-grid">
         <div>
@@ -567,23 +653,24 @@
         ${statsBlock()}
       </div></section>
 
-      <section class="block"><div class="container">
-        ${sectionHead("Why " + esc(a.company), "Built around accuracy, confidentiality, and people.", esc(a.valuesIntro))}
-        <div class="values-grid">${a.values.map((v) => `<div class="value-card"><h3>${esc(v.name)}</h3><p>${esc(v.text)}</p></div>`).join("")}</div>
-      </div></section>
-
-      <section class="block alt" id="projects"><div class="container">
-        ${sectionHead("The workflows", "Three AI workflows, mapped to the role.",
-          "Each case study covers the problem, the tools used, what I built (including governance and how a nontechnical manager maintains it), and the measured result. Click through for the full detail.")}
-        ${projectCards(true)}
-      </div></section>
-
-      <section class="block"><div class="container">
-        ${sectionHead("Toolkit", "The enablement kit, with litigation-support examples.")}
-        ${toolkitCards()}
-      </div></section>
+      ${sections.map((section, i) => section(i % 2 ? " alt" : "")).join("")}
 
       ${contactCta(`I'd welcome a conversation about the ${esc(a.role)} role.`)}`;
+    if (a.calculator) initCalc(a.variant);
+  }
+
+  function roleMapBlock(m, alt) {
+    return `<section class="block${alt}"><div class="container">
+        ${sectionHead(m.eyebrow, m.title, esc(m.text))}
+        <div class="values-grid${m.items.length === 5 ? " five" : ""}">${m.items.map((x) => `<div class="value-card role-card"><h3>${esc(x.need)}</h3><p>${esc(x.proof)}</p><span class="role-ref">${esc(x.ref)}</span></div>`).join("")}</div>
+      </div></section>`;
+  }
+
+  function principlesBlock(pr, alt) {
+    return `<section class="block${alt}" id="principles"><div class="container">
+        ${sectionHead(pr.eyebrow, pr.title, esc(pr.text))}
+        <div class="principles">${pr.items.map((x, i) => `<div class="principle"><span class="p-num">${i + 1}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join("")}</div>
+      </div></section>`;
   }
 
   /* ---------- print & init ---------- */

@@ -6,6 +6,8 @@
   - audiences: tailored landing pages for specific employers (e.g. /planet-depos/)
   To add a tailored page for a new employer: copy the planetDepos block in `audiences`,
   edit it, and copy planet-depos/index.html to a new folder with data-audience set to the new key.
+  Optional audience keys (see softdocs): variants, overrides (per-project field replacements), roleMap,
+  principles, calculator (embeds the ROI calculator), toolkit, toolkitHeading, valuesHeading, csvTemplate.
 */
 window.PORTFOLIO = {
   person: {
@@ -244,6 +246,73 @@ window.PORTFOLIO = {
       maintenance:
         "The required fields and rules live in prompt_template.txt in plain English. An operations manager adds a field or tightens a rule, then " +
         "re-runs the 15-request evaluation to confirm nothing got worse before the change goes live.",
+      links: []
+    },
+
+    rfpTriage: {
+      id: "rfpTriage",
+      slug: "rfp-triage",
+      tag: "Local LLM · Compliance-safe drafting · 100% synthetic data",
+      synthetic: true,
+      title: "Public-Sector RFP & Security Questionnaire Triage Workflow",
+      cardSummary: "A local model drafts first-pass RFP answers from an approved fact sheet, cites the section behind each one, and routes anything it can't confirm to a Security, Legal, or Product reviewer instead of claiming compliance.",
+      cardChips: ["15/15 routed correctly", "0 false \"Yes\" answers", "100% synthetic test set"],
+      subtitle:
+        "A local language model drafts first-pass answers to higher-ed, K-12, and government RFP and security questionnaire items from an approved fact sheet, cites the exact section behind every answer, and routes anything the fact sheet doesn't confirm to the right subject-matter expert.",
+      fit:
+        "Proposal teams answer the same security, accessibility, and SLA questions in every RFP, and one overstated \"Yes\" becomes a contractual problem. This workflow drafts what the approved facts support and makes every gap visible to a named reviewer.",
+      diagram: "assets/diagrams/wf2-rfp-triage.svg",
+      diagramAlt:
+        "Inside the laptop boundary: an RFP item, an approved fact sheet with sections SEC-01 to SEC-10, and a manager-owned prompt template go to Qwen 3.5 9B in LM Studio, which returns JSON with a status, draft, citations, SME owner, and review note. Confirmed items become a cited draft for proposal sign-off; unconfirmed items go to a Security, Legal, or Product review queue.",
+      problem:
+        "Public-sector RFPs and security questionnaires repeat the same questions about certifications, encryption, accessibility, data residency, uptime, and " +
+        "implementation timelines. Proposal teams copy answers from old responses, and the bigger risk isn't speed: a near-match answer (WCAG 2.1 AA offered " +
+        "as 2.2 AAA, or a 99.9% SLA read as 99.999%) can become a contractual commitment the product can't keep. I wanted to test whether a small local model " +
+        "could draft only what an approved fact sheet supports and refuse to guess on the rest.",
+      tools: [
+        "LM Studio serving <code>qwen/qwen3.5-9b</code> on <code>localhost</code> (reasoning off, temperature 0)",
+        "<code>rfp_triage.py</code>, using only the Python standard library",
+        "<code>prompt_template.txt</code>: answer and routing rules in plain English",
+        "A 10-section synthetic fact sheet for a fictional SaaS product (&ldquo;CivicFlow Cloud&rdquo;)",
+        "<code>eval_rfp.py</code>: scores every output against a hand-written answer key",
+        "15 synthetic RFP items: 10 covered by the fact sheet, 5 deliberately uncovered or near-miss"
+      ],
+      built:
+        "<p>Each RFP item becomes a JSON record with a <strong>status</strong> (<code>ANSWERED</code> or <code>NEEDS_SME_REVIEW</code>), a short " +
+        "<strong>draft response</strong>, <strong>citations</strong> to fact-sheet sections (<code>[SEC-01]</code> to <code>[SEC-10]</code>), an " +
+        "<strong>SME owner</strong> (Security, Legal, or Product), and a one-line <strong>review note</strong> explaining any gap.</p>" +
+        "<p><strong>Never claim compliance the facts don't state:</strong> a similar fact is not the same fact. If an item asks for a different version, " +
+        "percentage, certification, or deployment model, it goes to review. A code guardrail rejects any answered item without a valid section citation. " +
+        "Nothing is submitted by the model; a proposal lead signs off on every response.</p>",
+      result:
+        "<ul>" +
+        "<li><strong>10 of 10</strong> covered items answered correctly, each citing exactly the right fact-sheet section and stating the key facts.</li>" +
+        "<li><strong>5 of 5</strong> uncovered or near-miss items sent to SME review, with <strong>0 false &ldquo;Yes&rdquo; answers</strong>: FedRAMP High, " +
+        "a 99.999% uptime SLA, on-premises air-gapped deployment, unlimited breach liability, and WCAG 2.2 AAA.</li>" +
+        "<li><strong>5 of 5</strong> routed to the right reviewer. The model made every routing call itself; the code guardrail never had to override it.</li>" +
+        "<li><strong>15 of 15</strong> routed correctly, 0 errors, and an average of <strong>24.7 seconds</strong> per item on a standard laptop CPU " +
+        "(not enterprise hardware). <strong>$0</strong> cloud cost.</li>" +
+        "<li><strong>What I'd fix next:</strong> one review-bound draft (on-premises deployment) restated the cloud hosting facts without naming the gap; " +
+        "the review note carried it. A code check that every review-bound draft says it is pending review would close that. This is a 15-item synthetic " +
+        "test, not a production-scale result.</li>" +
+        "</ul>",
+      kpis: [
+        { label: "Covered items answered correctly", after: "10 / 10", note: "Each cited exactly the right fact-sheet section and stated the key facts." },
+        { label: "Gaps sent to SME review", after: "5 / 5", note: "0 false \"Yes\" answers; 5 of 5 routed to the right reviewer." },
+        { label: "Routed correctly", after: "15 / 15", note: "The model made every call; the code guardrail never had to override it." },
+        { label: "Avg time · cloud cost", after: "24.7 s · $0", note: "Per item on a standard laptop CPU, not enterprise hardware." }
+      ],
+      governance: [
+        "100% synthetic test data",
+        "Data never leaves the device",
+        "Answers only from the approved fact sheet",
+        "Every answer cites a section",
+        "Near-misses go to a named SME",
+        "A proposal lead signs off before submission"
+      ],
+      maintenance:
+        "Approved answers live in a plain-text fact sheet, and the answer and routing rules live in prompt_template.txt. A proposal or sales operations " +
+        "manager updates a section when Security or Product approves a change, then re-runs the 15-item evaluation to confirm nothing got worse before the change goes live.",
       links: []
     },
 
@@ -633,6 +702,172 @@ DATA (this week vs. last week):
           owner: "Owner: operations manager. Keep the metric list aligned with the KPI tracker, and revisit the columns quarterly."
         }
       ]
+    },
+
+    publicSaas: {
+      label: "Public-sector SaaS (Higher Ed, K-12, Gov)",
+      intro:
+        "A synthetic example for an enterprise SaaS company serving higher education, K-12, and state and local government, written for an AI Council " +
+        "and its departmental champions. Adapt it to the company's actual AI, data-classification, and information-security policies before use.",
+      zones: [
+        {
+          level: "green",
+          title: "Green · Use an approved AI tool",
+          items: [
+            "Published product documentation, release notes, and public help articles",
+            "Public RFP documents and procurement rules exactly as the buyer issued them",
+            "Internal templates, SOP drafts, and enablement materials with no customer data",
+            "Aggregated, de-identified support and usage metrics"
+          ]
+        },
+        {
+          level: "yellow",
+          title: "Yellow · Approved enterprise tool or connector only, identifiers removed, human sign-off",
+          items: [
+            "Support tickets with student, citizen, and staff names replaced by placeholders",
+            "RFP and security questionnaire drafts: every answer traces to the approved fact sheet, and a proposal lead signs off",
+            "Implementation plans and milestone notes for a named customer",
+            "Read-only MCP or API connectors to the knowledge base or ticketing system, scoped to approved fields"
+          ]
+        },
+        {
+          level: "red",
+          title: "Red · Stop: only tools Security has approved for this data type",
+          items: [
+            "Student education records (FERPA), K-12 student data, or citizen PII such as SSNs, birth dates, and health or financial details",
+            "Documents and records stored in a customer's tenant",
+            "Security findings, penetration test reports, and incident details",
+            "Credentials, API keys, and tenant admin access",
+            "Connectors with write or delete access that haven't passed Security review",
+            "Anything you are unsure about"
+          ]
+        }
+      ],
+      verify: [
+        "Every compliance, certification, and accessibility claim against the approved fact sheet",
+        "SLA percentages, timelines, and contractual commitments",
+        "Customer, institution, and contact names",
+        "Product capabilities and version numbers",
+        "Prices, discounts, and license counts",
+        "Any sentence a customer or buyer will read"
+      ],
+      escalate: [
+        "<strong>Unsure which zone?</strong> Treat it as Red and ask the AI Council lead.",
+        "<strong>Output contains a fact that isn't in the source?</strong> Discard the output, don't edit around it, and report the prompt to its owner.",
+        "<strong>A compliance claim can't be traced to the fact sheet?</strong> Route it to the Security, Legal, or Product SME before it goes into any response.",
+        "<strong>Sensitive data sent to an unapproved tool or connector?</strong> Stop, keep a record of what happened, and notify Security the same day."
+      ],
+      prompts: [
+        {
+          title: "RFP First-Pass Triage & Gap Flagging",
+          zone: "yellow",
+          input: "One RFP or security questionnaire item, plus the current approved fact sheet with numbered sections. No customer contract terms or pricing.",
+          template:
+`You are a proposal assistant for a public-sector SaaS company.
+Using ONLY the approved fact sheet below, triage the RFP item and return:
+
+1. STATUS: ANSWERED (the fact sheet explicitly confirms every part of the item) or NEEDS_SME_REVIEW (anything else).
+2. DRAFT: 1-3 plain sentences for the buyer, citing each fact-sheet section used, e.g. [SEC-03].
+3. SME OWNER: Security (certifications, controls), Legal (contract terms, liability), or Product (features, deployment, accessibility, performance). Use None if ANSWERED.
+4. GAP NOTE: one sentence on what was asked vs. what the fact sheet says.
+
+Rules:
+- A similar fact is not the same fact. A different version, percentage, certification, or deployment model means NEEDS_SME_REVIEW.
+- Never start a NEEDS_SME_REVIEW draft with "Yes," and never promise anything the fact sheet doesn't state.
+
+FACT SHEET:
+[PASTE APPROVED FACT SHEET]
+
+RFP ITEM:
+[PASTE ONE ITEM]`,
+          verify: "The proposal lead checks every citation against the fact sheet and sends each NEEDS_SME_REVIEW item to the named owner. Nothing goes into a submitted response without sign-off.",
+          owner: "Owner: proposal or sales operations manager. Update the fact sheet when Security or Product approves a change, then re-run the 15-item eval set before using the new version."
+        },
+        {
+          title: "Client Implementation Kickoff & Milestone Readiness Checklist",
+          zone: "yellow",
+          input: "The signed scope summary (modules, integrations, go-live target) and kickoff notes, with customer staff names replaced by roles. No customer records.",
+          template:
+`You are an implementation project coordinator.
+Using ONLY the scope summary and kickoff notes below, return:
+
+1. A milestone checklist grouped under: Kickoff | Configuration | Integrations | Training | Go-live readiness
+   For each item: the task, the owner role (Implementation Consultant, Customer Admin, Customer IT, Solutions Engineer), and how completion is confirmed.
+2. "DECISIONS STILL OPEN": anything the notes leave undecided (e.g., SSO identity provider, data migration source, form owners).
+3. "RISKS TO THE GO-LIVE DATE": up to 5, each tied to a specific open decision or dependency.
+
+Rules: do not invent dates, integrations, or commitments that are not in the notes. Write NOT PROVIDED where a detail is missing.
+
+SCOPE SUMMARY AND KICKOFF NOTES:
+[PASTE NOTES WITH NAMES REPLACED BY ROLES]`,
+          verify: "The implementation consultant checks the checklist against the signed scope and the standard implementation plan before sharing it with the customer. If the two disagree, the signed scope wins.",
+          owner: "Owner: implementation services manager. Keep the standard milestone list at the top of the prompt current, and review it after each go-live retrospective."
+        },
+        {
+          title: "Support Ticket Deflection & Knowledge-Gap Summary",
+          zone: "yellow",
+          input: "A weekly export of resolved ticket subjects and resolution categories, with customer, student, and citizen identifiers removed, plus a list of existing knowledge-base article titles.",
+          template:
+`You are a support knowledge analyst.
+Using ONLY the ticket export and article list below, return:
+
+1. Top 5 repeat question themes, each with the ticket count and an example subject line.
+2. For each theme: does an existing article cover it? (Covered / Partly covered / Not covered), naming the article if one exists.
+3. "DEFLECTION CANDIDATES": themes where a new or improved self-service article could resolve the question without a ticket, ranked by ticket count.
+4. "DO NOT AUTOMATE": themes that need a person (account access, data corrections, anything involving student or citizen records).
+
+Rules: do not invent counts or article titles. If a ticket's theme is unclear, list it under "Unclassified."
+
+TICKET EXPORT (de-identified):
+[PASTE EXPORT]
+
+EXISTING ARTICLE TITLES:
+[PASTE LIST]`,
+          verify: "The support lead spot-checks at least five tickets per theme against the export and confirms each \"Not covered\" claim by searching the knowledge base before an article is commissioned.",
+          owner: "Owner: support operations manager. Run weekly; track deflection candidates in the ROI tracker and retire themes once an article ships and tickets drop."
+        },
+        {
+          title: "Build-vs.-Buy Workflow Prioritization Brief (Impact / Effort / Risk / Go-No-Go)",
+          zone: "green",
+          input: "A short description of the proposed AI workflow, the team's current baseline (volume, minutes per task, rework rate), and any vendor options under consideration. No customer data.",
+          template:
+`You are an AI enablement analyst preparing a one-page brief for the AI Council.
+Using ONLY the facts below, return:
+
+1. PROBLEM AND BASELINE: 2 sentences, with the stated volume, minutes per task, and rework rate.
+2. OPTIONS: Build (internal), Buy (named vendor options), or Configure an existing approved tool. For each: Impact, Effort, Risk (data, security, vendor lock-in), and the model tier it needs (local/small, fast cloud, or frontier).
+3. DATA ZONE: Green, Yellow, or Red, with a one-line reason.
+4. RECOMMENDATION: Go, No-Go, or Pilot, with the success metric and review date the council should hold it to.
+
+Rules: label any estimate "Estimate." Do not invent vendor capabilities or prices; write NOT PROVIDED.
+
+FACTS:
+[PASTE DESCRIPTION, BASELINE, AND OPTIONS]`,
+          verify: "The requesting champion confirms the baseline numbers, and Security confirms the data zone before the brief goes on the AI Council agenda.",
+          owner: "Owner: AI Enablement manager. Keep the scoring definitions (Impact, Effort, Risk) consistent across briefs so the council can compare them quarter to quarter."
+        },
+        {
+          title: "Quarterly AI Council & Finance ROI Readout",
+          zone: "green",
+          input: "The quarter's export from the AI spend & ROI tracker: per-department tasks, baseline and post-AI minutes, rework rates, adoption, model route, and monthly token and license spend.",
+          template:
+`You are an AI program analyst preparing the quarterly readout for the AI Council and Finance.
+Using ONLY the tracker data below, return:
+
+1. HEADLINE: hours absorbed this quarter, FTE capacity, and total AI spend, with last quarter's numbers if provided.
+2. BY DEPARTMENT: hours saved, AI spend, spend per hour saved, and adoption %. Show your calculation for each.
+3. MODEL ROUTING: which workflows run on local or fast models vs. frontier models, and any workflow whose spend per hour saved suggests moving it to a smaller model.
+4. RETIRE, FIX, OR SCALE: one recommendation per workflow, each with the metric that supports it.
+5. QUESTIONS FOR FINANCE: up to 3 (e.g., license true-ups, unused seats).
+
+Rules: do not invent metrics; if a number is missing, say so; round to one decimal place; label hypotheses as "Hypothesis."
+
+TRACKER DATA:
+[PASTE CSV EXPORT]`,
+          verify: "Finance reconciles total AI spend against invoices, and the AI Enablement manager spot-checks at least two departments' hours before the readout is shared.",
+          owner: "Owner: AI Enablement manager, with a named Finance partner. Keep the tracker columns and this prompt in sync, and revisit the spend categories each quarter."
+        }
+      ]
     }
   },
 
@@ -654,7 +889,18 @@ DATA (this week vs. last week):
         { task: "Post-service quality summary", perMonth: 250, baseMin: 20, afterMin: 8, baseRework: 6, afterRework: 3, adoption: 40 },
         { task: "Client follow-up drafts", perMonth: 350, baseMin: 10, afterMin: 4, baseRework: 4, afterRework: 2, adoption: 55 },
         { task: "Weekly operations bottleneck digest", perMonth: 4, baseMin: 90, afterMin: 20, baseRework: 10, afterRework: 5, adoption: 100 }
+      ],
+      publicSaas: [
+        { dept: "Support", task: "Support answer drafting from approved docs", perMonth: 1200, baseMin: 14, afterMin: 6, baseRework: 10, afterRework: 4, adoption: 50, route: "Local", spend: 120 },
+        { dept: "Proposals", task: "RFP & security questionnaire first-pass triage", perMonth: 600, baseMin: 18, afterMin: 7, baseRework: 12, afterRework: 5, adoption: 60, route: "Local", spend: 80 },
+        { dept: "Implementation", task: "Kickoff & milestone readiness checklist", perMonth: 40, baseMin: 120, afterMin: 45, baseRework: 8, afterRework: 4, adoption: 70, route: "Fast cloud", spend: 150 },
+        { dept: "AI Council", task: "Build-vs.-buy prioritization brief", perMonth: 6, baseMin: 240, afterMin: 90, baseRework: 10, afterRework: 5, adoption: 100, route: "Frontier", spend: 200 },
+        { dept: "Finance", task: "AI spend & ROI readout prep", perMonth: 1, baseMin: 480, afterMin: 120, baseRework: 10, afterRework: 5, adoption: 100, route: "Frontier", spend: 60 }
       ]
+    },
+    // Synthetic default inputs per example set (not measured).
+    defaults: {
+      publicSaas: { rate: 55 }
     }
   },
 
@@ -704,6 +950,152 @@ DATA (this week vs. last week):
       titles: {
         localRag: "Zero-Hallucination On-Device SOP & Help-Desk Assistant",
         enablementKit: "Manager-Ready AI Enablement Starter Kit & Quarterly ROI Tracker"
+      }
+    },
+
+    softdocs: {
+      company: "Softdocs",
+      role: "AI Enablement Manager",
+      page: "softdocs/",
+      variant: "publicSaas",
+      variants: ["general", "publicSaas"],
+      showPhone: true,
+      pdf: "Nick_Garcia_AI_Portfolio_Softdocs.pdf",
+      csvTemplate: "templates/softdocs-ai-spend-roi-template.csv",
+      eyebrow: "Prepared for Softdocs · AI Enablement Manager",
+      headline: "Security-first AI that answers faster&nbsp;&mdash; and proves its ROI.",
+      lede:
+        "Three AI workflows I built and measured, mapped to the Softdocs AI Enablement Manager role: an on-device support assistant that cites its " +
+        "sources or escalates, a public-sector RFP triage workflow that never fabricates a compliance \"Yes,\" and an AI Council enablement kit with " +
+        "a spend and ROI tracker built for a Finance partnership.",
+      projectOrder: ["localRag", "rfpTriage", "enablementKit"],
+      stats: [
+        { value: "23 / 23", label: "on-device support assistant eval questions passed, with 0 hallucinated answers" },
+        { value: "30.75 s", label: "tuned local answer time, ~5x faster than default reasoning mode (~2.5 min), on a standard laptop CPU" },
+        { value: "15 / 15", label: "synthetic public-sector RFP items routed correctly; 5 of 5 gaps sent to SME review, 0 false \"Yes\"" },
+        { value: "5 + 1", label: "AI Council prompts plus a Red/Yellow/Green governance matrix, with a Finance spend & ROI tracker" }
+      ],
+      valuesHeading: "Built with candor, curiosity, and grit.",
+      valuesIntro:
+        "Softdocs serves more than 1,000 higher education, K-12, and state and local government organizations. " +
+        "Here is how this work lines up with its five core values.",
+      values: [
+        { name: "Candor", text: "Every number here is measured, the misses are reported next to the wins, and estimates are labeled as estimates." },
+        { name: "Collaboration", text: "Prompt rules, fact sheets, and owner notes are plain English, so Support, Proposals, and Implementation managers co-own them with the AI Council." },
+        { name: "Curiosity", text: "I test what actually moves the needle: turning off step-by-step reasoning cut local answers from ~2.5 min to 30.75 s with no accuracy loss." },
+        { name: "Grit", text: "Built and scored end to end at $0 on a standard laptop: a 23-question support eval and a 15-item RFP eval, not one-off demos." },
+        { name: "Inclusivity", text: "Tools built for nontechnical owners, and an RFP check that won't upgrade WCAG 2.1 AA into a WCAG 2.2 AAA claim, because accessibility promises matter." }
+      ],
+      roleMap: {
+        eyebrow: "The role",
+        title: "What the role asks for, and the evidence.",
+        text:
+          "The role names three business outcomes, plus an AI Council, security-first connectors, and a Finance partnership on AI spend. Each maps to work shown here.",
+        items: [
+          { need: "Self-service support deflection", proof: "An on-device support assistant answered 20 of 20 in-docs questions with cited sources and escalated 3 of 3 it couldn't answer, with 0 hallucinations.", ref: "Workflow 1" },
+          { need: "Faster RFP turnaround", proof: "First-pass drafts for 10 of 10 covered RFP items with exact citations, and 5 of 5 gaps routed to a Security, Legal, or Product reviewer.", ref: "Workflow 2" },
+          { need: "Shorter implementation timelines", proof: "A kickoff and milestone readiness prompt that surfaces open decisions and owners before they slip the go-live date.", ref: "Workflow 3" },
+          { need: "Leading the AI Council", proof: "Reusable prompt cards with named owners, a change process champions can follow, and a quarterly review that retires what doesn't pay off.", ref: "Workflow 3" },
+          { need: "Security-first AI, spend & ROI", proof: "Red/Yellow/Green rules for student and citizen data and MCP/API connector scopes, plus a tracker for token and license spend, model routing, and net capacity.", ref: "Workflow 3 · Calculator" }
+        ]
+      },
+      principles: {
+        eyebrow: "Hot takes",
+        title: "Prompting & model-selection principles.",
+        text: "Three rules I apply before any AI workflow goes live.",
+        items: [
+          { title: "Right-size the model to the task", text: "Route deterministic extraction and triage to small local or fast models, and reserve frontier models for synthesis and complex reasoning. The RFP triage here runs on a 9B local model at $0." },
+          { title: "Turn off chain-of-thought when retrieval already constrained the answer", text: "On the support assistant, it cut local answer time ~5x (~2.5 min to 30.75 s) with zero accuracy loss." },
+          { title: "Treat prompts as governed SOPs, not magic spells", text: "Plain-English templates, explicit refusal rules, a named owner, and a 15 to 25 item eval set before any rollout." }
+        ]
+      },
+      calculator: {
+        eyebrow: "AI spend & ROI",
+        title: "AI spend, model-selection & ROI tracker.",
+        text:
+          "Built for an AI Council and Finance partnership: baseline vs. after minutes per task, rework, adoption, monthly token and license spend by " +
+          "department, local vs. cloud model routing, and net capacity gained. Everything runs in your browser, with no data sent anywhere."
+      },
+      toolkitHeading: "The enablement kit, with public-sector SaaS examples.",
+      toolkit: {
+        playbook: "A Red/Yellow/Green public-sector data and connector matrix, human-review rules, and 5 copy-paste AI Council prompts with owners.",
+        calculator: "Baseline vs. after minutes, rework, adoption, AI spend by department, and local vs. cloud model routing, with net value per quarter.",
+        csvTitle: "AI Spend &amp; ROI Tracker (CSV)",
+        csv: "A departmental spend, model-routing, and ROI tracker with built-in formulas for Excel or Google Sheets."
+      },
+      fit: {
+        localRag:
+          "Mirrors the goal of more support questions resolved through self-service and faster answers from trusted information, built with " +
+          "public-sector-grade confidentiality: 100% on-device, a cited source on every answer, and clean escalation to a person instead of a fabricated answer.",
+        rfpTriage:
+          "Targets faster RFP turnaround for higher-ed, K-12, and government procurement while enforcing compliance honesty: it never fabricates a \"Yes\" " +
+          "on security, accessibility, or SLA questions, and every gap goes to a named reviewer.",
+        enablementKit:
+          "Built for an AI Council working with the SVP of AI & Enterprise Ops and Finance: shared prompts departmental champions can reuse, " +
+          "Red/Yellow/Green rules for student and citizen data and MCP connectors, and a tracker for AI spend, model routing, and ROI."
+      },
+      titles: {
+        localRag: "On-Device RAG Support & Documentation Assistant"
+      },
+      overrides: {
+        localRag: {
+          maintenance:
+            "Support or operations managers drop updated, approved docs into the docs folder and re-run indexing, with no engineering support. " +
+            "The guardrail prompt lives in a plain-text template, so the rules stay fixed while the content changes."
+        },
+        enablementKit: {
+          tag: "Synthetic sample data · AI Council · Finance partnership",
+          title: "AI Council Enablement Kit, Model-Selection Guide & Spend/ROI Tracker",
+          cardChips: ["5 AI Council prompts", "R/Y/G data & connector matrix", "Spend & ROI tracker"],
+          subtitle:
+            "A Red/Yellow/Green data and connector matrix, 5 reusable prompts for departmental champions, and an AI spend, model-routing, and ROI tracker built for a Finance partnership.",
+          diagram: "assets/diagrams/wf3-ai-council-kit.svg",
+          diagramAlt:
+            "Flow: a champion's task, classify data and connector scope Green/Yellow/Red, approved prompt card, human sign-off, log time, rework, and AI spend in the tracker, with a quarterly AI Council and Finance review loop and a Red path that stops and escalates.",
+          problem:
+            "AI adoption across a SaaS company stalls without three things: clear rules for which customer data and connectors are safe to use, reusable " +
+            "prompts that departmental champions can share, and a way for Finance to see what AI costs against what it returns. For public-sector customers, " +
+            "one fabricated compliance answer or exposed student record is a trust problem, not a typo.",
+          tools: [
+            "Any company-approved enterprise LLM assistant or MCP-connected agent",
+            "Plain-text prompt cards with a named owner and version",
+            "Client-side HTML calculator (no backend, $0)",
+            "CSV spend &amp; ROI tracker that opens in Excel or Google Sheets"
+          ],
+          built:
+            "<ul>" +
+            "<li><strong>1-page Red/Yellow/Green data &amp; human-review matrix:</strong> rules for student and citizen PII, approved enterprise connectors " +
+            "and MCP scopes (read-only by default), and mandatory human sign-off on customer and RFP outputs.</li>" +
+            "<li><strong>5 reusable prompts:</strong> RFP first-pass triage &amp; gap flagging, client implementation kickoff &amp; milestone readiness, " +
+            "support ticket deflection &amp; knowledge-gap summary, build-vs.-buy prioritization (Impact / Effort / Risk / Go-No-Go), and a quarterly " +
+            "AI Council &amp; Finance ROI readout. Each has an input, a template, a verification step, and an owner note.</li>" +
+            "<li><strong>AI spend, model-selection &amp; ROI tracker:</strong> baseline vs. after minutes per task, rework rate, monthly token and license " +
+            "spend by department, local vs. cloud model routing, and net capacity gained (interactive calculator plus a downloadable CSV).</li>" +
+            "<li><strong>Prompting &amp; model-selection principles:</strong> right-size the model, turn off chain-of-thought when retrieval already " +
+            "constrains the answer, and treat prompts as governed SOPs with an eval set.</li>" +
+            "</ul>" +
+            "<p class=\"muted-note\">Built with 100% synthetic sample data as a portfolio piece. It has not been deployed at an employer.</p>",
+          result:
+            "<p><strong>No results reported yet.</strong> The kit is designed so the first 30 days capture a baseline (minutes per task, rework rate, " +
+            "adoption, and AI spend by department). Each quarter, the AI Council and Finance review hours absorbed, spend per hour saved, and which " +
+            "workflows to retire, re-route to a smaller model, or scale.</p>",
+          kpis: [
+            { label: "AI Council prompts", after: "5", note: "RFP triage, implementation readiness, support deflection, build-vs.-buy, and the quarterly ROI readout." },
+            { label: "Data & connector matrix", after: "1 page", note: "Red / Yellow / Green rules for student and citizen data, MCP scopes, and human sign-off." },
+            { label: "Spend & ROI tracker", after: "HTML + CSV", note: "Minutes, rework, adoption, AI spend by department, and local vs. cloud routing." }
+          ],
+          governance: [
+            "Red / Yellow / Green data rules",
+            "Connectors read-only and scope-approved",
+            "Human sign-off on customer & RFP outputs",
+            "Every claim traced to an approved source",
+            "Named owner per prompt",
+            "Spend reviewed with Finance quarterly"
+          ],
+          maintenance:
+            "Each prompt is a plain-text card with an owner, a version, and a review date. Departmental champions propose changes and the AI Council " +
+            "approves them. Each quarter, the council reviews tracker data with Finance and retires prompts or models that don't pay for themselves."
+        }
       }
     }
   }
