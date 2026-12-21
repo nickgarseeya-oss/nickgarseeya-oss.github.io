@@ -44,7 +44,7 @@ window.PORTFOLIO = {
     ],
     about:
       "I'm an IT leader based in Wichita, Kansas, focused on AI enablement: turning AI tools into governed, measurable workflows that " +
-      "everyday teams use. I hold a BS in Information Technology from Kansas State University and am preparing for the NVIDIA-Certified " +
+      "everyday teams use. I'm preparing for the NVIDIA-Certified " +
       "Associate: AI Infrastructure and Operations exam (in progress, January 2027). Full background is on LinkedIn."
   },
 
