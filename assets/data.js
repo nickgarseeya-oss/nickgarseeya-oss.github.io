@@ -183,6 +183,70 @@ window.PORTFOLIO = {
       links: []
     },
 
+    intakeTriage: {
+      id: "intakeTriage",
+      slug: "intake-triage",
+      tag: "Local LLM · Structured extraction · 100% synthetic data",
+      synthetic: true,
+      title: "Deposition & Service Intake Triage Workflow",
+      cardSummary: "A local model turns messy booking emails into a structured intake record and flags anything missing or unclear for a person instead of guessing.",
+      cardChips: ["119/120 fields correct", "4 of 5 gaps flagged", "100% synthetic test set"],
+      subtitle:
+        "A local language model reads messy deposition booking emails, extracts 12 intake fields into structured JSON, and sends anything missing, unconfirmed, or contradictory to a person instead of filling it in.",
+      fit:
+        "Scheduling teams spend real time reading booking emails in every format and copying details into checklists. This workflow does the first pass and makes gaps visible before the event, so a person resolves them instead of a model guessing.",
+      diagram: "assets/diagrams/wf2-intake-triage.svg",
+      diagramAlt:
+        "Inside the laptop boundary: a synthetic booking email and a manager-owned prompt template go to Qwen 3.5 9B in LM Studio, which returns structured JSON with 12 fields, null when not stated. Complete requests go to a readiness checklist; missing or unclear ones go to a human review queue.",
+      problem:
+        "Coordinators read booking requests that arrive in every format (formal emails, terse one-liners, bullet lists, forwarded threads) and copy " +
+        "the date, start time, time zone, location or remote platform, services, witness count, exhibit handling, and contact into a scheduling checklist. " +
+        "A missing time zone or an unconfirmed service that surfaces late becomes a day-of problem. I wanted to test whether a small local model could do " +
+        "that first pass reliably and, more importantly, flag what's missing instead of guessing, with no data leaving the laptop.",
+      tools: [
+        "LM Studio serving <code>qwen/qwen3.5-9b</code> on <code>localhost</code> (reasoning off, temperature 0)",
+        "<code>triage.py</code>, using only the Python standard library",
+        "<code>prompt_template.txt</code>: the required fields and rules in plain English",
+        "<code>eval_triage.py</code>: scores every output against a hand-written answer key",
+        "15 synthetic booking emails: 10 complete, 5 deliberately incomplete or ambiguous"
+      ],
+      built:
+        "<p>Each request is turned into a JSON record with <strong>12 intake fields</strong> (date, start time, time zone, in-person/remote/hybrid, " +
+        "location or platform, realtime, videographer, interpreter language, witness count, exhibit handling, contact name, and email), a list of " +
+        "<strong>missing or ambiguous fields</strong>, a <strong>human-review flag</strong>, and a short readiness checklist.</p>" +
+        "<p><strong>Never guess:</strong> if a field isn't stated, or the request is unsure (\"may,\" \"TBD,\" \"will confirm\") or contradicts itself, the " +
+        "field must be left empty and listed for review. A code guardrail adds any empty field the model forgot to list and forces review whenever " +
+        "anything is listed. Nothing is booked by the model; a coordinator confirms every request.</p>",
+      result:
+        "<ul>" +
+        "<li><strong>119 of 120</strong> fields extracted correctly across the 10 complete requests (9 of 10 fully correct).</li>" +
+        "<li><strong>4 of 5</strong> deliberately missing or unclear items flagged for human review: a missing time zone, in-person vs. remote undecided, " +
+        "realtime unconfirmed, and witness count unconfirmed.</li>" +
+        "<li><strong>1 miss:</strong> a request naming two different weekdays for the same date was not flagged; the model kept the date. " +
+        "The next fix is a code check that compares any stated weekday with the calendar date.</li>" +
+        "<li><strong>1 extra flag:</strong> a complete request that gave only a street address was sent to review to confirm in-person vs. remote, the cautious direction.</li>" +
+        "<li><strong>13 of 15</strong> requests routed correctly, 0 errors, and an average of <strong>49.4 seconds</strong> per request on a standard laptop CPU " +
+        "(not enterprise hardware). <strong>$0</strong> cloud cost.</li>" +
+        "</ul>",
+      kpis: [
+        { label: "Fields extracted correctly", after: "119 / 120", note: "Across the 10 complete synthetic requests; 9 of 10 fully correct." },
+        { label: "Gaps flagged for review", after: "4 / 5", note: "Missed one: two different weekdays given for the same date." },
+        { label: "Routed correctly", after: "13 / 15", note: "Review when needed, no review when not. One extra flag, one miss." },
+        { label: "Avg time · cloud cost", after: "49.4 s · $0", note: "Per request on a standard laptop CPU, not enterprise hardware." }
+      ],
+      governance: [
+        "100% synthetic test data",
+        "Data never leaves the device",
+        "Unstated means empty, never guessed",
+        "Code lists every empty field for review",
+        "A coordinator confirms before anything is booked"
+      ],
+      maintenance:
+        "The required fields and rules live in prompt_template.txt in plain English. An operations manager adds a field or tightens a rule, then " +
+        "re-runs the 15-request evaluation to confirm nothing got worse before the change goes live.",
+      links: []
+    },
+
     enablementKit: {
       id: "enablementKit",
       slug: "enablement-kit",
@@ -607,30 +671,39 @@ DATA (this week vs. last week):
       eyebrow: "Prepared for Planet Depos · AI Enablement Manager",
       headline: "Accurate, confidential AI&nbsp;&mdash; built for the record.",
       lede:
-        "Three AI workflows I built and measured, mapped to the Planet Depos AI Enablement Manager role: on-device retrieval that cites " +
-        "its sources or refuses, a governed multi-agent operations system, and a manager-ready enablement kit for litigation-support teams.",
+        "Three AI workflows I built and measured, mapped to the Planet Depos AI Enablement Manager role: a confidentiality-first knowledge assistant " +
+        "that cites its sources or refuses, a deposition intake triage workflow that flags gaps instead of guessing, and a manager-ready enablement kit " +
+        "for litigation-support teams.",
+      projectOrder: ["localRag", "intakeTriage", "enablementKit"],
+      stats: [
+        { value: "23 / 23", label: "eval questions passed by the on-device knowledge assistant, with 0 hallucinated answers" },
+        { value: "30.75 s", label: "tuned local answer time (down from ~2.5 min) on a standard laptop CPU" },
+        { value: "119 / 120", label: "intake fields extracted correctly from synthetic booking emails; 4 of 5 gaps flagged for review" },
+        { value: "5 + 1", label: "manager-ready prompts plus a confidentiality & human-review checklist, with an ROI tracker" }
+      ],
       valuesIntro:
         "Planet Depos is the largest independently owned global provider of court reporting and litigation technology services. " +
         "Here is how this work lines up with its four core values.",
       values: [
-        { name: "Make It Happen", text: "Built, evaluated, and documented end to end: a 23-question evaluation, not a demo that only works once." },
+        { name: "Make It Happen", text: "Built and measured end to end: a 23-question evaluation for the knowledge assistant and a 15-request evaluation for intake triage." },
         { name: "Sense of Urgency", text: "Cut help-desk answer time from ~2.5 minutes to 30.75 seconds on a standard laptop CPU, with no accuracy loss." },
-        { name: "Make It Personal", text: "Plain-English prompt cards, checklists, and assistant instructions that a nontechnical manager can own, edit, and coach from." },
-        { name: "Do the Right Thing", text: "Refuses instead of guessing, keeps data on-device, and requires human approval before any email, message, or submission goes out." }
+        { name: "Make It Personal", text: "Plain-English prompt cards, checklists, and intake rules that a nontechnical manager can own, edit, and coach from." },
+        { name: "Do the Right Thing", text: "Refuses or flags instead of guessing, keeps data on-device, and leaves every booking and client message to a person." }
       ],
       fit: {
         localRag:
-          "Litigation and court reporting demand strict confidentiality and zero fabricated facts. This assistant never sends data off " +
-          "the device, cites every source, and hands unanswerable questions to a person instead of guessing.",
-        multiAgent:
-          "Mirrors the core of the role: coordinating AI workflows across functions, wiring MCP connectors and APIs, setting access " +
-          "controls, and writing responsible-use rules that keep a human in charge.",
+          "A confidentiality-first, zero-hallucination knowledge assistant pilot: Client Services, Scheduling, or IT teams can answer repeat SOP " +
+          "and policy questions with a cited source on every answer, and anything the documents don't cover goes to a person instead of a guess.",
+        intakeTriage:
+          "Mirrors a daily court-reporting bottleneck: coordinators reading messy deposition booking emails and copying details into scheduling " +
+          "checklists. The workflow extracts the details and flags missing or unclear items before the event, so a person resolves them instead of a model guessing.",
         enablementKit:
           "Maps directly to the role's core deliverables: a shared prompt library, playbooks and best-practice docs, coaching nontechnical " +
           "managers, and baseline-vs.-after KPI tracking, shown here with litigation-support examples."
       },
       titles: {
-        enablementKit: "Manager-Ready AI Enablement Starter Kit for Litigation Support"
+        localRag: "Zero-Hallucination On-Device SOP & Help-Desk Assistant",
+        enablementKit: "Manager-Ready AI Enablement Starter Kit & Quarterly ROI Tracker"
       }
     }
   }

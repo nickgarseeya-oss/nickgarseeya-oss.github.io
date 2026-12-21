@@ -17,6 +17,8 @@
   const params = new URLSearchParams(location.search);
   const AUD_KEY = body.dataset.audience || (P.audiences[params.get("for")] ? params.get("for") : null);
   const AUD = AUD_KEY ? P.audiences[AUD_KEY] : null;
+  const ORDER = (AUD && AUD.projectOrder) || P.projectOrder;
+  const STATS = (AUD && AUD.stats) || P.stats;
 
   const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ESC[c]);
@@ -98,8 +100,8 @@
           <h3>Data &amp; honesty notes</h3>
           <ul>
             <li>No employer, client, or proprietary data appears anywhere in this portfolio.</li>
-            <li>The enablement kit, playbook, and calculator defaults use 100% synthetic sample data.</li>
-            <li>All metrics come from my own builds and logs. The 40+ hours/week figure is my own estimate, not a timed study. Response times were measured on a standard laptop CPU, not enterprise hardware.</li>
+            <li>${ORDER.includes("intakeTriage") ? "The intake triage test set, enablement kit, playbook," : "The enablement kit, playbook,"} and calculator defaults use 100% synthetic sample data.</li>
+            <li>All metrics come from my own builds and logs.${ORDER.includes("multiAgent") ? " The 40+ hours/week figure is my own estimate, not a timed study." : ""} Response times were measured on a standard laptop CPU, not enterprise hardware.</li>
           </ul>
         </div>
       </div>`;
@@ -109,13 +111,13 @@
   /* ---------- shared blocks ---------- */
 
   function statsBlock() {
-    return `<div class="hero-stats" aria-label="Headline results">${P.stats
-      .map((s, i) => `<div class="stat${i === P.stats.length - 1 ? " wide" : ""}"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`)
+    return `<div class="hero-stats" aria-label="Headline results">${STATS
+      .map((s, i) => `<div class="stat${i === STATS.length - 1 && STATS.length % 2 ? " wide" : ""}"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`)
       .join("")}</div>`;
   }
 
   function projectCards(showFit) {
-    return `<div class="project-grid">${P.projectOrder
+    return `<div class="project-grid">${ORDER
       .map((id) => {
         const p = P.projects[id];
         return `<a class="project-card" href="${link("work/" + p.slug + "/")}">
@@ -281,7 +283,7 @@
   function pageProject() {
     const id = body.dataset.project;
     const p = P.projects[id];
-    const order = P.projectOrder;
+    const order = ORDER.includes(id) ? ORDER : Object.keys(P.projects);
     const i = order.indexOf(id);
     const prev = P.projects[order[(i - 1 + order.length) % order.length]];
     const next = P.projects[order[(i + 1) % order.length]];

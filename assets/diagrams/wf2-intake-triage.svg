@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" width="760" height="235" role="img" aria-labelledby="t2i d2i">
+  <title id="t2i">Deposition and service intake triage workflow</title>
+  <desc id="d2i">A synthetic booking email is combined with a manager-editable prompt template and sent to a local Qwen 3.5 9B model on the laptop. The model returns structured JSON with 12 intake fields, leaving any unstated field empty. A code guardrail lists every empty field for review. Complete requests go to the coordinator's readiness checklist; requests with missing or ambiguous items go to a human review queue with questions for the requester.</desc>
+  <defs>
+    <marker id="ar2i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .hw{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff}
+    .sw{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#D8EEF0}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.06em}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+  </style>
+
+  <text x="16" y="22" class="lbl">100% SYNTHETIC BOOKING REQUESTS · NO CLIENT DATA</text>
+
+  <!-- laptop boundary -->
+  <rect x="160" y="38" width="420" height="140" rx="12" fill="#F4F6F9" stroke="#0E7C86" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="370" y="54" text-anchor="middle" class="s" font-weight="600" fill="#0E7C86">On the laptop: nothing leaves the device · $0 cloud cost</text>
+
+  <rect x="16" y="78" width="124" height="80" rx="10" class="box"/>
+  <text x="78" y="104" text-anchor="middle" class="h">Booking email</text>
+  <text x="78" y="123" text-anchor="middle" class="s">messy, any format</text>
+  <text x="78" y="138" text-anchor="middle" class="s">15 synthetic tests</text>
+
+  <rect x="176" y="78" width="120" height="80" rx="10" class="box"/>
+  <text x="236" y="104" text-anchor="middle" class="h">Prompt template</text>
+  <text x="236" y="123" text-anchor="middle" class="s">plain-text fields</text>
+  <text x="236" y="138" text-anchor="middle" class="s">+ rules, manager-owned</text>
+
+  <rect x="316" y="78" width="112" height="80" rx="10" fill="#0B1F3A"/>
+  <text x="372" y="104" text-anchor="middle" class="hw">Local model</text>
+  <text x="372" y="123" text-anchor="middle" class="sw">Qwen 3.5 9B</text>
+  <text x="372" y="138" text-anchor="middle" class="sw">LM Studio</text>
+
+  <rect x="448" y="78" width="120" height="80" rx="10" class="box"/>
+  <text x="508" y="104" text-anchor="middle" class="h">Structured JSON</text>
+  <text x="508" y="123" text-anchor="middle" class="s">12 intake fields</text>
+  <text x="508" y="138" text-anchor="middle" class="s">null if not stated</text>
+
+  <path d="M140,118 L174,118" class="ln" marker-end="url(#ar2i)"/>
+  <path d="M296,118 L314,118" class="ln" marker-end="url(#ar2i)"/>
+  <path d="M428,118 L446,118" class="ln" marker-end="url(#ar2i)"/>
+
+  <!-- routing -->
+  <path d="M568,104 L608,104 L608,90 L614,90" class="ln" marker-end="url(#ar2i)"/>
+  <rect x="616" y="62" width="128" height="56" rx="9" fill="#E8F5EC" stroke="#1E8E3E" stroke-width="1.4"/>
+  <text x="680" y="84" text-anchor="middle" class="h">Complete</text>
+  <text x="680" y="101" text-anchor="middle" class="s">readiness checklist</text>
+
+  <path d="M568,132 L608,132 L608,150 L614,150" class="ln" stroke="#8A5A00" marker-end="url(#ar2i)"/>
+  <rect x="616" y="126" width="128" height="56" rx="9" fill="#FFF6E0" stroke="#8A5A00" stroke-width="1.4"/>
+  <text x="680" y="148" text-anchor="middle" class="h" fill="#8A5A00">Missing / unclear</text>
+  <text x="680" y="165" text-anchor="middle" class="s">human review queue</text>
+
+  <text x="16" y="204" class="s" font-weight="600" fill="#0E7C86">Guardrails:</text>
+  <text x="16" y="220" class="s">never guess a field · code lists every empty field for review · a coordinator confirms before anything is booked</text>
+</svg>
