@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" width="760" height="235" role="img" aria-labelledby="t3 d3">
+  <title id="t3">Manager-ready AI enablement starter kit</title>
+  <desc id="d3">A manager task is classified as Green, Yellow, or Red data. Red stops and escalates. Otherwise the manager uses an approved prompt card, verifies dates, names, and citations by hand, and logs baseline-versus-after results in the tracker. A quarterly owner review updates the prompt cards.</desc>
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .hw{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff}
+    .sw{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#D8EEF0}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.06em}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+  </style>
+
+  <text x="16" y="22" class="lbl">SYNTHETIC OPERATIONS EXAMPLE · NO PROPRIETARY DATA</text>
+
+  <!-- review loop -->
+  <path d="M678,78 L678,50 L380,50 L380,76" class="ln" stroke="#0E7C86" stroke-dasharray="5 4" marker-end="url(#ar3)"/>
+  <text x="529" y="43" text-anchor="middle" class="s" font-weight="600" fill="#0E7C86">Quarterly owner review updates prompt cards from tracker data</text>
+
+  <!-- steps -->
+  <rect x="16" y="78" width="124" height="80" rx="10" class="box"/>
+  <text x="78" y="106" text-anchor="middle" class="h">Manager task</text>
+  <text x="78" y="125" text-anchor="middle" class="s">e.g., scheduling</text>
+  <text x="78" y="140" text-anchor="middle" class="s">intake request</text>
+
+  <rect x="166" y="78" width="124" height="80" rx="10" class="box"/>
+  <text x="228" y="104" text-anchor="middle" class="h">Classify data</text>
+  <circle cx="206" cy="122" r="7" fill="#1E8E3E"/>
+  <circle cx="228" cy="122" r="7" fill="#E0A800"/>
+  <circle cx="250" cy="122" r="7" fill="#C0392B"/>
+  <text x="228" y="146" text-anchor="middle" class="s">Green · Yellow · Red</text>
+
+  <rect x="316" y="78" width="124" height="80" rx="10" class="box"/>
+  <text x="378" y="106" text-anchor="middle" class="h">Approved</text>
+  <text x="378" y="122" text-anchor="middle" class="h">prompt card</text>
+  <text x="378" y="140" text-anchor="middle" class="s">shared library</text>
+
+  <rect x="466" y="78" width="124" height="80" rx="10" fill="#E8F5EC" stroke="#1E8E3E" stroke-width="1.4"/>
+  <text x="528" y="106" text-anchor="middle" class="h">Human</text>
+  <text x="528" y="122" text-anchor="middle" class="h">verification</text>
+  <text x="528" y="140" text-anchor="middle" class="s">dates · names · cites</text>
+
+  <rect x="616" y="78" width="124" height="80" rx="10" fill="#0B1F3A"/>
+  <text x="678" y="106" text-anchor="middle" class="hw">Log in tracker</text>
+  <text x="678" y="125" text-anchor="middle" class="sw">baseline vs. after</text>
+  <text x="678" y="140" text-anchor="middle" class="sw">time · rework · adoption</text>
+
+  <path d="M140,118 L164,118" class="ln" marker-end="url(#ar3)"/>
+  <path d="M290,118 L314,118" class="ln" marker-end="url(#ar3)"/>
+  <path d="M440,118 L464,118" class="ln" marker-end="url(#ar3)"/>
+  <path d="M590,118 L614,118" class="ln" marker-end="url(#ar3)"/>
+
+  <!-- red path -->
+  <path d="M228,158 L228,180" class="ln" stroke="#C0392B" marker-end="url(#ar3)"/>
+  <rect x="166" y="182" width="124" height="42" rx="8" fill="#FDECEA" stroke="#C0392B" stroke-width="1.4"/>
+  <text x="228" y="200" text-anchor="middle" class="h" fill="#B03A2E">Red: stop</text>
+  <text x="228" y="216" text-anchor="middle" class="s">escalate, don't paste</text>
+
+  <!-- deliverables -->
+  <text x="316" y="196" class="s" font-weight="600" fill="#0E7C86">Kit contents:</text>
+  <text x="316" y="212" class="s">1-page checklist · 5 manager prompts · ROI &amp; adoption</text>
+  <text x="316" y="227" class="s">tracker (HTML calculator + CSV template)</text>
+</svg>

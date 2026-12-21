@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Multi-agent operations and governance system</title>
+  <desc id="d2">A human approver exchanges drafts and approvals with a Chief of Staff assistant, which coordinates about 14 specialized assistants. They sit above a layer of MCP connectors, read-only Plaid, a credential vault, shared memory, and a local Qwen 3.5 9B model, under a band of guardrails.</desc>
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .h{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .hw{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff}
+    .sw{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#D8EEF0}
+    .band{font:600 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff;letter-spacing:.03em}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0E7C86;letter-spacing:.06em}
+    .ag{fill:#fff;stroke:#9AA8BA;stroke-width:1.1}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+  </style>
+
+  <!-- guardrail band -->
+  <rect x="6" y="6" width="748" height="34" rx="10" fill="#0B1F3A"/>
+  <text x="380" y="27" text-anchor="middle" class="band">GUARDRAILS I AUTHORED: human approval · read-only by default · vault-only credentials · factual honesty · tool-call caps</text>
+
+  <!-- human approver -->
+  <rect x="16" y="94" width="142" height="88" rx="10" fill="#FFF6E0" stroke="#C98A00" stroke-width="1.4"/>
+  <text x="87" y="120" text-anchor="middle" class="h">Human approver</text>
+  <text x="87" y="139" text-anchor="middle" class="s">approves every email,</text>
+  <text x="87" y="154" text-anchor="middle" class="s">message, and</text>
+  <text x="87" y="169" text-anchor="middle" class="s">submission</text>
+
+  <!-- chief of staff -->
+  <rect x="204" y="106" width="150" height="64" rx="10" fill="#0E7C86"/>
+  <text x="279" y="133" text-anchor="middle" class="hw">Chief of Staff</text>
+  <text x="279" y="152" text-anchor="middle" class="sw">coordinates · routines</text>
+
+  <path d="M160,128 L202,128" class="ln" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+  <text x="181" y="121" text-anchor="middle" class="s" font-size="9.5">drafts</text>
+  <text x="181" y="146" text-anchor="middle" class="s" font-size="9.5">OK / edit</text>
+
+  <!-- specialists -->
+  <rect x="394" y="54" width="360" height="150" rx="12" fill="#F5F7FA" stroke="#C7D0DC" stroke-width="1.2"/>
+  <text x="410" y="74" class="lbl">~14 SPECIALIZED ASSISTANTS · SCHEDULED ROUTINES</text>
+
+  <rect x="410" y="84" width="160" height="30" rx="8" class="ag"/>
+  <text x="490" y="104" text-anchor="middle" class="h">Job Search</text>
+  <rect x="580" y="84" width="160" height="30" rx="8" class="ag"/>
+  <text x="660" y="104" text-anchor="middle" class="h">Finance (read-only)</text>
+
+  <rect x="410" y="124" width="160" height="30" rx="8" class="ag"/>
+  <text x="490" y="144" text-anchor="middle" class="h">Privacy &amp; Security</text>
+  <rect x="580" y="124" width="160" height="30" rx="8" class="ag"/>
+  <text x="660" y="144" text-anchor="middle" class="h">Study</text>
+
+  <rect x="410" y="164" width="160" height="30" rx="8" class="ag"/>
+  <text x="490" y="184" text-anchor="middle" class="h">Operations</text>
+  <rect x="580" y="164" width="160" height="30" rx="8" fill="#fff" stroke="#9AA8BA" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="660" y="184" text-anchor="middle" class="s">+ more role-scoped assistants</text>
+
+  <path d="M354,138 L392,138" class="ln" marker-end="url(#ar2)"/>
+
+  <!-- connector layer -->
+  <path d="M279,170 L279,218" class="ln" stroke-dasharray="4 3" marker-end="url(#ar2)"/>
+  <path d="M574,204 L574,218" class="ln" stroke-dasharray="4 3" marker-end="url(#ar2)"/>
+
+  <rect x="8" y="220" width="140" height="42" rx="8" fill="#E6F3F4" stroke="#9FD0D5"/>
+  <text x="78" y="238" text-anchor="middle" class="h">MCP connectors</text>
+  <text x="78" y="253" text-anchor="middle" class="s">tool &amp; data access</text>
+
+  <rect x="160" y="220" width="140" height="42" rx="8" fill="#E6F3F4" stroke="#9FD0D5"/>
+  <text x="230" y="238" text-anchor="middle" class="h">Plaid</text>
+  <text x="230" y="253" text-anchor="middle" class="s">read-only finance</text>
+
+  <rect x="312" y="220" width="140" height="42" rx="8" fill="#E6F3F4" stroke="#9FD0D5"/>
+  <text x="382" y="238" text-anchor="middle" class="h">Credential vault</text>
+  <text x="382" y="253" text-anchor="middle" class="s">never in chat</text>
+
+  <rect x="464" y="220" width="140" height="42" rx="8" fill="#E6F3F4" stroke="#9FD0D5"/>
+  <text x="534" y="238" text-anchor="middle" class="h">Shared memory</text>
+  <text x="534" y="253" text-anchor="middle" class="s">standing preferences</text>
+
+  <rect x="616" y="220" width="138" height="42" rx="8" fill="#0B1F3A"/>
+  <text x="685" y="238" text-anchor="middle" class="hw">Local Qwen 3.5 9B</text>
+  <text x="685" y="253" text-anchor="middle" class="sw">routine tasks · cost control</text>
+</svg>

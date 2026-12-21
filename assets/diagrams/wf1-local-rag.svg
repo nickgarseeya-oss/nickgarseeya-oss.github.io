@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t1 d1">
+  <title id="t1">On-device RAG help-desk assistant</title>
+  <desc id="d1">Inside the laptop boundary, 76 public documentation pages are chunked into 122 chunks that keep source URLs. BM25 retrieves the top 4 chunks for each help-desk question. Qwen 3.5 9B in LM Studio, governed by a locked guardrail prompt, returns either a short answer with cited URLs or the exact refusal that escalates to a person.</desc>
+  <defs>
+    <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .hw{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff}
+    .sw{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#CFE7EA}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0E7C86;letter-spacing:.06em}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+  </style>
+
+  <rect x="6" y="6" width="748" height="238" rx="14" fill="#F2F8F9" stroke="#0E7C86" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="24" y="30" class="lbl">ON-DEVICE · LOCALHOST · $0 CLOUD API COST · NO DATA LEAVES THE LAPTOP</text>
+
+  <!-- pipeline -->
+  <rect x="28" y="56" width="124" height="88" rx="10" class="box"/>
+  <text x="90" y="88" text-anchor="middle" class="h">76 public doc pages</text>
+  <text x="90" y="107" text-anchor="middle" class="s">Infor OS Portal &amp;</text>
+  <text x="90" y="122" text-anchor="middle" class="s">Notification Center</text>
+
+  <rect x="178" y="56" width="124" height="88" rx="10" class="box"/>
+  <text x="240" y="88" text-anchor="middle" class="h">Chunk &amp; index</text>
+  <text x="240" y="107" text-anchor="middle" class="s">122 overlapping</text>
+  <text x="240" y="122" text-anchor="middle" class="s">chunks · URLs kept</text>
+
+  <rect x="328" y="56" width="124" height="88" rx="10" class="box"/>
+  <text x="390" y="88" text-anchor="middle" class="h">BM25 retrieval</text>
+  <text x="390" y="107" text-anchor="middle" class="s">top 4 chunks</text>
+  <text x="390" y="122" text-anchor="middle" class="s">per question</text>
+
+  <rect x="478" y="56" width="124" height="88" rx="10" fill="#0B1F3A"/>
+  <text x="540" y="88" text-anchor="middle" class="hw">Qwen 3.5 9B</text>
+  <text x="540" y="107" text-anchor="middle" class="sw">LM Studio · localhost</text>
+  <text x="540" y="122" text-anchor="middle" class="sw">reasoning off</text>
+
+  <path d="M152,100 L176,100" class="ln" marker-end="url(#ar1)"/>
+  <path d="M302,100 L326,100" class="ln" marker-end="url(#ar1)"/>
+  <path d="M452,100 L476,100" class="ln" marker-end="url(#ar1)"/>
+
+  <!-- outputs -->
+  <rect x="626" y="44" width="118" height="58" rx="10" fill="#E8F5EC" stroke="#1E8E3E" stroke-width="1.4"/>
+  <text x="685" y="68" text-anchor="middle" class="h">Answer +</text>
+  <text x="685" y="86" text-anchor="middle" class="h">cited URLs</text>
+
+  <rect x="626" y="114" width="118" height="78" rx="10" fill="#FFF6E0" stroke="#C98A00" stroke-width="1.4"/>
+  <text x="685" y="136" text-anchor="middle" class="h">Exact refusal</text>
+  <text x="685" y="154" text-anchor="middle" class="s">“I can't find that in</text>
+  <text x="685" y="168" text-anchor="middle" class="s">the documentation…”</text>
+  <text x="685" y="183" text-anchor="middle" class="s">→ escalate to a person</text>
+
+  <path d="M602,90 C614,90 612,73 624,73" class="ln" marker-end="url(#ar1)"/>
+  <path d="M602,112 C614,112 612,152 624,152" class="ln" marker-end="url(#ar1)"/>
+
+  <!-- inputs -->
+  <rect x="328" y="180" width="124" height="40" rx="8" fill="#fff" stroke="#5B6B82" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="390" y="205" text-anchor="middle" class="h">Help-desk question</text>
+  <path d="M390,180 L390,146" class="ln" marker-end="url(#ar1)"/>
+
+  <rect x="478" y="180" width="124" height="46" rx="8" fill="#fff" stroke="#C98A00" stroke-width="1.2"/>
+  <text x="540" y="199" text-anchor="middle" class="h">Locked guardrail</text>
+  <text x="540" y="215" text-anchor="middle" class="s">cite · refuse · be brief</text>
+  <path d="M540,180 L540,146" class="ln" marker-end="url(#ar1)"/>
+
+  <!-- maintenance -->
+  <text x="28" y="196" class="s" font-weight="600" fill="#0E7C86">Manager maintenance:</text>
+  <text x="28" y="212" class="s">drop updated pages into the docs</text>
+  <text x="28" y="227" class="s">folder, then re-run indexing</text>
+</svg>
