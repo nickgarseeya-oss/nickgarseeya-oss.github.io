@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t3a d3a">
+  <title id="t3a">Enterprise AI reference architecture pattern selector</title>
+  <desc id="d3a">A business problem from Engineering, Operations, Commercial, or Finance is matched to one of four reference architecture patterns: Private On-Device RAG, Enterprise Cloud RAG, Deterministic Triage Workflow Agent, or Bounded Human-in-the-Loop Assistant. Each pattern is governed by a red, yellow, and green risk matrix and an evaluation and drift monitoring checklist.</desc>
+  <defs>
+    <marker id="ar3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 12px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .hw{font:600 12.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff}
+    .sw{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#D8EEF0}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.05em}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+  </style>
+  <text x="14" y="20" class="lbl">100% SYNTHETIC EXAMPLES · BUSINESS PROBLEM FIRST, THEN THE PATTERN</text>
+  <rect x="14" y="78" width="150" height="92" rx="10" fill="#0B1F3A"/>
+  <text x="89" y="106" text-anchor="center" class="hw">Business problem</text>
+  <text x="89" y="126" text-anchor="center" class="sw">Engineering · Ops</text>
+  <text x="89" y="142" text-anchor="center" class="sw">Commercial · Finance</text>
+  <text x="89" y="158" text-anchor="center" class="sw">IP · latency · risk</text>
+
+  <rect x="210" y="34" width="250" height="42" rx="8" class="box"/>
+  <text x="335" y="52" text-anchor="center" class="h">Private / On-Device RAG</text>
+  <text x="335" y="67" text-anchor="center" class="s">High IP · zero egress</text>
+
+  <rect x="210" y="84" width="250" height="42" rx="8" class="box"/>
+  <text x="335" y="102" text-anchor="center" class="h">Enterprise Cloud RAG</text>
+  <text x="335" y="117" text-anchor="center" class="s">Approved cloud · broader scale</text>
+
+  <rect x="210" y="134" width="250" height="42" rx="8" class="box"/>
+  <text x="335" y="152" text-anchor="center" class="h">Deterministic Triage Agent</text>
+  <text x="335" y="167" text-anchor="center" class="s">Rules block unsafe actions</text>
+
+  <rect x="210" y="184" width="250" height="42" rx="8" class="box"/>
+  <text x="335" y="202" text-anchor="center" class="h">Bounded Human-in-the-Loop Assistant</text>
+  <text x="335" y="217" text-anchor="center" class="s">Drafts only · person decides</text>
+
+  <path d="M164 110 L186 110 L186 55 L208 55" class="ln" marker-end="url(#ar3a)"/>
+  <path d="M186 105 L208 105" class="ln" marker-end="url(#ar3a)"/>
+  <path d="M186 155 L208 155" class="ln" marker-end="url(#ar3a)"/>
+  <path d="M186 110 L186 205 L208 205" class="ln" marker-end="url(#ar3a)"/>
+
+  <rect x="506" y="50" width="236" height="70" rx="10" fill="#FFF6E0" stroke="#8A5A00" stroke-width="1.4"/>
+  <text x="624" y="78" text-anchor="center" class="h">Risk-profile matrix</text>
+  <text x="624" y="96" text-anchor="center" class="s">Red / Yellow / Green data rules</text>
+  <text x="624" y="111" text-anchor="center" class="s">CAD · HSE · contracts · PII</text>
+
+  <rect x="506" y="136" width="236" height="70" rx="10" fill="#E8F5EC" stroke="#1E8E3E" stroke-width="1.4"/>
+  <text x="624" y="164" text-anchor="center" class="h">Eval &amp; drift checklist</text>
+  <text x="624" y="182" text-anchor="center" class="s">Golden sets · thresholds</text>
+  <text x="624" y="197" text-anchor="center" class="s">Latency · cost · audit logs</text>
+
+  <path d="M460 80 L504 80" class="ln" marker-end="url(#ar3a)"/>
+  <path d="M460 170 L504 170" class="ln" marker-end="url(#ar3a)"/>
+</svg>

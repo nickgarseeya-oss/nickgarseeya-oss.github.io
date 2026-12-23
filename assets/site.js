@@ -26,7 +26,10 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ESC[c]);
   const $ = (sel) => document.querySelector(sel);
   const asset = (path) => ROOT + path;
-  const link = (page, hash) => ROOT + (page || "") + (AUD_KEY ? "?for=" + AUD_KEY : "") + (hash || "");
+  const link = (page, hash) => {
+    if (AUD && AUD.homePage && !page) return ROOT + AUD.homePage + (hash || "");
+    return ROOT + (page || "") + (AUD_KEY ? "?for=" + AUD_KEY : "") + (hash || "");
+  };
   const generalLink = (page, hash) => ROOT + (page || "") + (hash || "");
   const telHref = (p) => "tel:+1" + p.replace(/\D/g, "");
 
@@ -53,12 +56,12 @@
     header.className = "topbar";
     header.innerHTML = `
       <div class="container">
-        <a class="brand" href="${link("")}">${esc(P.person.short)} <span>· AI Enablement</span></a>
+        <a class="brand" href="${AUD && AUD.brand && AUD.page ? asset(AUD.page) : link("")}">${esc(P.person.short)} <span>· ${esc((AUD && AUD.brand) || "AI Enablement")}</span></a>
         <nav class="nav" aria-label="Main">
-          <a href="${link("", "#projects")}">Projects</a>
+          ${AUD && AUD.nav ? AUD.nav.map((n) => `<a href="${n.page ? asset(n.page) + (n.hash || "") : link("", n.hash)}">${esc(n.label)}</a>`).join("") : `<a href="${link("", "#projects")}">Projects</a>
           <a href="${link("toolkit/playbook/")}"${PAGE === "playbook" ? ' aria-current="page"' : ""}>Playbook</a>
           <a href="${link("toolkit/roi-calculator/")}"${PAGE === "calculator" ? ' aria-current="page"' : ""}>ROI Calculator</a>
-          <a href="${link("", "#about")}">About</a>
+          <a href="${link("", "#about")}">About</a>`}
           <a class="btn primary small" href="mailto:${esc(P.person.email)}">Contact</a>
         </nav>
       </div>`;
@@ -98,7 +101,7 @@
       <div class="container footer-grid">
         <div>
           <h2>${esc(p.name)}</h2>
-          <p>AI Enablement · ${esc(p.location)}</p>
+          <p>${esc((AUD && AUD.brand) || "AI Enablement")} · ${esc(p.location)}</p>
           <p><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${AUD && AUD.showPhone ? ` · <a href="${telHref(p.phone)}">${esc(p.phone)}</a>` : ""}</p>
           <p><a href="${esc(p.linkedinUrl)}" target="_blank" rel="noopener">${esc(p.linkedin)}</a> · <a href="${esc(p.githubUrl)}" target="_blank" rel="noopener">${esc(p.github)}</a></p>
         </div>
@@ -106,7 +109,7 @@
           <h3>Data &amp; honesty notes</h3>
           <ul>
             <li>No employer, client, or proprietary data appears anywhere in this portfolio.</li>
-            <li>${ORDER.includes("intakeTriage") ? "The intake triage test set, enablement kit, playbook," : ORDER.includes("rfpTriage") ? "The RFP triage fact sheet and test questions, enablement kit, playbook," : ORDER.includes("residentCxTriage") ? "The resident CX test set, first-AI-hire kit, playbook," : "The enablement kit, playbook,"} and calculator defaults use 100% synthetic sample data.</li>
+            <li>${AUD && AUD.footerData ? esc(AUD.footerData) : (ORDER.includes("intakeTriage") ? "The intake triage test set, enablement kit, playbook," : ORDER.includes("rfpTriage") ? "The RFP triage fact sheet and test questions, enablement kit, playbook," : ORDER.includes("residentCxTriage") ? "The resident CX test set, first-AI-hire kit, playbook," : "The enablement kit, playbook,") + " and calculator defaults use 100% synthetic sample data."}</li>
             <li>All metrics come from my own builds and logs.${ORDER.includes("multiAgent") ? " The 40+ hours/week figure is my own estimate, not a timed study." : ""} Response times were measured on a standard laptop CPU, not enterprise hardware.</li>
           </ul>
         </div>
@@ -219,6 +222,10 @@
     const links = (p.links || [])
       .map((l) => {
         if (l.hrefKey) return `<a class="btn ghost small" href="${esc(P.links[l.hrefKey])}" target="_blank" rel="noopener">${esc(l.label)} &#8599;</a>`;
+        if (l.page && l.page.includes("#")) {
+          const [pg, hash] = l.page.split("#");
+          return `<a class="btn ghost small" href="${link(pg, "#" + hash)}">${esc(l.label)}</a>`;
+        }
         return `<a class="btn ghost small" href="${link(l.page)}">${esc(l.label)}</a>`;
       })
       .join("");
@@ -240,7 +247,7 @@
           <div><h5>Governance, confidentiality &amp; human review</h5><ul class="chips">${p.governance.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></div>
           <div><h5>How a nontechnical manager maintains it</h5><p>${esc(p.maintenance)}</p></div>
         </div>
-        ${recordingBlock(p)}
+        ${recordingBlock(p)}${p.extra ? `\n        <div class="wf-extra">${p.extra}</div>` : ""}
         ${links ? `<div class="wf-links">${links}</div>` : ""}
       </article>`;
   }
@@ -248,6 +255,10 @@
   /* ---------- pages ---------- */
 
   function pageHome() {
+    if (AUD && AUD.homePage) {
+      location.replace(ROOT + AUD.homePage + location.hash);
+      return;
+    }
     const h = P.home;
     const p = P.person;
     $("#main").innerHTML = `
@@ -296,7 +307,7 @@
   function pageProject() {
     const id = body.dataset.project;
     const p = proj(id);
-    const order = ORDER.includes(id) ? ORDER : Object.keys(P.projects);
+    const order = ORDER.includes(id) ? ORDER : Object.keys(P.projects).filter((k) => !P.projects[k].audienceOnly);
     const i = order.indexOf(id);
     const prev = proj(order[(i - 1 + order.length) % order.length]);
     const next = proj(order[(i + 1) % order.length]);
@@ -651,15 +662,18 @@
         ${projectCards(true)}
       </div></section>`,
       a.principles && ((alt) => principlesBlock(a.principles, alt)),
+      a.architecture && ((alt) => architectureBlock(a.architecture, alt)),
+      a.riskMatrix && ((alt) => riskMatrixBlock(a.riskMatrix, alt)),
+      a.archScorer && ((alt) => archScorerBlock(a.archScorer, alt)),
       a.calculator && ((alt) => `<section class="block${alt}" id="calculator"><div class="container">
         ${sectionHead(a.calculator.eyebrow, a.calculator.title, esc(a.calculator.text))}
         <span class="badge-synthetic">Pre-filled with synthetic example inputs. These are not measured results; replace them with your team's baseline.</span>
         <div class="calc-embed">${calcMarkup()}</div>
       </div></section>`),
-      (alt) => `<section class="block${alt}"><div class="container">
+      !a.hideToolkit && ((alt) => `<section class="block${alt}"><div class="container">
         ${sectionHead("Toolkit", a.toolkitHeading || "The enablement kit, with litigation-support examples.")}
         ${toolkitCards()}
-      </div></section>`
+      </div></section>`)
     ].filter(Boolean);
     $("#main").innerHTML = `
       <section class="hero"><div class="container hero-grid">
@@ -680,9 +694,166 @@
       </div></section>
 
       ${sections.map((section, i) => section(i % 2 ? " alt" : "")).join("")}
-
+${a.about ? `      <section class="block" id="about"><div class="container about">
+        ${sectionHead("About", esc(p.name))}
+        <p>${esc(a.about)}</p>
+        <p><a href="${esc(p.linkedinUrl)}" target="_blank" rel="noopener">View my LinkedIn profile &#8599;</a></p>
+      </div></section>
+` : ""}
       ${contactCta(`I'd welcome a conversation about the ${esc(a.role)} role.`)}`;
     if (a.calculator) initCalc(a.variant);
+    if (a.archScorer) initArchScorer(a.archScorer);
+  }
+
+  function architectureBlock(m, alt) {
+    return `<section class="block${alt}" id="architecture"><div class="container">
+        ${sectionHead(m.eyebrow, m.title, esc(m.text))}
+        <figure class="diagram arch-diagram"><img src="${asset(m.diagram)}" alt="${esc(m.diagramAlt)}"></figure>
+        <div class="arch-grid">${m.layers.map((x, i) => `<div class="value-card"><span class="role-ref">Layer ${i + 1}</span><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p></div>`).join("")}</div>
+        <div class="panel arch-panel">
+          <div class="panel-head"><h3>${esc(m.patternsTitle)}</h3><span class="panel-sub">${esc(m.patternsSub)}</span></div>
+          <div class="calc-table-wrap"><table class="arch-table">
+            <thead><tr><th scope="col">Pattern</th><th scope="col">IP sensitivity</th><th scope="col">Latency budget</th><th scope="col">Eval rigor</th><th scope="col">Risk profile</th><th scope="col">Synthetic fit</th></tr></thead>
+            <tbody>${m.patterns.map((x) => `<tr><th scope="row">${esc(x.name)}</th><td>${esc(x.ip)}</td><td>${esc(x.latency)}</td><td>${esc(x.eval)}</td><td>${esc(x.risk)}</td><td>${esc(x.fit)}</td></tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+      </div></section>`;
+  }
+
+  function riskMatrixBlock(m, alt) {
+    return `<section class="block${alt}" id="governance"><div class="container">
+        ${sectionHead(m.eyebrow, m.title, esc(m.text))}
+        <div class="panel">
+          <div class="panel-head"><h3>${esc(m.matrixTitle)}</h3><span class="panel-sub">${esc(m.matrixSub)}</span></div>
+          <div class="calc-table-wrap"><table class="arch-table">
+            <thead><tr><th scope="col">Data class</th><th scope="col">Green</th><th scope="col">Yellow</th><th scope="col">Red</th></tr></thead>
+            <tbody>${m.rows.map((x) => `<tr><th scope="row">${esc(x.data)}</th><td class="z-green">${esc(x.green)}</td><td class="z-yellow">${esc(x.yellow)}</td><td class="z-red">${esc(x.red)}</td></tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>${esc(m.checkTitle)}</h3><span class="panel-sub">${esc(m.checkSub)}</span></div>
+          <div class="checklist-cols">${m.checks.map((c) => `<div class="check-card"><h4>${esc(c.title)}</h4><ul class="checks">${c.items.map((v) => `<li>${esc(v)}</li>`).join("")}</ul></div>`).join("")}</div>
+        </div>
+      </div></section>`;
+  }
+
+  /* ---------- architecture & value/risk scorer (opt-in per audience) ---------- */
+
+  const ARCH_PATTERNS = [
+    "Private/On-Device RAG",
+    "Enterprise Cloud RAG",
+    "Deterministic Triage/Workflow Agent",
+    "Bounded Human-in-the-Loop Assistant"
+  ];
+  let archRows = [];
+  let archCfg = null;
+
+  function recommendPattern(r) {
+    if (r.decision === "Hard control") return "Deterministic Triage/Workflow Agent";
+    if (r.ip === "High") return "Private/On-Device RAG";
+    if (r.decision === "Open-ended draft") return "Bounded Human-in-the-Loop Assistant";
+    if (r.ip === "Low" || r.latency === "Interactive") return "Enterprise Cloud RAG";
+    return "Private/On-Device RAG";
+  }
+
+  function archScore(r) {
+    const value = num(r.value);
+    const feasibility = num(r.feasibility);
+    const risk = num(r.risk);
+    const score = (value * 0.45 + feasibility * 0.35 + (6 - risk) * 0.2);
+    const hours = rowSaved(r);
+    return { score, hours };
+  }
+
+  function archScorerBlock(m, alt) {
+    return `<section class="block${alt}" id="scorer"><div class="container">
+        ${sectionHead(m.eyebrow, m.title, esc(m.text))}
+        <span class="badge-synthetic">100% synthetic sample data for fictional Prairie Thermal Systems. Scores and minutes are illustration only, not measured results.</span>
+        <div class="calc calc-embed">
+          <div class="calc-table-wrap"><table class="calc-table arch-scorer">
+            <thead id="arch-head"></thead>
+            <tbody id="arch-body"></tbody>
+          </table></div>
+          <div class="calc-actions">
+            <button class="btn ghost small" type="button" id="arch-reset">Reset to synthetic example</button>
+            <button class="btn primary small" type="button" id="arch-export">Download my scores (CSV)</button>
+            <a class="btn ghost small" href="${asset(CSV_TEMPLATE)}" download>Download architecture &amp; value/risk template (CSV)</a>
+          </div>
+          <div class="calc-results" id="arch-results" aria-live="polite"></div>
+          <p class="calc-method" id="arch-method"></p>
+        </div>
+      </div></section>`;
+  }
+
+  function initArchScorer(cfg) {
+    archCfg = cfg;
+    archRows = cfg.rows.map((r) => Object.assign({}, r));
+    const fields = [
+      { key: "task", label: "Use case", type: "text" },
+      { key: "dept", label: "Department", type: "text" },
+      { key: "ip", label: "IP sensitivity", type: "select", options: ["Low", "Medium", "High"] },
+      { key: "latency", label: "Latency budget", type: "select", options: ["Interactive", "Near-real-time", "Batch"] },
+      { key: "decision", label: "Decision type", type: "select", options: ["Cited lookup", "Hard control", "Open-ended draft"] },
+      { key: "value", label: "Value (1-5)", step: 1 },
+      { key: "feasibility", label: "Feasibility (1-5)", step: 1 },
+      { key: "risk", label: "Risk (1-5)", step: 1 }
+    ];
+    const draw = () => {
+      $("#arch-head").innerHTML = `<tr>${fields.map((f) => `<th scope="col">${esc(f.label)}</th>`).join("")}<th scope="col">Recommended pattern</th><th scope="col">Value/risk score</th><th scope="col">Hours saved / month</th></tr>`;
+      $("#arch-body").innerHTML = archRows.map((r, i) => `<tr>
+        ${fields.map((f) => {
+          const attrs = `aria-label="${esc(f.label)}" data-i="${i}" data-k="${f.key}"`;
+          if (f.type === "select") return `<td><select ${attrs}>${f.options.map((o) => `<option${o === r[f.key] ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></td>`;
+          if (f.type === "text") return `<td><input type="text" ${attrs} value="${esc(r[f.key])}"></td>`;
+          return `<td><input type="number" min="0" step="${f.step}" ${attrs} value="${esc(r[f.key])}"></td>`;
+        }).join("")}
+        <td id="arch-pat-${i}"></td><td class="saved" id="arch-score-${i}"></td><td class="saved" id="arch-hours-${i}"></td>
+      </tr>`).join("");
+      document.querySelectorAll("#arch-body input, #arch-body select").forEach((inp) => inp.addEventListener(inp.tagName === "SELECT" ? "change" : "input", (e) => {
+        const { i, k } = e.target.dataset;
+        archRows[+i][k] = e.target.type === "number" ? num(e.target.value) : e.target.value;
+        drawArchResults();
+      }));
+      drawArchResults();
+    };
+    draw();
+    $("#arch-reset").addEventListener("click", () => { archRows = archCfg.rows.map((r) => Object.assign({}, r)); draw(); });
+    $("#arch-export").addEventListener("click", () => {
+      const header = ["Use Case", "Department", "IP Sensitivity", "Latency Budget", "Decision Type", "Business Value (1-5)", "Feasibility (1-5)", "Risk (1-5)", "Tasks per Month", "Baseline Min per Task", "After Min per Task", "Adoption %", "Recommended Pattern", "Value/Risk Score", "Hours Saved per Month"];
+      const lines = [header.map(csvCell).join(",")];
+      archRows.forEach((r) => {
+        const s = archScore(r);
+        lines.push([r.task, r.dept, r.ip, r.latency, r.decision, r.value, r.feasibility, r.risk, r.perMonth, r.baseMin, r.afterMin, r.adoption, recommendPattern(r), s.score.toFixed(2), s.hours.toFixed(1)].map(csvCell).join(","));
+      });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+      a.download = "ai-architecture-value-risk-scorer.csv";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    });
+    $("#arch-method").textContent = cfg.method;
+  }
+
+  function drawArchResults() {
+    let hours = 0, value = 0;
+    const counts = {};
+    ARCH_PATTERNS.forEach((p) => (counts[p] = 0));
+    archRows.forEach((r, i) => {
+      const s = archScore(r);
+      const pat = recommendPattern(r);
+      counts[pat] += 1;
+      hours += s.hours;
+      value += s.score;
+      document.getElementById("arch-pat-" + i).textContent = pat;
+      document.getElementById("arch-score-" + i).textContent = fmt(s.score, 1) + " / 5";
+      document.getElementById("arch-hours-" + i).textContent = fmt(s.hours);
+    });
+    const cards = [
+      { v: fmt(archRows.length ? value / archRows.length : 0, 1) + " / 5", l: "average value/risk score across these synthetic use cases" },
+      { v: fmt(hours), l: "illustrative hours saved per month" }
+    ].concat(ARCH_PATTERNS.map((p) => ({ v: String(counts[p]), l: p })));
+    $("#arch-results").innerHTML = cards.map((c) => `<div class="result-card"><b>${esc(c.v)}</b><span>${esc(c.l)}</span></div>`).join("");
   }
 
   function roleMapBlock(m, alt) {

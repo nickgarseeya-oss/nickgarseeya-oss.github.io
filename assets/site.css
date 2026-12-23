@@ -386,3 +386,24 @@ section.block.tight { padding-top: 36px; }
   .site-footer h2, .site-footer h3 { color: var(--navy); }
   .site-footer a { color: var(--teal); }
 }
+
+/* Koch KES architecture blocks */
+.arch-diagram { margin: 0 0 18px; }
+.arch-diagram img { width: 100%; height: auto; display: block; }
+.arch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.arch-panel { margin-top: 8px; }
+table.arch-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px; }
+table.arch-table th, table.arch-table td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+table.arch-table thead th { background: var(--bg); color: var(--navy); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+table.arch-table tbody th { color: var(--navy); font-weight: 700; }
+table.arch-table td.z-green { background: var(--green-soft); }
+table.arch-table td.z-yellow { background: var(--amber-soft); }
+table.arch-table td.z-red { background: var(--red-soft); }
+.wf-extra { margin-top: 16px; }
+.wf-extra .arch-grid { margin-top: 12px; }
+@media (max-width: 900px) { .arch-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .arch-grid { grid-template-columns: 1fr; } }
+table.arch-scorer { min-width: 0; table-layout: fixed; }
+table.arch-scorer th, table.arch-scorer td { padding: 6px 5px; font-size: 12px; }
+table.arch-scorer input, table.arch-scorer select { width: 100%; min-width: 0; }
+table.arch-scorer th:first-child, table.arch-scorer td:first-child { width: 16%; }

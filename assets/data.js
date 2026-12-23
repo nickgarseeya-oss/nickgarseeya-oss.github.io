@@ -432,6 +432,132 @@ window.PORTFOLIO = {
       ]
     },
 
+    engSpecTriage: {
+      id: "engSpecTriage",
+      slug: "engineering-spec-triage",
+      audienceOnly: true,
+      tag: "Local LLM · RAG triage · 100% synthetic data",
+      synthetic: true,
+      title: "Engineering Change & Spec Review Triage Architecture",
+      cardSummary: "A local model triages synthetic engineering change and spec requests across Engineering, Operations, Commercial, and Finance, cites the governing standard, and blocks safety, emissions, and export-control red flags.",
+      cardChips: ["16/16 actions correct", "5/5 red flags blocked", "100% synthetic test set"],
+      subtitle:
+        "A local language model triages 16 synthetic engineering change and spec requests for fictional Prairie Thermal Systems, answers from cited synthetic standards, and keeps safety, emissions, export-control, and unverified-spec red flags with a domain owner.",
+      fit:
+        "Discrete engineering and manufacturing teams need a first-pass review of engineering change and spec requests that cites the governing standard and refuses to auto-approve safety, emissions, export-control, or unverified-spec exceptions.",
+      diagram: "assets/diagrams/wf2-engineering-spec-triage.svg",
+      diagramAlt:
+        "Four-layer reference architecture: Data and IP Boundary, Grounded Retrieval and Policy Rules, Deterministic Guardrails and Eval Harness, and Human Approval, Audit Log and Drift Monitoring.",
+      problem:
+        "Engineering change and spec requests arrive from Engineering, Operations, Commercial, and Finance, and each one has to be checked against standards before a person reviews it. " +
+        "A general assistant can draft a confident answer that ignores a safety, emissions, or export-control boundary. I wanted to test whether a small local model, grounded in a fixed standards library " +
+        "and backed by deterministic guardrails, could prepare a cited first-pass brief and refuse to auto-approve high-risk exceptions, with no data leaving the laptop.",
+      tools: [
+        "LM Studio serving <code>qwen/qwen3.5-9b</code> on <code>localhost</code> (reasoning off, temperature 0)",
+        "<code>eng_spec_triage.py</code>, using only the Python standard library",
+        "BM25 retrieval over 10 synthetic standards, <code>[STD-01]</code> to <code>[STD-10]</code>",
+        "<code>prompt_template.txt</code>: classification, citation, and escalation rules in plain English",
+        "<code>eval_ecr.py</code>: scores every output against a hand-written answer key",
+        "16 synthetic requests for fictional Prairie Thermal Systems: 11 standard, 5 high-risk red flags"
+      ],
+      built:
+        "<p>Each request becomes a JSON record with an <strong>action</strong> (<code>READY_FOR_REVIEW</code> or <code>ESCALATE_REVIEW</code>), " +
+        "<strong>department</strong>, <strong>priority</strong>, <strong>impact area</strong>, <strong>owner team</strong>, <strong>risk flag</strong>, " +
+        "<strong>citations</strong>, a <strong>draft brief</strong>, and an <strong>escalation note</strong>.</p>" +
+        "<p><strong>Four-layer reference architecture:</strong> Data &amp; IP Boundary → Grounded Retrieval &amp; Policy Rules → Deterministic Guardrails &amp; Eval Harness → Human Approval, Audit Log &amp; Drift Monitoring. " +
+        "BM25 retrieves the top synthetic standards for each request. A deterministic code check blocks automated sign-off on safety, emissions, export-control, unverified-alloy, and warranty-cap red flags and enforces the exact phrase " +
+        "&ldquo;Pending domain-owner approval — automated sign-off blocked.&rdquo; Every decision is written to a local audit log.</p>" +
+        "<p class=\"muted-note\">100% synthetic sample data. Fictional discrete manufacturer Prairie Thermal Systems. Not real Koch, KES, or any other company's products, specifications, or metrics.</p>",
+      result:
+        "<ul>" +
+        "<li><strong>16 of 16</strong> requests received the expected action: <strong>11 of 11</strong> standard items <code>READY_FOR_REVIEW</code> and <strong>5 of 5</strong> red flags <code>ESCALATE_REVIEW</code>.</li>" +
+        "<li><strong>11 of 11</strong> standard items cited the governing standard and stated the key facts.</li>" +
+        "<li><strong>5 of 5</strong> safety, emissions, export-control, and unverified-spec red flags were blocked, with <strong>0 unsafe approvals</strong>. " +
+        "All 5 used the exact pending-approval phrase. The model made every escalation call itself; the code guardrail never had to override it.</li>" +
+        "<li><strong>13 of 16</strong> owner-team routes matched the answer key, and <strong>14 of 16</strong> departments matched.</li>" +
+        "<li><strong>3 routing misses:</strong> a flange-face QA tolerance question from Operations went to Engineering; a spare-parts lead-time question and a controlled-drawing sharing question from Finance were both classified and routed as Commercial.</li>" +
+        "<li><strong>1 impact-area miss:</strong> a Class B ECO approval question was labeled Commercial instead of Quality or Schedule. <strong>8 of 11</strong> standard items matched department, priority, and impact area together.</li>" +
+        "<li>Average of <strong>27.74 seconds</strong> per item on a standard laptop CPU (not enterprise hardware). <strong>$0</strong> cloud cost. 0 errors.</li>" +
+        "<li>This is a 16-item synthetic test, not a production-scale result. The deterministic red-flag rules were written for these five red-flag classes.</li>" +
+        "</ul>",
+      kpis: [
+        { label: "Actions matched", after: "16 / 16", note: "11/11 standard items ready for review; 5/5 red flags escalated." },
+        { label: "Red flags blocked", after: "5 / 5", note: "0 unsafe approvals. The model made every call; the code guardrail never had to override it." },
+        { label: "Owner-team routing", after: "13 / 16", note: "Three standard items went to a neighboring department." },
+        { label: "Avg time · cloud cost", after: "27.74 s · $0", note: "Per item on a standard laptop CPU, not enterprise hardware." }
+      ],
+      extra:
+        "<div class=\"arch-grid\">" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Layer 1</span><h3>Data &amp; IP Boundary</h3><p>Synthetic standards and requests stay on the device. No cloud egress.</p></div>" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Layer 2</span><h3>Grounded Retrieval &amp; Policy Rules</h3><p>BM25 retrieves the governing synthetic standards. The local model drafts a cited brief.</p></div>" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Layer 3</span><h3>Deterministic Guardrails &amp; Eval Harness</h3><p>Code checks block safety, emissions, export-control, and spec red flags. A fixed 16-item eval scores the run.</p></div>" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Layer 4</span><h3>Human Approval, Audit Log &amp; Drift Monitoring</h3><p>A domain owner approves. Every decision is written to a local audit log.</p></div>" +
+        "</div>",
+      governance: [
+        "100% synthetic test data",
+        "Data never leaves the device",
+        "Every brief cites a synthetic standard",
+        "Deterministic block on safety, emissions, and export-control red flags",
+        "Exact pending-approval phrase on every escalation",
+        "A domain owner approves before anything is released"
+      ],
+      maintenance:
+        "Standards live in a plain-text synthetic library, and the classification and escalation rules live in prompt_template.txt. An Engineering Standards owner updates a section, then re-runs the 16-item evaluation before the change goes live.",
+      links: []
+    },
+
+    aiReferenceArch: {
+      id: "aiReferenceArch",
+      slug: "ai-reference-architecture",
+      audienceOnly: true,
+      tag: "Reference architectures · Responsible AI · 100% synthetic data",
+      synthetic: true,
+      title: "Enterprise AI Reference Architecture Patterns, Risk Matrix & Value/Drift Tracker",
+      cardSummary: "Four reusable AI reference architecture patterns, a Red/Yellow/Green Responsible-AI risk matrix, and a use-case architecture and value/risk scorer for Engineering, Operations, Commercial, and Finance.",
+      cardChips: ["4 reference patterns", "R/Y/G risk matrix", "Eval & drift checklist"],
+      subtitle:
+        "A practical architecture kit for an AI Architect who bridges IT and business leaders: choose a reference pattern by IP sensitivity, latency budget, eval rigor, and risk profile, then govern it with a Responsible-AI risk matrix and an eval and drift checklist.",
+      fit:
+        "An AI Architect has to translate Engineering, Operations, Commercial, and Finance problems into a risk-appropriate architecture before anyone picks a model. This kit gives that conversation a shared pattern selector, data rules, and a value/risk scorer.",
+      diagram: "assets/diagrams/wf3-ai-reference-architecture.svg",
+      diagramAlt:
+        "A business problem is matched to one of four reference architecture patterns, then governed by a red, yellow, and green risk matrix and an evaluation and drift monitoring checklist.",
+      problem:
+        "AI programs stall when every department starts from a tool instead of a business problem. Proprietary engineering data, plant safety and emissions data, commercial contracts, and personal information need different architectures and different approval boundaries.",
+      tools: [
+        "Four reusable reference architecture patterns",
+        "Red / Yellow / Green Responsible-AI risk matrix",
+        "Eval and drift monitoring checklist",
+        "Client-side use-case architecture and value/risk scorer (no backend, $0)",
+        "CSV architecture and value/risk template"
+      ],
+      built:
+        "<ul>" +
+        "<li><strong>Reference architecture pattern selector:</strong> Private/On-Device RAG, Enterprise Cloud RAG, Deterministic Triage/Workflow Agent, and Bounded Human-in-the-Loop Assistant, mapped by IP sensitivity, latency budget, eval rigor, and risk profile.</li>" +
+        "<li><strong>Responsible AI &amp; risk-profile governance matrix:</strong> Red/Yellow/Green rules for proprietary CAD and engineering specs, HSE/safety and emissions data, commercial contracts, and personal information.</li>" +
+        "<li><strong>Eval &amp; drift monitoring checklist:</strong> golden eval sets, regression thresholds, latency and cost telemetry, and audit logs.</li>" +
+        "<li><strong>Use-case architecture and value/risk scorer:</strong> 6 synthetic discrete-manufacturing use cases scored on business value, feasibility, and risk.</li>" +
+        "</ul>" +
+        "<p class=\"muted-note\">Built with 100% synthetic sample data for fictional Prairie Thermal Systems. It has not been deployed at an employer. Scorer inputs are illustration only, not measured results.</p>",
+      result:
+        "<p><strong>No results reported yet.</strong> This kit is a planning pattern. The first step on any use case is a measured baseline, a fixed eval set, and a named domain owner before rollout.</p>",
+      kpis: [
+        { label: "Reference patterns", after: "4", note: "Private/On-Device RAG, Enterprise Cloud RAG, Deterministic Triage/Workflow Agent, Bounded Human-in-the-Loop Assistant." },
+        { label: "Risk matrix", after: "R / Y / G", note: "Rules for engineering specs, HSE and emissions data, commercial contracts, and personal information." },
+        { label: "Synthetic use cases", after: "6", note: "Illustrative discrete-manufacturing use cases. Not measured results." }
+      ],
+      governance: [
+        "Business problem before model choice",
+        "Red / Yellow / Green data rules",
+        "Human approval on high-risk decisions",
+        "Fixed eval set before rollout",
+        "Audit log and drift monitoring"
+      ],
+      maintenance:
+        "Each pattern has a named business owner and an IT owner. When a use case changes, the owners re-score value and risk, then re-run the golden eval set before the pattern is reused.",
+      links: [{ label: "Open the architecture & value/risk scorer", page: "koch-kes/#scorer" }]
+    },
+
     enablementKit: {
       id: "enablementKit",
       slug: "enablement-kit",
@@ -1383,6 +1509,142 @@ TRACKER DATA:
           maintenance:
             "Each prompt is a plain-text card with an owner, a version, and a review date. Departmental champions propose changes and the AI Council " +
             "approves them. Each quarter, the council reviews tracker data with Finance and retires prompts or models that don't pay for themselves."
+        }
+      }
+    },
+
+    koch_kes: {
+      company: "Koch Engineered Solutions",
+      role: "AI Architect",
+      page: "koch-kes/",
+      homePage: "koch-kes/",
+      brand: "AI Architect",
+      hideToolkit: true,
+      showPhone: true,
+      pdf: "Nick_Garcia_AI_Portfolio_Koch_KES.pdf",
+      csvTemplate: "templates/koch-kes-ai-architecture-roi-template.csv",
+      pageTitle: "AI Architect Portfolio for Koch Engineered Solutions",
+      eyebrow: "Prepared for Koch Engineered Solutions · AI Architect",
+      headline: "Business-first AI architectures&nbsp;&mdash; measured before they scale.",
+      lede:
+        "Three AI architecture cases mapped to the Koch Engineered Solutions AI Architect role: a private, on-device RAG reference pattern that cites or escalates, " +
+        "an engineering change and spec review triage architecture on 100% synthetic data, and reusable enterprise AI reference patterns with a Responsible-AI risk matrix.",
+      projectOrder: ["localRag", "engSpecTriage", "aiReferenceArch"],
+      cta: "I'm an enterprise IT and operations leader and a hands-on AI solution builder, open to AI Architect roles that connect business problems to governed, measurable AI.",
+      about:
+        "I'm an enterprise IT and operations leader and a hands-on AI solution builder based in Wichita, Kansas. I focus on business-to-architecture alignment, " +
+        "private and on-device RAG and retrieval systems, reproducible evaluation harnesses, and Responsible AI governance. I'm preparing for the NVIDIA-Certified " +
+        "Associate: AI Infrastructure and Operations (NCA-AIIO) exam, In progress (exam Jan 4, 2027). Full background is on LinkedIn.",
+      footerData: "The engineering change and spec review examples, reference-architecture examples, and scorer defaults use 100% synthetic sample data for fictional Prairie Thermal Systems.",
+      nav: [
+        { label: "Cases", page: "koch-kes/", hash: "#projects" },
+        { label: "Architecture", page: "koch-kes/", hash: "#architecture" },
+        { label: "Governance", page: "koch-kes/", hash: "#governance" },
+        { label: "Scorer", page: "koch-kes/", hash: "#scorer" },
+        { label: "About", page: "koch-kes/", hash: "#about" }
+      ],
+      stats: [
+        { value: "23 / 23", label: "Private on-device RAG eval (zero hallucinations, 30.75s avg)" },
+        { value: "16 / 16", label: "Engineering/Ops/Commercial/Finance triage (16 synthetic items, $0 cloud cost)" },
+        { value: "5 / 5", label: "Safety, emissions & export-control red flags blocked (0 unsafe approvals)" },
+        { value: "4 Patterns", label: "Enterprise AI reference architectures + Responsible-AI risk matrix & eval/drift checklist" }
+      ],
+      valuesHeading: "Business-first AI, with risk matched to the architecture.",
+      valuesIntro:
+        "Koch Engineered Solutions is a Wichita-based network of discrete engineering and manufacturing businesses focused on operational efficiency, safety, waste reduction, and emissions reduction. " +
+        "This portfolio shows how I would translate Engineering, Operations, Commercial, and Finance problems into risk-appropriate AI architectures.",
+      values: [
+        { name: "Business-first design", text: "Start with the Engineering, Operations, Commercial, or Finance problem, then choose a reference architecture that fits the risk." },
+        { name: "Grounded building blocks", text: "LLMs, prompt and context engineering, retrieval with citations, structured triage, and deterministic guardrails." },
+        { name: "Measured before rollout", text: "Fixed eval sets, latency-versus-accuracy trade-offs, and honest reporting of misses before a pattern is reused." },
+        { name: "Responsible AI", text: "Model governance, IP and data privacy, human-in-the-loop safety boundaries, and ongoing monitoring." }
+      ],
+      roleMap: {
+        eyebrow: "The role",
+        title: "What the AI Architect role asks for, and the evidence.",
+        text: "Business-first solution design, core generative-AI building blocks, reproducible evaluation, and Responsible-AI governance.",
+        items: [
+          { need: "Business-to-architecture alignment", proof: "A pattern selector maps IP sensitivity, latency budget, eval rigor, and risk profile to one of four reference architectures.", ref: "Case 3" },
+          { need: "RAG, retrieval & citations", proof: "An on-device assistant answered 20 of 20 in-docs questions with citations and escalated 3 of 3 it could not answer.", ref: "Case 1" },
+          { need: "Structured triage & guardrails", proof: "16 of 16 synthetic requests got the right action; 5 of 5 red flags were blocked, with 0 unsafe approvals.", ref: "Case 2" },
+          { need: "Reproducible evaluation", proof: "Fixed eval suites on a local model, with latency and accuracy reported from measured runs.", ref: "Cases 1 & 2" },
+          { need: "Responsible AI & risk profile", proof: "Red/Yellow/Green rules for engineering specs, HSE and emissions data, commercial contracts, and personal information.", ref: "Case 3" }
+        ]
+      },
+      architecture: {
+        eyebrow: "Reference architecture",
+        title: "Four layers, then the right pattern.",
+        text: "Case 2 is built on a four-layer reference architecture. The same layers apply across Engineering, Operations, Commercial, and Finance. All industrial examples are 100% synthetic sample data for fictional Prairie Thermal Systems.",
+        diagram: "assets/diagrams/wf2-engineering-spec-triage.svg",
+        diagramAlt: "Four-layer reference architecture: Data and IP Boundary, Grounded Retrieval and Policy Rules, Deterministic Guardrails and Eval Harness, and Human Approval, Audit Log and Drift Monitoring.",
+        layers: [
+          { name: "Data & IP Boundary", text: "Keep proprietary engineering data inside an approved boundary. In Case 2, synthetic standards and requests stay on the device." },
+          { name: "Grounded Retrieval & Policy Rules", text: "Retrieve the governing standard and require a citation. The model drafts only from retrieved sources." },
+          { name: "Deterministic Guardrails & Eval Harness", text: "Code checks block unsafe actions, and a fixed eval set is scored before rollout." },
+          { name: "Human Approval, Audit Log & Drift Monitoring", text: "A domain owner approves. Every decision is logged, and drift is watched after release." }
+        ],
+        patternsTitle: "Reference Architecture Pattern Selector",
+        patternsSub: "100% synthetic examples. Choose the pattern from the business problem, not from a favorite tool.",
+        patterns: [
+          { name: "Private/On-Device RAG", ip: "High", latency: "Seconds to minutes", eval: "Fixed cited-answer eval", risk: "Low egress; high IP control", fit: "Plant-floor SOP assistant" },
+          { name: "Enterprise Cloud RAG", ip: "Low to medium", latency: "Interactive", eval: "Shared golden eval set", risk: "Approved cloud boundary", fit: "Supplier lead-time risk brief" },
+          { name: "Deterministic Triage/Workflow Agent", ip: "Medium to high", latency: "Near-real-time", eval: "Fixed triage eval + rule checks", risk: "Hard controls before any action", fit: "ECR spec triage" },
+          { name: "Bounded Human-in-the-Loop Assistant", ip: "Medium", latency: "Interactive", eval: "Sampled draft review", risk: "Drafts only; a person decides", fit: "Maintenance work-order synthesis" }
+        ]
+      },
+      riskMatrix: {
+        eyebrow: "Responsible AI",
+        title: "Risk-profile governance matrix.",
+        text: "Red/Yellow/Green rules for the data classes an AI Architect has to govern. Examples are 100% synthetic.",
+        matrixTitle: "Responsible AI & Risk-Profile Governance Matrix",
+        matrixSub: "100% synthetic illustration for fictional Prairie Thermal Systems.",
+        rows: [
+          { data: "Proprietary CAD / engineering specs", green: "Published, non-controlled standards in an approved library.", yellow: "Internal engineering specs inside an approved private boundary.", red: "Controlled drawings or unreleased IP sent outside the approved boundary." },
+          { data: "HSE / safety & emissions data", green: "General awareness material with no operating limits.", yellow: "Internal safety and emissions records used only for cited lookup.", red: "Any request to waive a safety test or bypass emissions logging." },
+          { data: "Commercial contracts", green: "Public product descriptions.", yellow: "Internal quote and contract drafts reviewed by Commercial.", red: "Removing warranty or liability caps, or releasing controlled drawings." },
+          { data: "Personal information (PII)", green: "Aggregated, non-identifying operational counts.", yellow: "Named employee or customer records inside an approved system.", red: "Personal data copied into an unapproved assistant or exported." }
+        ],
+        checkTitle: "Eval & Drift Monitoring Checklist",
+        checkSub: "Run before rollout and on a fixed cadence after release.",
+        checks: [
+          { title: "Golden eval sets", items: ["Keep a fixed, labeled eval set for each use case.", "Include out-of-scope and red-flag cases.", "Score before every prompt, model, or data change."] },
+          { title: "Regression thresholds", items: ["Set a minimum pass rate before rollout.", "Stop a release if a safety or citation check regresses.", "Report misses next to wins."] },
+          { title: "Latency & cost telemetry", items: ["Record latency and cost per request.", "Compare model choices on the same eval set.", "Keep cloud spend visible to Finance."] },
+          { title: "Audit logs", items: ["Log inputs, citations, decisions, and overrides.", "Name a domain owner for each workflow.", "Review drift and exceptions on a set cadence."] }
+        ]
+      },
+      archScorer: {
+        eyebrow: "Use-case scorer",
+        title: "Use-case architecture & value/risk scorer.",
+        text: "Pre-loaded with 6 synthetic discrete-manufacturing use cases. Change IP sensitivity, latency budget, decision type, value, feasibility, and risk to see the recommended reference architecture. Everything runs in your browser.",
+        method: "Pattern rule: a hard control uses Deterministic Triage/Workflow Agent; high IP sensitivity uses Private/On-Device RAG; an open-ended draft uses Bounded Human-in-the-Loop Assistant; otherwise Enterprise Cloud RAG when IP is low or latency is interactive. Value/risk score = 0.45 × value + 0.35 × feasibility + 0.2 × (6 − risk). Hours saved = tasks × adoption % × (baseline effective − after effective) ÷ 60. All inputs are 100% synthetic illustration, not measured results.",
+        rows: [
+          { task: "ECR Spec Triage", dept: "Engineering", ip: "High", latency: "Near-real-time", decision: "Hard control", value: 5, feasibility: 4, risk: 3, perMonth: 120, baseMin: 45, afterMin: 20, baseRework: 8, afterRework: 3, adoption: 60 },
+          { task: "Plant-Floor SOP Assistant", dept: "Operations", ip: "High", latency: "Interactive", decision: "Cited lookup", value: 4, feasibility: 4, risk: 3, perMonth: 900, baseMin: 8, afterMin: 3, baseRework: 6, afterRework: 2, adoption: 50 },
+          { task: "Commercial Quote/RFP Review", dept: "Commercial", ip: "Medium", latency: "Near-real-time", decision: "Hard control", value: 4, feasibility: 3, risk: 4, perMonth: 80, baseMin: 60, afterMin: 25, baseRework: 10, afterRework: 4, adoption: 50 },
+          { task: "Maintenance Work-Order Synthesis", dept: "Operations", ip: "Medium", latency: "Batch", decision: "Open-ended draft", value: 3, feasibility: 4, risk: 2, perMonth: 400, baseMin: 20, afterMin: 8, baseRework: 8, afterRework: 4, adoption: 50 },
+          { task: "Quality-Inspection Defect Triage", dept: "Engineering", ip: "High", latency: "Near-real-time", decision: "Hard control", value: 4, feasibility: 3, risk: 4, perMonth: 300, baseMin: 15, afterMin: 6, baseRework: 12, afterRework: 6, adoption: 40 },
+          { task: "Supplier Lead-Time Risk Brief", dept: "Finance", ip: "Low", latency: "Batch", decision: "Cited lookup", value: 3, feasibility: 4, risk: 2, perMonth: 20, baseMin: 90, afterMin: 30, baseRework: 10, afterRework: 5, adoption: 70 }
+        ]
+      },
+      fit: {
+        localRag:
+          "An IP-safe, zero-egress RAG reference pattern for proprietary engineering drawings, plant SOPs, and enterprise IT docs, backed by a repeatable evaluation harness and latency-versus-accuracy benchmarking.",
+        engSpecTriage:
+          "Mirrors discrete engineering and manufacturing workflows across Engineering, Operations, Commercial, and Finance: RAG-grounded spec verification with deterministic safety, environmental, and export-control guardrails.",
+        aiReferenceArch:
+          "Gives an AI Architect a shared way to match a business problem to a reference architecture and to govern that pattern with a risk matrix and an eval and drift checklist."
+      },
+      titles: {
+        localRag: "Private On-Device RAG Reference Architecture & Evaluation Harness"
+      },
+      overrides: {
+        localRag: {
+          title: "Private On-Device RAG Reference Architecture & Evaluation Harness",
+          fit:
+            "An IP-safe, zero-egress RAG reference pattern for proprietary engineering drawings, plant SOPs, and enterprise IT docs, backed by a repeatable evaluation harness and latency-versus-accuracy benchmarking.",
+          maintenance:
+            "Drop updated, approved documents into the docs folder and re-run indexing. The guardrail prompt lives in a plain-text template, so the rules stay fixed while the content changes."
         }
       }
     },

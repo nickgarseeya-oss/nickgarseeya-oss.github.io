@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t2e d2e">
+  <title id="t2e">Four-layer engineering change and spec review triage reference architecture</title>
+  <desc id="d2e">Four layers inside a local boundary. Layer 1 Data and IP Boundary holds synthetic engineering standards and requests on the device. Layer 2 Grounded Retrieval and Policy Rules retrieves cited standards for a local language model. Layer 3 Deterministic Guardrails and Eval Harness blocks safety, emissions, export-control, and spec red flags. Layer 4 Human Approval, Audit Log and Drift Monitoring leaves sign-off with a domain owner.</desc>
+  <defs>
+    <marker id="ar2e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 11.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .hw{font:600 11.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff}
+    .sw{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#D8EEF0}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.05em}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+    .n{font:700 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0E7C86}
+  </style>
+  <text x="14" y="20" class="lbl">100% SYNTHETIC SAMPLE DATA · FICTIONAL PRAIRIE THERMAL SYSTEMS</text>
+  <rect x="10" y="30" width="740" height="188" rx="12" fill="#F4F6F9" stroke="#0E7C86" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <rect x="22" y="46" width="168" height="150" rx="10" class="box"/>
+  <text x="106" y="68" text-anchor="middle" class="n">LAYER 1</text>
+  <text x="106" y="88" text-anchor="middle" class="h">Data &amp; IP Boundary</text>
+  <text x="106" y="112" text-anchor="middle" class="s">Synthetic ECR requests</text>
+  <text x="106" y="128" text-anchor="middle" class="s">STD-01 to STD-10</text>
+  <text x="106" y="144" text-anchor="middle" class="s">Kept on the device</text>
+  <text x="106" y="168" text-anchor="middle" class="s">No cloud egress</text>
+  <text x="106" y="184" text-anchor="middle" class="s">$0 cloud cost</text>
+
+  <rect x="210" y="46" width="168" height="150" rx="10" fill="#0B1F3A"/>
+  <text x="294" y="68" text-anchor="middle" class="n" fill="#7FD3DA">LAYER 2</text>
+  <text x="294" y="88" text-anchor="middle" class="hw">Grounded Retrieval</text>
+  <text x="294" y="104" text-anchor="middle" class="hw">&amp; Policy Rules</text>
+  <text x="294" y="128" text-anchor="middle" class="sw">BM25 over standards</text>
+  <text x="294" y="144" text-anchor="middle" class="sw">Local model draft</text>
+  <text x="294" y="160" text-anchor="middle" class="sw">Cited [STD-XX] brief</text>
+  <text x="294" y="176" text-anchor="middle" class="sw">Structured JSON</text>
+
+  <rect x="398" y="46" width="168" height="150" rx="10" class="box"/>
+  <text x="482" y="68" text-anchor="middle" class="n">LAYER 3</text>
+  <text x="482" y="88" text-anchor="middle" class="h">Deterministic Guardrails</text>
+  <text x="482" y="104" text-anchor="middle" class="h">&amp; Eval Harness</text>
+  <text x="482" y="128" text-anchor="middle" class="s">Safety · emissions</text>
+  <text x="482" y="144" text-anchor="middle" class="s">Export · alloy limits</text>
+  <text x="482" y="160" text-anchor="middle" class="s">Warranty-cap blocks</text>
+  <text x="482" y="176" text-anchor="middle" class="s">Fixed 16-item eval</text>
+
+  <rect x="586" y="46" width="152" height="150" rx="10" fill="#E8F5EC" stroke="#1E8E3E" stroke-width="1.4"/>
+  <text x="662" y="68" text-anchor="middle" class="n">LAYER 4</text>
+  <text x="662" y="88" text-anchor="middle" class="h">Human Approval,</text>
+  <text x="662" y="104" text-anchor="middle" class="h">Audit &amp; Drift</text>
+  <text x="662" y="128" text-anchor="middle" class="s">Domain-owner review</text>
+  <text x="662" y="144" text-anchor="middle" class="s">Local audit log</text>
+  <text x="662" y="160" text-anchor="middle" class="s">Escalation queue</text>
+  <text x="662" y="176" text-anchor="middle" class="s">Drift monitoring</text>
+
+  <path d="M190 121 L208 121" class="ln" marker-end="url(#ar2e)"/>
+  <path d="M378 121 L396 121" class="ln" marker-end="url(#ar2e)"/>
+  <path d="M566 121 L584 121" class="ln" marker-end="url(#ar2e)"/>
+
+  <text x="14" y="238" class="s">READY_FOR_REVIEW for covered items · ESCALATE_REVIEW blocks automated sign-off on red flags</text>
+</svg>
