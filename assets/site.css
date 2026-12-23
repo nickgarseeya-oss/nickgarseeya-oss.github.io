@@ -242,6 +242,7 @@ input:focus { border-color: var(--teal); outline: 2px solid rgba(14, 124, 134, .
 .result-card span { display: block; font-size: 13px; color: #C6D1DF; margin-top: 6px; }
 .calc-method { margin: 16px 0 0; font-size: 12.5px; color: var(--muted); }
 table.calc-table.with-spend { min-width: 1120px; }
+table.calc-table.with-score { min-width: 1280px; }
 .calc-table.with-spend td:first-child { min-width: 112px; }
 .calc-table.with-spend td:nth-child(2) { min-width: 230px; }
 .calc-table select { width: 100%; min-width: 108px; padding: 8px 6px; border: 1px solid var(--line); border-radius: 8px; font: inherit; color: var(--ink); background: #fff; }

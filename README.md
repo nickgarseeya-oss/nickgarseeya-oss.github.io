@@ -13,6 +13,9 @@ A static, zero-cost portfolio with three measured AI case studies and working en
 | Manager Enablement Playbook (general or litigation-support examples) | `/toolkit/playbook/` |
 | Baseline-to-ROI & Adoption Calculator | `/toolkit/roi-calculator/` |
 | Tailored page: Planet Depos | `/planet-depos/` |
+| Tailored page: Softdocs | `/softdocs/` |
+| Tailored page: Continental Properties | `/continental/` |
+| Resident CX triage case study | `/work/resident-cx-triage/` |
 
 Plain HTML, CSS, and JavaScript. There is no build step and no backend, and hosting on GitHub Pages costs $0.
 

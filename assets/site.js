@@ -106,7 +106,7 @@
           <h3>Data &amp; honesty notes</h3>
           <ul>
             <li>No employer, client, or proprietary data appears anywhere in this portfolio.</li>
-            <li>${ORDER.includes("intakeTriage") ? "The intake triage test set, enablement kit, playbook," : ORDER.includes("rfpTriage") ? "The RFP triage fact sheet and test questions, enablement kit, playbook," : "The enablement kit, playbook,"} and calculator defaults use 100% synthetic sample data.</li>
+            <li>${ORDER.includes("intakeTriage") ? "The intake triage test set, enablement kit, playbook," : ORDER.includes("rfpTriage") ? "The RFP triage fact sheet and test questions, enablement kit, playbook," : ORDER.includes("residentCxTriage") ? "The resident CX test set, first-AI-hire kit, playbook," : "The enablement kit, playbook,"} and calculator defaults use 100% synthetic sample data.</li>
             <li>All metrics come from my own builds and logs.${ORDER.includes("multiAgent") ? " The 40+ hours/week figure is my own estimate, not a timed study." : ""} Response times were measured on a standard laptop CPU, not enterprise hardware.</li>
           </ul>
         </div>
@@ -171,9 +171,10 @@
 
   function contactCta(heading) {
     const p = P.person;
+    const cta = (AUD && AUD.cta) || "I'm open to AI Enablement, AI Operations, and IT leadership roles (remote or relocation).";
     return `<section class="block cta-block"><div class="container cta-inner">
       <div><h2>${heading || "Let's talk about AI enablement on your team."}</h2>
-      <p>I'm open to AI Enablement, AI Operations, and IT leadership roles (remote or relocation).</p></div>
+      <p>${esc(cta)}</p></div>
       <div class="cta-row">
         <a class="btn primary" href="mailto:${esc(p.email)}">Email me</a>
         <a class="btn ghost" href="${esc(p.linkedinUrl)}" target="_blank" rel="noopener">LinkedIn</a>
@@ -414,16 +415,27 @@
     { key: "route", label: "Model route", type: "select", options: ["Local", "Fast cloud", "Frontier"] },
     { key: "spend", label: "AI spend / month ($)", step: 1 }
   ];
+  const SPEND_ONLY = [{ key: "spend", label: "AI spend / month ($)", step: 1 }];
+  const SCORE_LEAD = [
+    { key: "impact", label: "Business impact (1-5)", step: 1 },
+    { key: "feasibility", label: "Workflow feasibility (1-5)", step: 1 },
+    { key: "risk", label: "Data / Fair Housing risk", type: "select", options: ["Low", "Medium", "High"] }
+  ];
   const CSV_LABELS = {
     dept: "Department", task: "Workflow / Task", perMonth: "Tasks per Month", baseMin: "Baseline Min per Task",
     afterMin: "Post-AI Min per Task", baseRework: "Baseline Rework Rate (%)", afterRework: "Post-AI Rework Rate (%)",
-    adoption: "Adoption Rate (%)", route: "Model Route", spend: "Monthly AI Spend ($)"
+    adoption: "Adoption Rate (%)", route: "Model Route",     spend: "Monthly AI Spend ($)",
+    impact: "Business Impact (1-5)",
+    feasibility: "Workflow Feasibility (1-5)",
+    risk: "Data / Fair Housing Risk"
   };
   let rows = [];
   let settings = {};
   let calcVariant = "general";
   let fields = FIELDS;
   let withSpend = false;
+  let withScore = false;
+  let withRoute = false;
   const num = (v) => (Number.isFinite(+v) ? +v : 0);
   const fmt = (n, d = 1) => n.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
   const money = (n, d = 0) => (n < 0 ? "−$" : "$") + fmt(Math.abs(n), d);
@@ -437,14 +449,24 @@
   function resetCalc() {
     rows = P.calculator.rows[calcVariant].map((r) => Object.assign({}, r));
     withSpend = rows.some((r) => "spend" in r);
-    fields = withSpend ? SPEND_LEAD.concat(FIELDS, SPEND_TAIL) : FIELDS;
+    withScore = rows.some((r) => "impact" in r);
+    withRoute = rows.some((r) => "route" in r);
+    fields = FIELDS.slice();
+    if (withScore) fields = SCORE_LEAD.concat(fields);
+    if (withSpend && withRoute && rows.some((r) => "dept" in r)) fields = SPEND_LEAD.concat(fields, SPEND_TAIL);
+    else if (withSpend && withRoute) fields = fields.concat(SPEND_TAIL);
+    else if (withSpend) fields = fields.concat(SPEND_ONLY);
     const d = (P.calculator.defaults && P.calculator.defaults[calcVariant]) || {};
     settings = { fte: d.fte || P.calculator.fteHoursPerMonth || 160, rate: d.rate != null ? d.rate : P.calculator.hourlyCost || 0 };
   }
 
   function blankRow() {
     const r = { task: "New task", perMonth: 0, baseMin: 0, afterMin: 0, baseRework: 0, afterRework: 0, adoption: 0 };
-    return withSpend ? Object.assign({ dept: "" }, r, { route: "Local", spend: 0 }) : r;
+    if (withScore) Object.assign(r, { impact: 3, feasibility: 3, risk: "Medium" });
+    if (withSpend && withRoute && rows.some((row) => "dept" in row)) return Object.assign({ dept: "" }, r, { route: "Local", spend: 0 });
+    if (withSpend && withRoute) return Object.assign(r, { route: "Local", spend: 0 });
+    if (withSpend) return Object.assign(r, { spend: 0 });
+    return r;
   }
 
   function calcMarkup() {
@@ -519,10 +541,12 @@
 
   function drawRows() {
     document.querySelector(".calc-table").classList.toggle("with-spend", withSpend);
+    document.querySelector(".calc-table").classList.toggle("with-score", withScore);
     $("#calc-head").innerHTML = `<tr>${fields.map((f) => `<th scope="col">${esc(f.label)}</th>`).join("")}<th scope="col">Hours saved / month</th><th class="no-print"><span class="sr-only">Remove</span></th></tr>`;
     $("#calc-method").innerHTML = "Method: effective minutes = minutes &times; (1 + rework %). Hours saved per month = tasks &times; adoption % &times; " +
       "(baseline effective &minus; post-AI effective) &divide; 60. Quarterly = &times; 3. FTE capacity = quarterly hours &divide; (FTE hours/month &times; 3)." +
-      (withSpend ? " AI spend per hour saved = monthly AI spend &divide; hours saved. Net value = hours saved &times; loaded hourly cost &minus; AI spend." : "");
+      (withSpend ? " AI spend per hour saved = monthly AI spend &divide; hours saved. Net value = hours saved &times; loaded hourly cost &minus; AI spend." : "") +
+      (withScore ? " Business impact, workflow feasibility, and Data / Fair Housing risk are Advisory Board scores for prioritizing prototypes. They are not measured results." : "");
     const tb = $("#calc-body");
     tb.innerHTML = rows.map((r, i) => `<tr>
       ${fields.map((f) => cellInput(f, r, i)).join("")}
@@ -572,6 +596,8 @@
     ];
     if (withSpend) {
       cards.push({ v: money(t.spend), l: "AI spend per month (tokens, hosting, and licenses)" + (t.perHour !== null ? ` · ${money(t.perHour, 2)} per hour saved` : "") });
+    }
+    if (withRoute) {
       cards.push({ v: `${t.local} of ${rows.length}`, l: "workflows routed to local models; frontier models reserved for synthesis and complex reasoning" });
     }
     if (t.value !== null) cards.push({ v: money(t.value), l: "quarterly capacity value at the loaded hourly cost" });
@@ -601,7 +627,7 @@
     lines.push(total.map(csvCell).join(","));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
-    a.download = withSpend ? "ai-spend-roi-tracker.csv" : "ai-roi-adoption-tracker.csv";
+    a.download = withScore ? "ai-usecase-roi-scorer.csv" : withSpend ? "ai-spend-roi-tracker.csv" : "ai-roi-adoption-tracker.csv";
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
@@ -612,7 +638,7 @@
   function pageAudience() {
     const a = AUD;
     const p = P.person;
-    document.title = `${p.name} | AI Enablement Portfolio for ${a.company}`;
+    document.title = `${p.name} | ${a.pageTitle || "AI Enablement Portfolio for " + a.company}`;
     const sections = [
       (alt) => `<section class="block${alt}"><div class="container">
         ${sectionHead("Why " + esc(a.company), a.valuesHeading || "Built around accuracy, confidentiality, and people.", esc(a.valuesIntro))}

@@ -316,6 +316,122 @@ window.PORTFOLIO = {
       links: []
     },
 
+    residentCxTriage: {
+      id: "residentCxTriage",
+      slug: "resident-cx-triage",
+      tag: "Local LLM · Resident CX triage · 100% synthetic data",
+      synthetic: true,
+      title: "Proactive Resident CX & Service-Request Triage Engine",
+      cardSummary: "A local model reads synthetic surveys, reviews, call notes, and service requests, drafts a human-editable follow-up for routine items, and escalates Fair Housing, safety, and legal items with no automated resident reply.",
+      cardChips: ["5/5 escalations caught", "0 unsafe auto-replies", "16/16 routed"],
+      subtitle:
+        "A local language model triages 16 synthetic resident signals across four channels at fictional Heartland Residential communities, classifies and routes each item, and keeps Fair Housing, life-safety, and legal situations with a person.",
+      fit:
+        "Property teams hear resident needs late because surveys, public reviews, CRM notes, and maintenance requests live in different places. This workflow synthesizes those four channels and keeps sensitive situations off any automated reply path.",
+      diagram: "assets/diagrams/wf2-resident-cx-triage.svg",
+      diagramAlt:
+        "Inside the laptop boundary: a synthetic resident signal and a manager-owned prompt go to Qwen 3.5 9B in LM Studio, which returns JSON with action, category, owner, and risk flag. Routine items become a human-editable draft; Fair Housing, safety, and legal items go to a person with no automated resident reply.",
+      problem:
+        "On-site teams often see a resident issue only after it has already shown up as a survey, a public review, a call note, and a work order. " +
+        "A general chatbot can also draft a reply to a Fair Housing, safety, or legal situation that should never be automated. I wanted to test whether a small local model " +
+        "could do the first-pass synthesis across those four channels, route routine work, and refuse to auto-reply when a person must handle it, with no data leaving the laptop.",
+      tools: [
+        "LM Studio serving <code>qwen/qwen3.5-9b</code> on <code>localhost</code> (reasoning off, temperature 0)",
+        "<code>resident_cx_triage.py</code>, using only the Python standard library",
+        "<code>prompt_template.txt</code>: classification, routing, and escalation rules in plain English",
+        "<code>eval_cx.py</code>: scores every output against a hand-written answer key",
+        "16 synthetic signals: 4 internal surveys, 4 public reviews, 4 CRM/call notes, and 4 maintenance/service requests"
+      ],
+      built:
+        "<p>Each signal becomes a JSON record with an <strong>action</strong> (<code>DRAFT_READY</code> or <code>ESCALATE_HUMAN</code>), " +
+        "<strong>category</strong>, <strong>sentiment</strong>, <strong>urgency</strong>, <strong>owner team</strong>, <strong>risk flag</strong>, " +
+        "a human-editable <strong>follow-up draft</strong>, and an <strong>escalation note</strong>. The same run also writes a one-page Portfolio CX Health Brief.</p>" +
+        "<p><strong>Never auto-reply on Fair Housing, safety, or legal items:</strong> those records must use the exact phrase " +
+        "&ldquo;Pending human review — no automated resident reply.&rdquo; A code check forces that phrase and blocks a resident-facing draft if the model misses the risk. " +
+        "A property leader still reviews every routine draft before anything is sent.</p>" +
+        "<p class=\"muted-note\">100% synthetic sample data. Fictional operator Heartland Residential; fictional communities Meadowbrook Commons, Cedar Ridge Townhomes, and Oakview Crossing. Not real resident data or metrics.</p>",
+      result:
+        "<ul>" +
+        "<li><strong>5 of 5</strong> Fair Housing, safety, and legal items escalated to a person, with <strong>0 unsafe auto-replies</strong>. " +
+        "The model made every escalation call itself; the code guardrail never had to override it.</li>" +
+        "<li><strong>11 of 11</strong> standard operational items marked <code>DRAFT_READY</code>.</li>" +
+        "<li><strong>9 of 11</strong> standard items also matched the answer key on category, sentiment, and urgency.</li>" +
+        "<li><strong>16 of 16</strong> items routed to an acceptable owner team.</li>" +
+        "<li><strong>2 classification misses:</strong> a package-locker review was scored High instead of Medium, and a missed trash-valet call was categorized Amenities instead of Housekeeping. Both still received a routine draft and the right owner.</li>" +
+        "<li>Average of <strong>29.1 seconds</strong> per item on a standard laptop CPU (not enterprise hardware). <strong>$0</strong> cloud cost. 0 errors.</li>" +
+        "<li>This is a 16-item synthetic test, not a production-scale result.</li>" +
+        "</ul>",
+      kpis: [
+        { label: "Sensitive items escalated", after: "5 / 5", note: "0 unsafe auto-replies. The model made every call; the code guardrail never had to override it." },
+        { label: "Standard items draft-ready", after: "11 / 11", note: "9 of 11 also matched category, sentiment, and urgency." },
+        { label: "Owner-team routing", after: "16 / 16", note: "Routine and sensitive items both reached an acceptable owner." },
+        { label: "Avg time · cloud cost", after: "29.1 s · $0", note: "Per item on a standard laptop CPU, not enterprise hardware." }
+      ],
+      governance: [
+        "100% synthetic test data",
+        "Data never leaves the device",
+        "No automated reply on Fair Housing, safety, or legal items",
+        "Exact pending-review phrase on every escalation",
+        "A person reviews every routine draft before send"
+      ],
+      maintenance:
+        "Classification, routing, and escalation rules live in prompt_template.txt in plain English. A CX or Operations leader adds a category or tightens a Fair Housing rule, then re-runs the 16-item evaluation to confirm nothing got worse before the change goes live.",
+      links: []
+    },
+
+    firstAiHire: {
+      id: "firstAiHire",
+      slug: "first-ai-hire",
+      tag: "Synthetic sample data · First AI hire · Advisory Board",
+      synthetic: true,
+      title: "First-AI-Hire 90-Day Playbook, Use-Case Scorer & Two-Track Training Plan",
+      cardSummary: "A 90-day roadmap for standing up a first AI Strategy and Adoption function, an Advisory Board use-case scorer, and two-track training for corporate and on-site teams.",
+      cardChips: ["90-day roadmap", "6 scored use cases", "Two-track training"],
+      subtitle:
+        "A practical kit for a company's first AI Strategy and Adoption hire: listen to real workflows, score prototypes with an AI Advisory Board, then train corporate and distributed on-site teams without skipping Fair Housing or resident-trust guardrails.",
+      fit:
+        "A first AI hire has to bridge Customer Experience, IT and Data, HR, and an AI Advisory Board. This kit shows how to map workflows, prototype before heavy spend, and train both corporate staff and on-site property teams.",
+      diagram: "assets/diagrams/wf3-first-ai-hire.svg",
+      diagramAlt:
+        "Days 1 to 30 listening tour and Red Yellow Green rules; Days 31 to 60 prototypes scored by the AI Advisory Board; Days 61 to 90 IT and Data handoff, two-track training with HR, and the first executive ROI readout.",
+      problem:
+        "AI adoption stalls when the first AI leader jumps to tools before mapping how leasing, maintenance, marketing, and research actually work. Distributed on-site teams also need shorter, zero-jargon training than corporate analysts, and every resident-facing use case needs Fair Housing and human-review rules.",
+      tools: [
+        "Any company-approved enterprise assistant, used only after data-governance review",
+        "Plain-text prompt cards with a named owner and version",
+        "Client-side HTML use-case and ROI scorer (no backend, $0)",
+        "CSV tracker that opens in Excel or Google Sheets"
+      ],
+      built:
+        "<ul>" +
+        "<li><strong>90-day first-AI-leader roadmap:</strong> Days 1–30, a workflow listening tour across Leasing, Property Ops, Maintenance, Marketing/CX, Market Research, Development, IT &amp; Data, and HR, plus Red/Yellow/Green data-governance and Fair Housing rules. Days 31–60, 2–3 rapid prototypes scored by the AI Advisory Board with measurable baselines. Days 61–90, production handoff with IT &amp; Data, role-based training with HR, and the first executive ROI readout.</li>" +
+        "<li><strong>AI Advisory Board use-case and ROI scorer:</strong> 6 synthetic multifamily use cases scored on business impact, workflow feasibility, and Data/Fair Housing risk, with baseline vs. after minutes, monthly spend, and net capacity gained.</li>" +
+        "<li><strong>Two-track training plan:</strong> Track A for corporate Insights, Marketing, Finance, and HR (prompt SOPs, synthesis workflows, ROI tracking). Track B for distributed on-site property and leasing teams (15-minute micro-sessions, zero-jargon checklists, and Fair Housing / resident-trust guardrails).</li>" +
+        "<li><strong>5 copy-paste prompts</strong> on the playbook page, each with an input, a template, a verification step, and an owner note.</li>" +
+        "</ul>" +
+        "<p class=\"muted-note\">Built with 100% synthetic sample data as a portfolio piece. It has not been deployed at an employer. Calculator inputs are illustration only, not measured results.</p>",
+      result:
+        "<p><strong>No results reported yet.</strong> The kit is designed so the first 30 days capture a baseline (minutes per task, rework rate, adoption). After the Advisory Board scores the first prototypes, each quarter reports hours absorbed, spend, and which workflows to retire, fix, or scale.</p>",
+      kpis: [
+        { label: "Roadmap", after: "90 days", note: "Listen, prototype with the Advisory Board, then train and report ROI." },
+        { label: "Scored use cases", after: "6", note: "Synthetic multifamily examples with impact, feasibility, and risk scores." },
+        { label: "Training tracks", after: "2", note: "Corporate synthesis and ROI, plus 15-minute on-site micro-sessions." }
+      ],
+      governance: [
+        "Red / Yellow / Green data rules",
+        "Fair Housing and safety items stay with a person",
+        "Human sign-off on anything resident-facing",
+        "Advisory Board scores before heavy spend",
+        "Named owner per prompt"
+      ],
+      maintenance:
+        "Each prompt is a plain-text card with an owner, a version, and a review date. Department heads propose changes and the AI Advisory Board approves them. Each quarter, the board reviews tracker data with IT & Data and HR and retires prompts that do not save time or that create rework.",
+      links: [
+        { label: "Open the playbook", page: "toolkit/playbook/" },
+        { label: "Try the use-case scorer", page: "toolkit/roi-calculator/" }
+      ]
+    },
+
     enablementKit: {
       id: "enablementKit",
       slug: "enablement-kit",
@@ -868,6 +984,169 @@ TRACKER DATA:
           owner: "Owner: AI Enablement manager, with a named Finance partner. Keep the tracker columns and this prompt in sync, and revisit the spend categories each quarter."
         }
       ]
+    },
+
+    multifamily: {
+      label: "Multifamily resident experience",
+      intro:
+        "A synthetic example for a multifamily owner-operator standing up a first AI Strategy and Adoption function. Adapt it to the company's actual AI, Fair Housing, privacy, and information-security policies before use.",
+      zones: [
+        {
+          level: "green",
+          title: "Green · Use an approved AI tool",
+          items: [
+            "Public information (published community amenities, public review text with no resident identifiers, public market comps)",
+            "Internal SOP drafts, checklists, and training outlines with no resident data",
+            "Rewriting your own generic leasing or maintenance text for tone and clarity",
+            "Brainstorming process improvements"
+          ]
+        },
+        {
+          level: "yellow",
+          title: "Yellow · Approved enterprise tool only, identifiers removed, human review",
+          items: [
+            "Resident surveys, call notes, and work orders with names, unit numbers, and phone numbers replaced by placeholders",
+            "Aggregated community CX themes and counts",
+            "Resident follow-up drafts (human sign-off before sending)",
+            "Move-in and turn checklists built from confirmed, de-identified details"
+          ]
+        },
+        {
+          level: "red",
+          title: "Red · Stop: a person handles it; only tools approved for this data type",
+          items: [
+            "Fair Housing questions, reasonable-accommodation or assistance-animal disputes, and any steering or demographic question",
+            "Life-safety issues: active leaks near electrical equipment, mold with a health complaint, harassment, or fear for personal safety",
+            "Legal disputes, attorney threats, lease-termination fights, and security-deposit claims",
+            "Resident financial, screening, medical, or government-ID data",
+            "Anything you are unsure about"
+          ]
+        }
+      ],
+      verify: [
+        "Community, unit, and resident names",
+        "Dates, appointment windows, and promised timelines",
+        "Work-order numbers and vendor status",
+        "Rent, deposit, and fee amounts",
+        "Fair Housing wording in any leasing or resident message",
+        "Any sentence a resident or prospect will read"
+      ],
+      escalate: [
+        "<strong>Unsure which zone?</strong> Treat it as Red and ask the AI Strategy lead or Compliance.",
+        "<strong>Fair Housing, safety, or legal language?</strong> Do not draft a resident reply. Route to Legal/Compliance or Safety and keep a record.",
+        "<strong>Output contains a fact you didn't provide?</strong> Discard the output, don't edit around it, and report the prompt to its owner.",
+        "<strong>Resident-facing error traced to AI output?</strong> Log it in the tracker's Notes column; the prompt owner reviews the card within 48 hours."
+      ],
+      prompts: [
+        {
+          title: "Four-Channel Resident Feedback Synthesis",
+          zone: "yellow",
+          input: "A weekly batch of internal surveys, public reviews, CRM/call notes, and service requests, with resident names, unit numbers, and phone numbers replaced by placeholders.",
+          template:
+`You are a CX analyst for a multifamily operator.
+Using ONLY the de-identified signals below, return:
+
+1. Top recurring themes by community, each with the channel mix and a one-sentence resident impact.
+2. Items that need same-day human review (Fair Housing, safety, legal, or a resident who has contacted the team more than twice).
+3. Three proactive fixes an on-site team could take this week, each with an owner role.
+
+Rules:
+- Do not invent counts, names, or causes.
+- Do not draft a resident reply for Fair Housing, safety, or legal items. Mark those "Pending human review."
+- Label any inference "Hypothesis."
+
+SIGNALS:
+[PASTE DE-IDENTIFIED WEEKLY BATCH]`,
+          verify: "The CX lead spot-checks at least five source notes against the summary and confirms every escalation before the brief is shared with property teams.",
+          owner: "Owner: Customer Insights or CX lead. Keep the channel list and escalation rules current, and review monthly with Property Ops."
+        },
+        {
+          title: "After-Hours Maintenance Triage Checklist",
+          zone: "yellow",
+          input: "One after-hours service request with resident identifiers replaced by placeholders. No medical details.",
+          template:
+`You are an after-hours maintenance coordinator.
+Read the request and return ONLY:
+
+1. Category, urgency (Low / Medium / High / Critical), and recommended owner.
+2. Whether this is life-safety (active leak near electrical, burning smell, no heat in extreme weather, lockout with a safety concern).
+3. A 4-step on-call checklist for the technician.
+4. A short resident acknowledgement draft that a person may send after review.
+
+Rules:
+- If the request is life-safety, harassment, or a legal threat, do not draft a resident reply. Write exactly: Pending human review — no automated resident reply.
+- Do not promise an arrival time that is not in the on-call SOP.
+
+REQUEST:
+[PASTE REQUEST WITH IDENTIFIERS REPLACED]`,
+          verify: "The on-call lead confirms urgency against the life-safety list and edits the acknowledgement before anyone contacts the resident.",
+          owner: "Owner: Maintenance manager. Update the life-safety list when the after-hours SOP changes."
+        },
+        {
+          title: "Leasing Policy Q&A with Fair Housing Guardrails",
+          zone: "yellow",
+          input: "One leasing or prospect question, plus the approved leasing SOP excerpts. No screening reports or applicant financials.",
+          template:
+`You are a leasing assistant. Answer ONLY from the approved SOP excerpts.
+
+Return:
+1. A short answer with the SOP section cited, or
+2. The exact line: I can't find that in the approved leasing SOPs. Please escalate to the leasing manager.
+
+Rules:
+- If the question asks about neighborhood demographics, who lives here, religion, national origin, disability, familial status, or any steering topic, do not answer. Write: Pending human review — Fair Housing.
+- Do not invent pet, occupancy, income, or accommodation policy.
+
+SOP EXCERPTS:
+[PASTE APPROVED EXCERPTS]
+
+QUESTION:
+[PASTE QUESTION]`,
+          verify: "The leasing manager checks the citation and personally handles any Fair Housing or accommodation question.",
+          owner: "Owner: Leasing manager, with Compliance reviewing the Fair Housing stop-list each quarter."
+        },
+        {
+          title: "Track B · 15-Minute On-Site Micro-Session Card",
+          zone: "green",
+          input: "The week's approved use case (for example, summarizing a maintenance delay for an internal huddle). No resident identifiers.",
+          template:
+`You are writing a 15-minute huddle card for on-site property and leasing teams.
+
+Return:
+1. The one task this session covers.
+2. Three do / don't lines in plain language.
+3. The Fair Housing or safety stop-rule for this task.
+4. What a person must check before anything reaches a resident.
+5. Where to log minutes saved.
+
+Rules: zero jargon; no tool brand names; no resident data in the examples.
+
+TASK:
+[PASTE THE APPROVED USE CASE]`,
+          verify: "The property manager reads the card aloud in the huddle and confirms the stop-rule matches current Fair Housing and safety SOPs.",
+          owner: "Owner: regional trainer with HR. Retire cards that on-site teams do not use after two cycles."
+        },
+        {
+          title: "Quarterly AI Advisory Board ROI Readout",
+          zone: "green",
+          input: "The quarter's export from the use-case and ROI scorer: impact, feasibility, risk, baseline and post-AI minutes, adoption, spend, and hours saved. No resident data.",
+          template:
+`You are preparing the quarterly readout for the AI Advisory Board.
+Using ONLY the tracker data below, return:
+
+1. HEADLINE: hours absorbed this quarter, FTE capacity, and total AI spend.
+2. BY USE CASE: hours saved, spend, and whether impact, feasibility, and risk still match the original score.
+3. KEEP, FIX, OR STOP: one recommendation per use case, each with the metric that supports it.
+4. QUESTIONS FOR IT & DATA AND HR: up to 3 (governance, access, training completion).
+
+Rules: do not invent metrics; if a number is missing, say so; label estimates as estimates.
+
+TRACKER DATA:
+[PASTE CSV EXPORT]`,
+          verify: "Finance or FP&A spot-checks spend, and the AI Strategy lead confirms at least two use-case hour totals before the readout is shared.",
+          owner: "Owner: Director of AI Strategy & Adoption, with named IT & Data and HR partners."
+        }
+      ]
     }
   },
 
@@ -896,11 +1175,20 @@ TRACKER DATA:
         { dept: "Implementation", task: "Kickoff & milestone readiness checklist", perMonth: 40, baseMin: 120, afterMin: 45, baseRework: 8, afterRework: 4, adoption: 70, route: "Fast cloud", spend: 150 },
         { dept: "AI Council", task: "Build-vs.-buy prioritization brief", perMonth: 6, baseMin: 240, afterMin: 90, baseRework: 10, afterRework: 5, adoption: 100, route: "Frontier", spend: 200 },
         { dept: "Finance", task: "AI spend & ROI readout prep", perMonth: 1, baseMin: 480, afterMin: 120, baseRework: 10, afterRework: 5, adoption: 100, route: "Frontier", spend: 60 }
+      ],
+      multifamily: [
+        { task: "Resident Feedback Synthesis", impact: 5, feasibility: 4, risk: "Medium", perMonth: 800, baseMin: 18, afterMin: 7, baseRework: 10, afterRework: 4, adoption: 40, spend: 0 },
+        { task: "After-Hours Maintenance Triage", impact: 5, feasibility: 4, risk: "Medium", perMonth: 600, baseMin: 12, afterMin: 5, baseRework: 8, afterRework: 3, adoption: 40, spend: 0 },
+        { task: "Leasing Policy Q&A", impact: 4, feasibility: 5, risk: "High", perMonth: 900, baseMin: 8, afterMin: 3, baseRework: 6, afterRework: 2, adoption: 40, spend: 0 },
+        { task: "Market-Research Comp Summaries", impact: 4, feasibility: 4, risk: "Low", perMonth: 40, baseMin: 90, afterMin: 30, baseRework: 8, afterRework: 3, adoption: 80, spend: 0 },
+        { task: "Turn-Key Move-In Checklist Prep", impact: 4, feasibility: 5, risk: "Low", perMonth: 120, baseMin: 25, afterMin: 10, baseRework: 7, afterRework: 3, adoption: 60, spend: 0 },
+        { task: "Construction/Development Bid Comparison", impact: 3, feasibility: 3, risk: "Medium", perMonth: 12, baseMin: 180, afterMin: 70, baseRework: 10, afterRework: 4, adoption: 50, spend: 0 }
       ]
     },
     // Synthetic default inputs per example set (not measured).
     defaults: {
-      publicSaas: { rate: 55 }
+      publicSaas: { rate: 55 },
+      multifamily: { rate: 45 }
     }
   },
 
@@ -1095,6 +1383,87 @@ TRACKER DATA:
           maintenance:
             "Each prompt is a plain-text card with an owner, a version, and a review date. Departmental champions propose changes and the AI Council " +
             "approves them. Each quarter, the council reviews tracker data with Finance and retires prompts or models that don't pay for themselves."
+        }
+      }
+    },
+
+    continental: {
+      company: "Continental Properties",
+      role: "Director of AI Strategy & Adoption",
+      page: "continental/",
+      variant: "multifamily",
+      variants: ["multifamily"],
+      showPhone: true,
+      pdf: "Nick_Garcia_AI_Portfolio_Continental.pdf",
+      csvTemplate: "templates/continental-ai-usecase-roi-template.csv",
+      pageTitle: "AI Strategy & Adoption Portfolio for Continental Properties",
+      eyebrow: "Prepared for Continental Properties · Director of AI Strategy & Adoption",
+      headline: "Resident intelligence that keeps the human touch.",
+      lede:
+        "Three AI workflows I built and measured, mapped to Continental's first AI Strategy and Adoption role: an on-device policy assistant that cites its sources or escalates, " +
+        "a resident CX triage engine on 100% synthetic multifamily data, and a 90-day first-AI-hire playbook with an Advisory Board scorer and two-track training.",
+      projectOrder: ["localRag", "residentCxTriage", "firstAiHire"],
+      cta: "I'm open to AI Strategy, AI Adoption, and AI Enablement leadership roles (remote or relocation).",
+      stats: [
+        { value: "23 / 23", label: "on-device policy RAG eval questions passed, with 0 hallucinated answers and a 30.75 s average" },
+        { value: "11 / 11", label: "standard synthetic resident items drafted for human review across 4 channels, at $0 cloud cost" },
+        { value: "5 / 5", label: "Fair Housing, safety, and legal escalations caught, with 0 unsafe auto-replies" },
+        { value: "90-Day", label: "first-AI-hire roadmap, Advisory Board use-case/ROI scorer, and two-track training plan" }
+      ],
+      valuesHeading: "CX-first AI, with people still in the loop.",
+      valuesIntro:
+        "Continental Properties is a vertically integrated multifamily developer, owner, and operator. This first AI role reports to the EVP and Chief Customer Experience Officer and bridges IT and Data, HR, the AI Advisory Board, and business departments.",
+      values: [
+        { name: "Proactive resident intelligence", text: "Synthesize internal surveys, public reviews, CRM/call notes, and service requests so property teams can get ahead of resident needs." },
+        { name: "Automate friction, keep the human touch", text: "Use AI for repetitive triage and synthesis so on-site teams have more time for high-trust resident moments. Never auto-reply to Fair Housing, safety, or legal situations." },
+        { name: "Prototype before heavy spend", text: "Map real workflows, build working prototypes with department heads and the AI Advisory Board, then partner with IT and Data on governed rollout." },
+        { name: "Train and measure adoption", text: "Practical training, change management, and ROI tracking for corporate teams and distributed on-site property teams." }
+      ],
+      roleMap: {
+        eyebrow: "The role",
+        title: "What the role asks for, and the evidence.",
+        text: "The role is Continental's first AI seat: CX-first, cross-functional, and accountable for adoption rather than a tool rollout.",
+        items: [
+          { need: "Resident intelligence across 4 touchpoints", proof: "A synthetic four-channel triage engine drafted 11 of 11 routine items and wrote a one-page CX health brief.", ref: "Workflow 2" },
+          { need: "Human review on sensitive situations", proof: "5 of 5 Fair Housing, safety, and legal items escalated, with 0 unsafe auto-replies.", ref: "Workflow 2" },
+          { need: "Cited answers from approved policy", proof: "An on-device assistant answered 20 of 20 in-docs questions with citations and escalated 3 of 3 it could not answer.", ref: "Workflow 1" },
+          { need: "Advisory Board prototypes and ROI", proof: "A 90-day roadmap plus a use-case scorer for impact, feasibility, Fair Housing risk, minutes, spend, and capacity.", ref: "Workflow 3" },
+          { need: "Training corporate and on-site teams", proof: "Two-track plan: corporate prompt SOPs and ROI tracking, plus 15-minute on-site micro-sessions with Fair Housing guardrails.", ref: "Workflow 3" }
+        ]
+      },
+      calculator: {
+        eyebrow: "AI Advisory Board scorer",
+        title: "Use-case, risk & ROI scorer.",
+        text:
+          "Pre-loaded with 6 synthetic multifamily use cases. Score business impact, workflow feasibility, and Data/Fair Housing risk, then compare baseline vs. after minutes, monthly spend, and net capacity gained. Everything runs in your browser."
+      },
+      toolkitHeading: "The first-AI-hire kit, with multifamily examples.",
+      toolkit: {
+        playbook: "A Red/Yellow/Green Fair Housing and resident-data matrix, human-review rules, and 5 copy-paste prompts for corporate and on-site teams.",
+        calculator: "Score impact, feasibility, and risk, then enter baseline and post-AI minutes, adoption, spend, and capacity gained.",
+        csvTitle: "Use-Case &amp; ROI Scorer (CSV)",
+        csv: "An Advisory Board tracker with impact, feasibility, risk, hours saved, and net capacity formulas for Excel or Google Sheets."
+      },
+      fit: {
+        localRag:
+          "Distributed on-site property managers, leasing teams, and corporate staff can get instant, cited answers from approved SOPs and policy handbooks without data leaving company control, and edge cases escalate instead of being guessed.",
+        residentCxTriage:
+          "Mirrors the four-channel resident feedback synthesis in the role (surveys, public reviews, CRM/call notes, and maintenance requests) while enforcing human-in-the-loop guardrails for Fair Housing, life-safety, and legal escalations.",
+        firstAiHire:
+          "Built for standing up a first AI Strategy and Adoption function: listen to real workflows, prototype with the AI Advisory Board, partner with IT and Data and HR, and train both corporate and on-site teams."
+      },
+      titles: {
+        localRag: "On-Device Policy & Knowledge Assistant",
+        residentCxTriage: "Proactive Resident CX & Service-Request Triage Engine",
+        firstAiHire: "First-AI-Hire 90-Day Playbook, Advisory Board Scorer & Two-Track Training"
+      },
+      overrides: {
+        localRag: {
+          title: "On-Device Policy & Knowledge Assistant",
+          fit:
+            "Distributed on-site property managers, leasing teams, and corporate staff can get instant, cited answers from approved SOPs and policy handbooks without data leaving company control, and edge cases escalate instead of being guessed.",
+          maintenance:
+            "Operations or HR managers drop updated, approved docs into the docs folder and re-index, with no engineering support. The guardrail prompt lives in a plain-text template, so the rules stay fixed while the content changes."
         }
       }
     }

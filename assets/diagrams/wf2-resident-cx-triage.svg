@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" width="760" height="235" role="img" aria-labelledby="t2c d2c">
+  <title id="t2c">Resident CX and service-request triage workflow</title>
+  <desc id="d2c">Sixteen synthetic resident signals across four channels at fictional Heartland Residential communities go to a local Qwen 3.5 9B model with a manager-owned prompt. Structured JSON classifies, routes, and drafts a follow-up. Standard items become a human-editable draft. Fair Housing, safety, and legal items are forced to human review with no automated resident reply.</desc>
+  <defs>
+    <marker id="ar2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .hw{font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff}
+    .sw{font:400 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#D8EEF0}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.06em}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+  </style>
+
+  <text x="16" y="22" class="lbl">100% SYNTHETIC SIGNALS · FICTIONAL COMMUNITIES · NO REAL RESIDENT DATA</text>
+
+  <rect x="160" y="38" width="420" height="140" rx="12" fill="#F4F6F9" stroke="#0E7C86" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="370" y="54" text-anchor="middle" class="s" font-weight="600" fill="#0E7C86">On the laptop: nothing leaves the device · $0 cloud cost</text>
+
+  <rect x="16" y="78" width="124" height="80" rx="10" class="box"/>
+  <text x="78" y="100" text-anchor="middle" class="h">4 channels</text>
+  <text x="78" y="118" text-anchor="middle" class="s">surveys · reviews</text>
+  <text x="78" y="132" text-anchor="middle" class="s">call notes · requests</text>
+  <text x="78" y="146" text-anchor="middle" class="s">16 synthetic items</text>
+
+  <rect x="176" y="70" width="120" height="96" rx="10" class="box"/>
+  <text x="236" y="96" text-anchor="middle" class="h">Plain-text</text>
+  <text x="236" y="112" text-anchor="middle" class="h">rules</text>
+  <text x="236" y="132" text-anchor="middle" class="s">owned by CX or</text>
+  <text x="236" y="146" text-anchor="middle" class="s">Operations</text>
+
+  <rect x="316" y="78" width="112" height="80" rx="10" fill="#0B1F3A"/>
+  <text x="372" y="104" text-anchor="middle" class="hw">Local model</text>
+  <text x="372" y="123" text-anchor="middle" class="sw">Qwen 3.5 9B</text>
+  <text x="372" y="138" text-anchor="middle" class="sw">LM Studio</text>
+
+  <rect x="448" y="78" width="120" height="80" rx="10" class="box"/>
+  <text x="508" y="100" text-anchor="middle" class="h">Structured JSON</text>
+  <text x="508" y="118" text-anchor="middle" class="s">action · category</text>
+  <text x="508" y="132" text-anchor="middle" class="s">owner · risk flag</text>
+  <text x="508" y="146" text-anchor="middle" class="s">draft or escalate</text>
+
+  <path d="M140,118 L174,118" class="ln" marker-end="url(#ar2c)"/>
+  <path d="M296,118 L314,118" class="ln" marker-end="url(#ar2c)"/>
+  <path d="M428,118 L446,118" class="ln" marker-end="url(#ar2c)"/>
+
+  <path d="M568,104 L608,104 L608,90 L614,90" class="ln" marker-end="url(#ar2c)"/>
+  <rect x="616" y="62" width="128" height="56" rx="9" fill="#E8F5EC" stroke="#1E8E3E" stroke-width="1.4"/>
+  <text x="680" y="84" text-anchor="middle" class="h">DRAFT READY</text>
+  <text x="680" y="101" text-anchor="middle" class="s">human edits, then sends</text>
+
+  <path d="M568,132 L608,132 L608,150 L614,150" class="ln" stroke="#8A5A00" marker-end="url(#ar2c)"/>
+  <rect x="616" y="126" width="128" height="56" rx="9" fill="#FFF6E0" stroke="#8A5A00" stroke-width="1.4"/>
+  <text x="680" y="146" text-anchor="middle" class="h" fill="#8A5A00">ESCALATE HUMAN</text>
+  <text x="680" y="163" text-anchor="middle" class="s">no automated reply</text>
+
+  <text x="16" y="204" class="s" font-weight="600" fill="#0E7C86">Guardrails:</text>
+  <text x="16" y="220" class="s">Fair Housing, safety, and legal items never get an automated resident reply · a person reviews every draft before it goes out</text>
+</svg>
