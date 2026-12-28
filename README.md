@@ -15,6 +15,8 @@ A static, zero-cost portfolio with three measured AI case studies and working en
 | Tailored page: Planet Depos | `/planet-depos/` |
 | Tailored page: Softdocs | `/softdocs/` |
 | Tailored page: Continental Properties | `/continental/` |
+| Tailored page: Koch Engineered Solutions | `/koch-kes/` |
+| Tailored page: Everon | `/everon/` |
 | Resident CX triage case study | `/work/resident-cx-triage/` |
 
 Plain HTML, CSS, and JavaScript. There is no build step and no backend, and hosting on GitHub Pages costs $0.

@@ -657,14 +657,17 @@
       </div></section>`,
       a.roleMap && ((alt) => roleMapBlock(a.roleMap, alt)),
       (alt) => `<section class="block${alt}" id="projects"><div class="container">
-        ${sectionHead("The workflows", "Three AI workflows, mapped to the role.",
-          "Each case study covers the problem, the tools used, what I built (including governance and how a nontechnical manager maintains it), and the measured result. Click through for the full detail.")}
+        ${sectionHead(a.projectsEyebrow || "The workflows", a.projectsTitle || "Three AI workflows, mapped to the role.",
+          a.projectsText || "Each case study covers the problem, the tools used, what I built (including governance and how a nontechnical manager maintains it), and the measured result. Click through for the full detail.")}
         ${projectCards(true)}
       </div></section>`,
       a.principles && ((alt) => principlesBlock(a.principles, alt)),
       a.architecture && ((alt) => architectureBlock(a.architecture, alt)),
+      a.driverBoard && ((alt) => driverBoardBlock(a.driverBoard, alt)),
+      a.roadmap && ((alt) => roadmapBlock(a.roadmap, alt)),
       a.riskMatrix && ((alt) => riskMatrixBlock(a.riskMatrix, alt)),
       a.archScorer && ((alt) => archScorerBlock(a.archScorer, alt)),
+      a.wfmCalculator && ((alt) => wfmCalculatorBlock(a.wfmCalculator, alt)),
       a.calculator && ((alt) => `<section class="block${alt}" id="calculator"><div class="container">
         ${sectionHead(a.calculator.eyebrow, a.calculator.title, esc(a.calculator.text))}
         <span class="badge-synthetic">Pre-filled with synthetic example inputs. These are not measured results; replace them with your team's baseline.</span>
@@ -685,7 +688,7 @@
             ${a.showPhone ? ` · <a href="${telHref(p.phone)}">${esc(p.phone)}</a>` : ""} ·
             <a href="${esc(p.linkedinUrl)}" target="_blank" rel="noopener">${esc(p.linkedin)}</a></p>
           <div class="cta-row">
-            <a class="btn primary" href="#projects">See the 3 workflows</a>
+            <a class="btn primary" href="#projects">${esc(a.ctaWorkflows || "See the 3 workflows")}</a>
             ${a.pdf ? `<a class="btn light" href="${esc(a.pdf)}" download>Download 2-page PDF</a>` : ""}
             <a class="btn light" href="${esc(P.links.demo)}" target="_blank" rel="noopener">Watch the demo</a>
           </div>
@@ -703,6 +706,99 @@ ${a.about ? `      <section class="block" id="about"><div class="container about
       ${contactCta(`I'd welcome a conversation about the ${esc(a.role)} role.`)}`;
     if (a.calculator) initCalc(a.variant);
     if (a.archScorer) initArchScorer(a.archScorer);
+    if (a.wfmCalculator) initWfmCalculator(a.wfmCalculator);
+  }
+
+  function driverBoardBlock(m, alt) {
+    return `<section class="block${alt}" id="drivers"><div class="container">
+        ${sectionHead(m.eyebrow, m.title, esc(m.text))}
+        <span class="badge-synthetic">${esc(m.badge)}</span>
+        <div class="panel">
+          <div class="panel-head"><h3>${esc(m.tableTitle)}</h3><span class="panel-sub">${esc(m.tableSub)}</span></div>
+          <div class="calc-table-wrap"><table class="arch-table">
+            <thead><tr><th scope="col">Rank</th><th scope="col">Avoidable driver</th><th scope="col">Synthetic contacts</th><th scope="col">Avoidable flags</th><th scope="col">Avg QA</th><th scope="col">Proactive fix</th></tr></thead>
+            <tbody>${m.rows.map((x, i) => `<tr><th scope="row">${i + 1}</th><td>${esc(x.driver)}</td><td>${esc(x.contacts)}</td><td>${esc(x.avoidable)}</td><td>${esc(x.avgQa)}</td><td>${esc(x.fix)}</td></tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+      </div></section>`;
+  }
+
+  function roadmapBlock(m, alt) {
+    return `<section class="block${alt}" id="roadmap"><div class="container">
+        ${sectionHead(m.eyebrow, m.title, esc(m.text))}
+        <figure class="diagram arch-diagram"><img src="${asset(m.diagram)}" alt="${esc(m.diagramAlt)}"></figure>
+        <div class="arch-grid">${m.quarters.map((x) => `<div class="value-card"><span class="role-ref">${esc(x.q)}</span><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p></div>`).join("")}</div>
+        <div class="panel">
+          <div class="panel-head"><h3>${esc(m.flowTitle)}</h3><span class="panel-sub">${esc(m.flowSub)}</span></div>
+          <ol class="escalate">${m.flow.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+        </div>
+      </div></section>`;
+  }
+
+  function wfmCalculatorBlock(m, alt) {
+    return `<section class="block${alt}" id="wfm"><div class="container">
+        ${sectionHead(m.eyebrow, m.title, esc(m.text))}
+        <span class="badge-synthetic">${esc(m.badge)}</span>
+        <div class="calc calc-embed wfm-calc">
+          <div class="wfm-sliders" id="wfm-sliders"></div>
+          <div class="calc-results" id="wfm-results" aria-live="polite"></div>
+          <p class="calc-method">${esc(m.method)}</p>
+        </div>
+      </div></section>`;
+  }
+
+  function initWfmCalculator(cfg) {
+    const fields = [
+      { key: "contacts", label: "Monthly inbound contacts", min: 1000, max: 80000, step: 500 },
+      { key: "resolution", label: "Successful automated resolution %", min: 0, max: 70, step: 1 },
+      { key: "unsafe", label: "Unsafe containment held out of savings %", min: 0, max: 20, step: 1 },
+      { key: "ahtBefore", label: "Baseline handle time (minutes)", min: 3, max: 15, step: 0.5 },
+      { key: "ahtAfter", label: "Handle time after AI assist (minutes)", min: 2, max: 15, step: 0.5 },
+      { key: "hourly", label: "Loaded cost per agent hour ($)", min: 15, max: 60, step: 1 },
+      { key: "fteHours", label: "Productive hours per FTE / month", min: 80, max: 180, step: 5 }
+    ];
+    const state = Object.assign({}, cfg.defaults);
+    const draw = () => {
+      $("#wfm-sliders").innerHTML = fields.map((f) => `
+        <label class="wfm-field">
+          <span>${esc(f.label)} <b id="wfm-val-${f.key}">${esc(state[f.key])}</b></span>
+          <input type="range" min="${f.min}" max="${f.max}" step="${f.step}" value="${esc(state[f.key])}" data-k="${f.key}" aria-label="${esc(f.label)}">
+        </label>`).join("");
+      $("#wfm-sliders").querySelectorAll("input").forEach((inp) => inp.addEventListener("input", (e) => {
+        state[e.target.dataset.k] = num(e.target.value);
+        const label = document.getElementById("wfm-val-" + e.target.dataset.k);
+        if (label) label.textContent = e.target.value;
+        drawWfmResults(state);
+      }));
+      drawWfmResults(state);
+    };
+    draw();
+  }
+
+  function drawWfmResults(state) {
+    const contacts = num(state.contacts);
+    const resolution = num(state.resolution) / 100;
+    const unsafe = num(state.unsafe) / 100;
+    const ahtBefore = num(state.ahtBefore);
+    const ahtAfter = Math.min(num(state.ahtAfter), ahtBefore);
+    const hourly = num(state.hourly);
+    const fteHours = Math.max(num(state.fteHours), 1);
+    const resolved = contacts * resolution;
+    const heldOut = contacts * unsafe;
+    const liveAfter = Math.max(contacts - resolved, 0);
+    const hoursBefore = contacts * ahtBefore / 60;
+    const hoursAfter = liveAfter * ahtAfter / 60;
+    const hoursSaved = Math.max(hoursBefore - hoursAfter, 0);
+    const fte = hoursSaved / fteHours;
+    const dollars = hoursSaved * hourly;
+    const cards = [
+      { v: fmt(resolved, 0), l: "contacts resolved by automation, not merely contained" },
+      { v: fmt(heldOut, 0), l: "unsafe containments excluded from the savings case" },
+      { v: fmt(hoursSaved, 0), l: "agent hours released per month" },
+      { v: fmt(fte, 2), l: "FTE capacity released for live specialists" },
+      { v: "$" + fmt(dollars, 0), l: "illustrative monthly labor value" }
+    ];
+    $("#wfm-results").innerHTML = cards.map((c) => `<div class="result-card"><b>${esc(c.v)}</b><span>${esc(c.l)}</span></div>`).join("");
   }
 
   function architectureBlock(m, alt) {

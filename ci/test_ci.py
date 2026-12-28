@@ -22,6 +22,10 @@ class ForbiddenWordTests(unittest.TestCase):
             ROOT / "koch-kes" / "index.html",
             ROOT / "work" / "engineering-spec-triage" / "index.html",
             ROOT / "work" / "ai-reference-architecture" / "index.html",
+            ROOT / "everon" / "index.html",
+            ROOT / "work" / "contact-center-triage" / "index.html",
+            ROOT / "work" / "contact-driver-intel" / "index.html",
+            ROOT / "work" / "agentic-ai-roadmap" / "index.html",
         ]
         for page in pages:
             self.assertEqual(forbidden_hits(page.read_text(encoding="utf-8")), [], page.name)

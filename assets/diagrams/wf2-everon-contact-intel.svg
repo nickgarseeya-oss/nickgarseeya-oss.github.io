@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t2i d2i">
+  <title id="t2i">Contact-driver intelligence, AI QA, and avoidable-call analysis</title>
+  <desc id="d2i">Synthetic commercial call summaries are scored for contact driver, sentiment, QA compliance, and avoidable-call flag, then ranked into proactive deflection fixes.</desc>
+  <defs>
+    <marker id="ar2i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 11.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .hw{font:600 11.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff}
+    .sw{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#D8EEF0}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.05em}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+    .n{font:700 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0E7C86}
+  </style>
+  <text x="14" y="20" class="lbl">100% SYNTHETIC CALL SUMMARIES · FICTIONAL PRAIRIE SHIELD</text>
+  <rect x="10" y="30" width="740" height="188" rx="12" fill="#F4F6F9" stroke="#0E7C86" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <rect x="24" y="50" width="168" height="146" rx="10" class="box"/>
+  <text x="108" y="74" text-anchor="middle" class="n">INPUT</text>
+  <text x="108" y="96" text-anchor="middle" class="h">Call summaries</text>
+  <text x="108" y="122" text-anchor="middle" class="s">Tech ETA · low battery</text>
+  <text x="108" y="138" text-anchor="middle" class="s">Offline camera</text>
+  <text x="108" y="154" text-anchor="middle" class="s">Inspection cert</text>
+  <text x="108" y="170" text-anchor="middle" class="s">Billing copy · test mode</text>
+
+  <rect x="216" y="50" width="168" height="146" rx="10" fill="#0B1F3A"/>
+  <text x="300" y="74" text-anchor="middle" class="n" fill="#7FD3DA">SCORE</text>
+  <text x="300" y="96" text-anchor="middle" class="hw">Local model</text>
+  <text x="300" y="122" text-anchor="middle" class="sw">Contact driver</text>
+  <text x="300" y="138" text-anchor="middle" class="sw">Sentiment</text>
+  <text x="300" y="154" text-anchor="middle" class="sw">QA compliance</text>
+  <text x="300" y="170" text-anchor="middle" class="sw">Avoidable-call flag</text>
+
+  <rect x="408" y="50" width="156" height="146" rx="10" class="box"/>
+  <text x="486" y="74" text-anchor="middle" class="n">RANK</text>
+  <text x="486" y="96" text-anchor="middle" class="h">Avoidable drivers</text>
+  <text x="486" y="122" text-anchor="middle" class="s">Count repeats</text>
+  <text x="486" y="138" text-anchor="middle" class="s">Separate true repair</text>
+  <text x="486" y="154" text-anchor="middle" class="s">and live monitoring</text>
+  <text x="486" y="170" text-anchor="middle" class="s">from status calls</text>
+
+  <rect x="588" y="50" width="146" height="146" rx="10" class="box"/>
+  <text x="661" y="74" text-anchor="middle" class="n">FIX</text>
+  <text x="661" y="96" text-anchor="middle" class="h">Deflection</text>
+  <text x="661" y="122" text-anchor="middle" class="s">Proactive ETA</text>
+  <text x="661" y="138" text-anchor="middle" class="s">Device-health alerts</text>
+  <text x="661" y="154" text-anchor="middle" class="s">Self-serve PDFs</text>
+  <text x="661" y="170" text-anchor="middle" class="s">and invoices</text>
+
+  <path d="M192 123 H212" class="ln" marker-end="url(#ar2i)"/>
+  <path d="M384 123 H404" class="ln" marker-end="url(#ar2i)"/>
+  <path d="M564 123 H584" class="ln" marker-end="url(#ar2i)"/>
+  <text x="380" y="232" text-anchor="middle" class="s">Insight feeds Cresta QA and NICE CXone routing priorities. Live events stay with a specialist.</text>
+</svg>

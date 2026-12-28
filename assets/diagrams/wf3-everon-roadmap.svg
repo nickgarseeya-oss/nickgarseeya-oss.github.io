@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" role="img" aria-labelledby="t3e d3e">
+  <title id="t3e">Twelve-month Cresta and NICE CXone agentic AI roadmap</title>
+  <desc id="d3e">Four quarters: discover contact drivers and safety gates, pilot resolution workflows, scale with workforce-management measurement, then govern and expand.</desc>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 12px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .n{font:700 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0E7C86}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.05em}
+  </style>
+  <text x="14" y="20" class="lbl">PLANNING PATTERN · 100% SYNTHETIC BASELINE · NOT A PRODUCTION FORECAST</text>
+  <rect x="18" y="40" width="170" height="160" rx="10" class="box"/>
+  <text x="103" y="64" text-anchor="middle" class="n">Q1</text>
+  <text x="103" y="86" text-anchor="middle" class="h">Discover</text>
+  <text x="103" y="112" text-anchor="middle" class="s">Contact-driver baseline</text>
+  <text x="103" y="128" text-anchor="middle" class="s">Life-safety gates</text>
+  <text x="103" y="144" text-anchor="middle" class="s">Auth rules</text>
+  <text x="103" y="160" text-anchor="middle" class="s">Cresta / NICE CXone</text>
+  <text x="103" y="176" text-anchor="middle" class="s">requirements</text>
+
+  <rect x="204" y="40" width="170" height="160" rx="10" class="box"/>
+  <text x="289" y="64" text-anchor="middle" class="n">Q2</text>
+  <text x="289" y="86" text-anchor="middle" class="h">Pilot</text>
+  <text x="289" y="112" text-anchor="middle" class="s">Routine resolution</text>
+  <text x="289" y="128" text-anchor="middle" class="s">Safe escalation</text>
+  <text x="289" y="144" text-anchor="middle" class="s">Eval set + QA</text>
+  <text x="289" y="160" text-anchor="middle" class="s">No unsafe</text>
+  <text x="289" y="176" text-anchor="middle" class="s">containment</text>
+
+  <rect x="390" y="40" width="170" height="160" rx="10" class="box"/>
+  <text x="475" y="64" text-anchor="middle" class="n">Q3</text>
+  <text x="475" y="86" text-anchor="middle" class="h">Measure</text>
+  <text x="475" y="112" text-anchor="middle" class="s">Resolution rate</text>
+  <text x="475" y="128" text-anchor="middle" class="s">AHT and WFM</text>
+  <text x="475" y="144" text-anchor="middle" class="s">Avoidable volume</text>
+  <text x="475" y="160" text-anchor="middle" class="s">ROI business case</text>
+  <text x="475" y="176" text-anchor="middle" class="s">Staffing forecast</text>
+
+  <rect x="576" y="40" width="166" height="160" rx="10" class="box"/>
+  <text x="659" y="64" text-anchor="middle" class="n">Q4</text>
+  <text x="659" y="86" text-anchor="middle" class="h">Govern</text>
+  <text x="659" y="112" text-anchor="middle" class="s">Risk-tiered matrix</text>
+  <text x="659" y="128" text-anchor="middle" class="s">Vendor priorities</text>
+  <text x="659" y="144" text-anchor="middle" class="s">Expand queues</text>
+  <text x="659" y="160" text-anchor="middle" class="s">Executive readout</text>
+  <text x="659" y="176" text-anchor="middle" class="s">Keep people on red</text>
+</svg>

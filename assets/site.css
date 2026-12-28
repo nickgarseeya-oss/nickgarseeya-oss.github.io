@@ -407,3 +407,10 @@ table.arch-scorer { min-width: 0; table-layout: fixed; }
 table.arch-scorer th, table.arch-scorer td { padding: 6px 5px; font-size: 12px; }
 table.arch-scorer input, table.arch-scorer select { width: 100%; min-width: 0; }
 table.arch-scorer th:first-child, table.arch-scorer td:first-child { width: 16%; }
+
+/* Everon WFM calculator */
+.wfm-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; margin-bottom: 18px; }
+.wfm-field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.wfm-field b { color: var(--navy); font-weight: 700; }
+.wfm-field input[type="range"] { width: 100%; accent-color: var(--teal); }
+@media (max-width: 760px) { .wfm-sliders { grid-template-columns: 1fr; } }

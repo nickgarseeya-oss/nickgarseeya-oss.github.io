@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t2v d2v">
+  <title id="t2v">Commercial security contact-center triage and life-safety escalation flow</title>
+  <desc id="d2v">Synthetic commercial security contacts enter a local pipeline: intent classification, authentication gate, then automated resolution or immediate live-specialist escalation with structured handoff. Cresta and NICE CXone are shown as the partner routing and intelligence layer.</desc>
+  <defs>
+    <marker id="ar2v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 11.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .hw{font:600 11.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#fff}
+    .sw{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#D8EEF0}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.05em}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+    .n{font:700 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0E7C86}
+  </style>
+  <text x="14" y="20" class="lbl">100% SYNTHETIC COMMERCIAL SECURITY DATA · FICTIONAL PRAIRIE SHIELD</text>
+  <rect x="10" y="30" width="740" height="188" rx="12" fill="#F4F6F9" stroke="#0E7C86" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <rect x="22" y="46" width="160" height="150" rx="10" class="box"/>
+  <text x="102" y="68" text-anchor="middle" class="n">STEP 1</text>
+  <text x="102" y="88" text-anchor="middle" class="h">Intent classification</text>
+  <text x="102" y="112" text-anchor="middle" class="s">Four queues</text>
+  <text x="102" y="128" text-anchor="middle" class="s">Customer Care</text>
+  <text x="102" y="144" text-anchor="middle" class="s">Technical Support</text>
+  <text x="102" y="160" text-anchor="middle" class="s">Account Management</text>
+  <text x="102" y="176" text-anchor="middle" class="s">Monitoring</text>
+
+  <rect x="206" y="46" width="160" height="150" rx="10" fill="#0B1F3A"/>
+  <text x="286" y="68" text-anchor="middle" class="n" fill="#7FD3DA">STEP 2</text>
+  <text x="286" y="88" text-anchor="middle" class="hw">Authentication gate</text>
+  <text x="286" y="112" text-anchor="middle" class="sw">Verified caller?</text>
+  <text x="286" y="128" text-anchor="middle" class="sw">Account or test-mode</text>
+  <text x="286" y="144" text-anchor="middle" class="sw">change requested?</text>
+  <text x="286" y="168" text-anchor="middle" class="sw">Unverified = escalate</text>
+
+  <rect x="390" y="46" width="168" height="150" rx="10" class="box"/>
+  <text x="474" y="68" text-anchor="middle" class="n">STEP 3</text>
+  <text x="474" y="88" text-anchor="middle" class="h">Safety gate</text>
+  <text x="474" y="112" text-anchor="middle" class="s">Intrusion · fire panel</text>
+  <text x="474" y="128" text-anchor="middle" class="s">UL monitoring failure</text>
+  <text x="474" y="144" text-anchor="middle" class="s">Suspicious video</text>
+  <text x="474" y="168" text-anchor="middle" class="s">Resolution, not raw</text>
+  <text x="474" y="184" text-anchor="middle" class="s">containment</text>
+
+  <rect x="582" y="46" width="152" height="150" rx="10" class="box"/>
+  <text x="658" y="68" text-anchor="middle" class="n">STEP 4</text>
+  <text x="658" y="88" text-anchor="middle" class="h">Handoff or close</text>
+  <text x="658" y="112" text-anchor="middle" class="s">Routine: resolve</text>
+  <text x="658" y="128" text-anchor="middle" class="s">Red flag: live</text>
+  <text x="658" y="144" text-anchor="middle" class="s">specialist + context</text>
+  <text x="658" y="168" text-anchor="middle" class="s">Cresta / NICE CXone</text>
+  <text x="658" y="184" text-anchor="middle" class="s">routing partners</text>
+
+  <path d="M182 121 H202" class="ln" marker-end="url(#ar2v)"/>
+  <path d="M366 121 H386" class="ln" marker-end="url(#ar2v)"/>
+  <path d="M558 121 H578" class="ln" marker-end="url(#ar2v)"/>
+  <text x="380" y="232" text-anchor="middle" class="s">Local model drafts the route. Code keeps life-safety and unverified account changes with a person.</text>
+</svg>

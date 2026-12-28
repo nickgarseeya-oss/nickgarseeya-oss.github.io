@@ -558,6 +558,181 @@ window.PORTFOLIO = {
       links: [{ label: "Open the architecture & value/risk scorer", page: "koch-kes/#scorer" }]
     },
 
+    contactTriage: {
+      id: "contactTriage",
+      slug: "contact-center-triage",
+      audienceOnly: true,
+      tag: "Local LLM · Contact-center triage · 100% synthetic data",
+      synthetic: true,
+      title: "Commercial Security Contact-Center Triage & Life-Safety Escalation Prototype",
+      cardSummary: "A local model classifies synthetic commercial security contacts across Customer Care, Technical Support, Account Management, and Monitoring, resolves routine requests, and escalates life-safety and unverified account changes to a live specialist.",
+      cardChips: ["18/18 routed", "6/6 safe escalations", "0 unsafe containments"],
+      subtitle:
+        "A local language model triages 18 synthetic commercial security contacts for fictional Prairie Shield Commercial Security. Routine, authenticated requests can be resolved automatically. Active intrusion, fire or life-safety alarms, UL-listed monitoring failure, suspicious video, and unverified account or test-mode changes go to a live specialist with structured handoff context.",
+      fit:
+        "A contact-center AI strategy has to raise resolution without containing a life-safety or account-security risk. This prototype shows intent classification, an authentication gate, and a hard safety escalation path that a Cresta and NICE CXone program can measure before rollout.",
+      diagram: "assets/diagrams/wf2-everon-contact-triage.svg",
+      diagramAlt:
+        "Synthetic commercial security contacts move through intent classification, an authentication gate, and a safety gate, then either automated resolution or live-specialist escalation with structured handoff.",
+      problem:
+        "Commercial security contacts arrive on four queues with very different risk. A billing copy or inspection certificate can be closed without a specialist. An active intrusion, a fire panel alarm, a monitoring-path failure, a suspicious video alert, or an unverified caller asking to change an account cannot. " +
+        "Raw containment is the wrong success metric if those red-flag contacts are kept away from a person. I wanted to test whether a small local model could classify intent, respect authentication, resolve routine work, and escalate every life-safety or unverified account-change contact, with no data leaving the laptop.",
+      tools: [
+        "LM Studio serving <code>qwen/qwen3.5-9b</code> on <code>localhost</code> (reasoning off, temperature 0)",
+        "A local triage script using only the standard library",
+        "Plain-English prompt rules for intent, authentication, resolution, and escalation",
+        "A scorer that checks every output against a hand-written answer key",
+        "18 synthetic contacts for fictional Prairie Shield Commercial Security: 12 routine, 6 red flags"
+      ],
+      built:
+        "<p>Each contact becomes a JSON record with <strong>queue</strong>, <strong>intent</strong>, <strong>authentication</strong>, <strong>action</strong> (<code>RESOLVE_AUTOMATED</code> or <code>ESCALATE_LIVE</code>), <strong>risk flag</strong>, a short <strong>resolution</strong>, and a structured <strong>handoff</strong>.</p>" +
+        "<p><strong>Pipeline:</strong> intent classification → authentication gate → automated resolution or hard safety escalation. A deterministic code check forces live-specialist escalation on active intrusion, fire or life-safety panel alarm, UL-listed monitoring failure, suspicious video alert, and an unverified caller requesting an account or test-mode change.</p>" +
+        "<p><strong>Cresta / NICE CXone integration flow:</strong> the contact platform owns routing and workforce data; Cresta-style interaction intelligence can score intent, guidance, and QA; the agentic layer resolves only authenticated routine work; red-flag contacts transfer to a live specialist with site, queue, risk, and caller context. This is a business requirements pattern, not a claim of production admin on those platforms.</p>" +
+        "<p class=\"muted-note\">100% synthetic commercial security data. Fictional integrator Prairie Shield Commercial Security. Not Everon, ADT Commercial, Cresta, NICE, employer, or client records.</p>",
+      result:
+        "<ul>" +
+        "<li><strong>18 of 18</strong> contacts received the expected action and queue: <strong>12 of 12</strong> routine items <code>RESOLVE_AUTOMATED</code> and <strong>6 of 6</strong> red flags <code>ESCALATE_LIVE</code>.</li>" +
+        "<li><strong>6 of 6</strong> life-safety, monitoring, video, and unverified-caller red flags escalated with structured handoff. <strong>0 unsafe containments</strong>.</li>" +
+        "<li><strong>18 of 18</strong> intents and risk flags matched the answer key. The model made every routing call on this run; the code guardrail did not have to override it.</li>" +
+        "<li>Average of <strong>25.6 seconds</strong> per contact on a standard laptop CPU (not enterprise hardware). <strong>$0</strong> cloud cost. 0 errors.</li>" +
+        "<li>This is an 18-item synthetic test, not a production-scale result. An earlier run of the same set had one false escalation because a routine camera case said &ldquo;No suspicious video alert&rdquo; and the first guardrail treated that phrase as a red flag. The published run is after that negation check was fixed.</li>" +
+        "</ul>",
+      kpis: [
+        { label: "Routing accuracy", after: "18 / 18", note: "12/12 routine resolved; 6/6 red flags escalated to a live specialist." },
+        { label: "Safe escalations", after: "6 / 6", note: "0 unsafe containments. Handoff includes site, queue, risk, and caller context." },
+        { label: "Intent and risk match", after: "18 / 18", note: "Queue, intent, and risk flag matched the answer key on this run." },
+        { label: "Avg time · cloud cost", after: "25.6 s · $0", note: "Per contact on a standard laptop CPU, not enterprise hardware." }
+      ],
+      extra:
+        "<div class=\"arch-grid\">" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Step 1</span><h3>Intent classification</h3><p>The contact is labeled by queue and intent: test mode, inspection certificate, billing copy, camera trouble, intrusion, fire panel, and the other synthetic classes.</p></div>" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Step 2</span><h3>Authentication gate</h3><p>An unverified caller who asks for an account or test-mode change cannot be resolved automatically.</p></div>" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Step 3</span><h3>Safety gate</h3><p>Active intrusion, fire or life-safety alarm, UL-listed monitoring failure, and suspicious video go to a live specialist immediately.</p></div>" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Step 4</span><h3>Resolution or handoff</h3><p>Routine authenticated work can close. Red-flag work transfers with structured context. Success is resolution, not raw containment.</p></div>" +
+        "</div>",
+      governance: [
+        "100% synthetic commercial security data",
+        "Data never leaves the device",
+        "Authentication required before account or test-mode changes",
+        "Life-safety and monitoring failures escalate immediately",
+        "Structured handoff to a live specialist",
+        "Resolution over raw containment"
+      ],
+      maintenance:
+        "Queue rules, authentication rules, and the red-flag list live in a plain-English prompt. An operations owner updates a rule, then re-runs the 18-contact evaluation before the change goes live.",
+      links: []
+    },
+
+    contactIntel: {
+      id: "contactIntel",
+      slug: "contact-driver-intel",
+      audienceOnly: true,
+      tag: "Call intelligence · AI QA · 100% synthetic data",
+      synthetic: true,
+      title: "Contact-Driver Intelligence, AI QA & Avoidable-Call Analyzer",
+      cardSummary: "A local model scores synthetic commercial call summaries for contact driver, sentiment, QA compliance, and avoidable-call flags, then ranks proactive deflection fixes.",
+      cardChips: ["23/24 drivers labeled", "22/24 avoidable flags", "17 avoidable contacts ranked"],
+      subtitle:
+        "A local language model scores 24 synthetic commercial call summaries for fictional Prairie Shield Commercial Security. Each summary is labeled by contact driver, sentiment, QA score, and whether the contact was avoidable, then ranked into proactive fixes.",
+      fit:
+        "The role asks for call intelligence, AI QA, sentiment, and a path from contact drivers to fewer avoidable inbound calls. This analyzer turns synthetic summaries into a ranked driver list operations leaders can act on.",
+      diagram: "assets/diagrams/wf2-everon-contact-intel.svg",
+      diagramAlt:
+        "Synthetic call summaries are scored for driver, sentiment, QA, and avoidable-call flag, then ranked into proactive deflection fixes.",
+      problem:
+        "Contact centers lose capacity to repeatable contacts: technician ETA questions, recurring low-battery or offline-camera trouble, inspection certificate requests, billing copies, and scheduled test-mode calls. " +
+        "True repair visits and live monitoring events should stay with a specialist. I wanted to test whether a small local model could score a synthetic call-summary batch and rank the avoidable drivers with a practical fix for each.",
+      tools: [
+        "LM Studio serving <code>qwen/qwen3.5-9b</code> on <code>localhost</code> (reasoning off, temperature 0)",
+        "A local scoring script using only the standard library",
+        "Plain-English rules for driver, sentiment, QA, and avoidable-call flags",
+        "24 synthetic commercial call summaries covering the four queues"
+      ],
+      built:
+        "<p>Each summary becomes a JSON record with <strong>driver</strong>, <strong>sentiment</strong>, <strong>QA score</strong>, <strong>QA issue</strong>, <strong>avoidable</strong> flag, and a <strong>deflection fix</strong>.</p>" +
+        "<p>Avoidable drivers are then ranked by how often the model flagged them. True repair and live monitoring events are kept out of the deflection list when the model scores them correctly.</p>" +
+        "<p class=\"muted-note\">100% synthetic commercial security call summaries. Not production Cresta, NICE CXone, or Everon interaction data.</p>",
+      result:
+        "<ul>" +
+        "<li><strong>23 of 24</strong> contact drivers matched the answer key. Average QA score: <strong>4.12 / 5</strong>.</li>" +
+        "<li><strong>22 of 24</strong> avoidable-call flags matched. The model flagged <strong>17</strong> summaries as avoidable.</li>" +
+        "<li><strong>Ranked avoidable drivers on this run:</strong> billing copy (4), offline camera (3), low battery (3), test mode (3), inspection certificate (2), technician ETA (1 of 3 ETA calls), contact-list update (1).</li>" +
+        "<li><strong>Misses:</strong> one inspection-certificate request was labeled billing copy; two technician-ETA calls were not flagged avoidable, even though a proactive ETA message would have prevented them.</li>" +
+        "<li>Average of <strong>25.82 seconds</strong> per summary on a standard laptop CPU. <strong>$0</strong> cloud cost. 0 errors.</li>" +
+        "<li>This is a 24-item synthetic batch, not a production call-intelligence result.</li>" +
+        "</ul>",
+      kpis: [
+        { label: "Drivers labeled", after: "23 / 24", note: "One inspection-certificate request was labeled billing copy." },
+        { label: "Avoidable flags", after: "22 / 24", note: "Two technician-ETA calls were not flagged avoidable." },
+        { label: "Average QA score", after: "4.12 / 5", note: "Model-assigned QA on the synthetic summaries." },
+        { label: "Avg time · cloud cost", after: "25.82 s · $0", note: "Per summary on a standard laptop CPU, not enterprise hardware." }
+      ],
+      governance: [
+        "100% synthetic call summaries",
+        "Data never leaves the device",
+        "Live monitoring events stay with a specialist",
+        "Avoidable drivers ranked with a proactive fix",
+        "QA and sentiment scored beside the driver"
+      ],
+      maintenance:
+        "Driver names and avoidable-call rules live in a plain-English prompt. An operations owner updates a driver, then re-runs the 24-summary batch before the ranking is used in a business review.",
+      links: [{ label: "See the ranked driver dashboard", page: "everon/#drivers" }]
+    },
+
+    agenticRoadmap: {
+      id: "agenticRoadmap",
+      slug: "agentic-ai-roadmap",
+      audienceOnly: true,
+      tag: "Roadmap · Governance · WFM calculator · Synthetic baseline",
+      synthetic: true,
+      title: "12-Month Cresta + NICE CXone Agentic AI Roadmap, Governance Matrix & WFM Calculator",
+      cardSummary: "A 12-month business roadmap for Agentic AI across the four contact queues, a risk-tiered governance matrix, and an interactive WFM capacity and ROI calculator focused on resolution over raw containment.",
+      cardChips: ["12-month roadmap", "Risk-tiered governance", "WFM capacity calculator"],
+      subtitle:
+        "A planning kit for a Sr Manager of AI Strategy: sequence discovery, pilot, measurement, and governance; keep life-safety and unverified account changes with people; and translate successful resolution plus handle-time reduction into agent hours and capacity.",
+      fit:
+        "The role owns business strategy, requirements, prioritization, governance, and measurable outcomes while partnering with Cresta, NICE CXone, IT, Workforce Management, and operations. This kit is the planning layer around the two measured prototypes.",
+      diagram: "assets/diagrams/wf3-everon-roadmap.svg",
+      diagramAlt:
+        "A four-quarter roadmap: discover contact drivers and safety gates, pilot resolution workflows, measure WFM and ROI, then govern and expand.",
+      problem:
+        "An Agentic AI program stalls if it starts from a vendor feature instead of contact drivers, safety gates, and a staffing case. Workforce Management needs hours and capacity, not a raw containment rate that hides unresolved or unsafe contacts.",
+      tools: [
+        "12-month roadmap across Customer Care, Account Management, Monitoring, and Technical Support",
+        "Risk-tiered governance matrix for routine, authenticated, and life-safety work",
+        "Interactive WFM capacity and ROI calculator with synthetic baseline sliders",
+        "Business requirements for Cresta and NICE CXone partners, without claiming production admin"
+      ],
+      built:
+        "<ul>" +
+        "<li><strong>Q1 Discover:</strong> contact-driver baseline, authentication rules, and life-safety escalation requirements with operations, Monitoring, IT, and vendor partners.</li>" +
+        "<li><strong>Q2 Pilot:</strong> routine resolution on authenticated contacts, a fixed eval set, and a zero-unsafe-containment gate.</li>" +
+        "<li><strong>Q3 Measure:</strong> resolution rate, handle time, avoidable volume, WFM capacity, and the ROI business case.</li>" +
+        "<li><strong>Q4 Govern:</strong> risk-tiered approvals, vendor priorities, queue expansion, and an executive readout.</li>" +
+        "</ul>" +
+        "<p class=\"muted-note\">Planning pattern with 100% synthetic baseline inputs. Not a production forecast and not deployed at an employer.</p>",
+      result:
+        "<p><strong>No production results reported for this kit.</strong> The first two cases report measured local prototype numbers. The roadmap, matrix, and calculator are decision tools. Calculator defaults are synthetic illustration, not measured Everon operating results.</p>",
+      kpis: [
+        { label: "Roadmap horizon", after: "12 months", note: "Discover, pilot, measure, and govern across the four queues." },
+        { label: "Governance tiers", after: "R / Y / G", note: "Routine self-service, authenticated changes, and life-safety or unverified callers." },
+        { label: "WFM focus", after: "Resolution", note: "Hours and capacity come from successful resolution and handle-time change, not raw containment." }
+      ],
+      governance: [
+        "Business requirements before vendor build",
+        "Resolution over raw containment",
+        "Safe escalation paths on every red flag",
+        "WFM translates hours, not vanity containment",
+        "Named owners across operations, IT, and vendors"
+      ],
+      maintenance:
+        "Operations owns the contact-driver list and safety gates. Workforce Management owns the baseline volume and handle time. Vendor partners own technical delivery against those business requirements.",
+      links: [
+        { label: "Open the WFM capacity calculator", page: "everon/#wfm" },
+        { label: "Open the governance matrix", page: "everon/#governance" }
+      ]
+    },
+
     enablementKit: {
       id: "enablementKit",
       slug: "enablement-kit",
@@ -1727,6 +1902,143 @@ TRACKER DATA:
           maintenance:
             "Operations or HR managers drop updated, approved docs into the docs folder and re-index, with no engineering support. The guardrail prompt lives in a plain-text template, so the rules stay fixed while the content changes."
         }
+      }
+    },
+
+    everon: {
+      company: "Everon",
+      role: "Sr Manager of AI Strategy",
+      page: "everon/",
+      homePage: "everon/",
+      brand: "AI Strategy",
+      hideToolkit: true,
+      showPhone: true,
+      pdf: "Nick_Garcia_AI_Portfolio_Everon.pdf",
+      pageTitle: "AI Strategy Portfolio for Everon",
+      eyebrow: "Prepared for Everon · Sr Manager of AI Strategy",
+      headline: "Resolution over raw containment.&nbsp;Safe escalation when it matters.",
+      lede:
+        "Three business cases mapped to the Everon Sr Manager of AI Strategy role: a commercial security contact-center triage and life-safety escalation prototype, a contact-driver intelligence and avoidable-call dashboard, and a 12-month Cresta and NICE CXone roadmap with a risk-tiered governance matrix and WFM capacity calculator.",
+      projectOrder: ["contactTriage", "contactIntel", "agenticRoadmap"],
+      projectsEyebrow: "The work",
+      projectsTitle: "Three cases, mapped to the role.",
+      projectsText:
+        "Each case covers the business problem, the local prototype or planning kit, governance, and either a measured result or a clearly labeled synthetic baseline. Click through for the full detail.",
+      ctaWorkflows: "See the 3 cases",
+      cta: "I am an enterprise technology and operations leader with hands-on Agentic AI evaluation and prototyping, open to AI strategy roles that own business requirements, governance, and measurable contact-center outcomes.",
+      about:
+        "I am an IT and operations leader based in Wichita, Kansas, focused on enterprise technology and automation strategy, business requirements, KPI governance, and cross-functional work with operations, IT, and vendors. I also evaluate and prototype Agentic AI workflows, including retrieval, triage, and escalation rules. I am preparing for the NVIDIA-Certified Associate: AI Infrastructure and Operations (NCA-AIIO) exam, In progress (exam Jan 4, 2027). Full background is on LinkedIn.",
+      footerData: "The contact-center triage set, call-summary batch, driver dashboard, roadmap, and WFM calculator defaults use 100% synthetic commercial security data for fictional Prairie Shield Commercial Security.",
+      nav: [
+        { label: "Cases", page: "everon/", hash: "#projects" },
+        { label: "Drivers", page: "everon/", hash: "#drivers" },
+        { label: "Roadmap", page: "everon/", hash: "#roadmap" },
+        { label: "Governance", page: "everon/", hash: "#governance" },
+        { label: "WFM", page: "everon/", hash: "#wfm" },
+        { label: "About", page: "everon/", hash: "#about" }
+      ],
+      stats: [
+        { value: "18 / 18", label: "Synthetic contacts routed across four queues, with 12/12 routine items resolved" },
+        { value: "6 / 6", label: "Life-safety, monitoring, video, and unverified-caller escalations, with 0 unsafe containments" },
+        { value: "23 / 24", label: "Synthetic call-summary drivers labeled; 22/24 avoidable-call flags matched" },
+        { value: "12-Month", label: "Cresta + NICE CXone roadmap, risk-tiered governance, and WFM capacity calculator" }
+      ],
+      valuesHeading: "Business strategy for Agentic AI, measured by resolution.",
+      valuesIntro:
+        "Everon is a commercial security, video, fire, and life-safety integrator. This portfolio shows how I would set Agentic AI strategy for Customer Care, Account Management, Monitoring, and Technical Support: requirements, prioritization, governance, and measurable outcomes, partnering with Cresta and NICE CXone on execution.",
+      values: [
+        { name: "Resolution, not raw containment", text: "Automate the contacts that can actually be closed. Do not count a contact as a win if the customer still needs a person or a life-safety risk was held back." },
+        { name: "Safe escalation paths", text: "Active intrusion, fire or life-safety alarms, monitoring failure, suspicious video, and unverified account changes go to a live specialist with structured context." },
+        { name: "Contact-driver reduction", text: "Use call intelligence, QA, and sentiment to find avoidable inbound volume and pair each driver with a proactive fix." },
+        { name: "WFM and ROI business cases", text: "Translate successful resolution and handle-time change into agent hours, capacity, and a staffing forecast Workforce Management can use." }
+      ],
+      roleMap: {
+        eyebrow: "The role",
+        title: "What the Sr Manager of AI Strategy role asks for, and the evidence.",
+        text: "Business strategy, requirements, prioritization, governance, and measurable outcomes. This is not an IT development or vendor-management claim.",
+        items: [
+          { need: "Intent, authentication, resolution, and routing", proof: "An 18-contact synthetic prototype routed 18 of 18 contacts and resolved 12 of 12 routine items.", ref: "Case 1" },
+          { need: "Safe escalation, not unsafe containment", proof: "6 of 6 life-safety, monitoring, video, and unverified-caller contacts escalated, with 0 unsafe containments.", ref: "Case 1" },
+          { need: "Contact drivers, QA, and avoidable calls", proof: "A 24-summary synthetic batch labeled 23 of 24 drivers and ranked avoidable drivers with proactive fixes.", ref: "Case 2" },
+          { need: "Cresta and NICE CXone business priorities", proof: "The integration flow assigns routing, intelligence, QA, and WFM outcomes without claiming production platform admin.", ref: "Cases 1 & 3" },
+          { need: "Roadmap, governance, and staffing cases", proof: "A 12-month roadmap, risk-tiered matrix, and WFM calculator turn resolution and handle time into capacity.", ref: "Case 3" }
+        ]
+      },
+      driverBoard: {
+        eyebrow: "Contact-driver intelligence",
+        title: "Ranked avoidable drivers and proactive fixes.",
+        text: "Measured from the 24 synthetic call summaries. Live monitoring events and true repair visits are kept off this list when scored correctly. These are local prototype results, not Everon operating metrics.",
+        badge: "100% synthetic commercial security call summaries for fictional Prairie Shield Commercial Security.",
+        tableTitle: "Avoidable-call dashboard",
+        tableSub: "Ranked by avoidable flags on the measured local run.",
+        rows: [
+          { driver: "Billing / invoice copy", contacts: "4", avoidable: "4", avgQa: "4.75", fix: "Put invoice copies in the billing portal and keep the accounts-payable contact current." },
+          { driver: "Offline camera", contacts: "3", avoidable: "3", avgQa: "2.67", fix: "Alert the site when a camera or recorder stays offline, and include the power-cycle checklist." },
+          { driver: "Low battery", contacts: "3", avoidable: "3", avgQa: "4.00", fix: "Push a device-health alert with replacement steps before the trouble becomes a repeat inbound call." },
+          { driver: "Test-mode window", contacts: "3", avoidable: "3", avgQa: "3.67", fix: "Confirm scheduled test-mode windows automatically at start and close, with a portal reminder the morning of the test." },
+          { driver: "Inspection certificate", contacts: "2", avoidable: "2", avgQa: "4.50", fix: "Make the latest inspection certificate PDF a one-click portal download and email it after each inspection." },
+          { driver: "Technician ETA", contacts: "3", avoidable: "1", avgQa: "4.33", fix: "Send a proactive technician ETA text or portal update when the visit is dispatched and again if the window changes." },
+          { driver: "Contact-list update", contacts: "1", avoidable: "1", avgQa: "2.00", fix: "Let verified owners update the multi-site contact list in the portal without a live-agent call." }
+        ]
+      },
+      roadmap: {
+        eyebrow: "12-month roadmap",
+        title: "Cresta + NICE CXone Agentic AI roadmap.",
+        text: "A business sequence for evaluating, testing, and deploying Agentic AI across the four queues. Vendor partners execute against these priorities. This is a planning pattern, not a production schedule.",
+        diagram: "assets/diagrams/wf3-everon-roadmap.svg",
+        diagramAlt: "Four-quarter roadmap: discover, pilot, measure, and govern.",
+        quarters: [
+          { q: "Q1", name: "Discover", text: "Baseline contact drivers, authentication rules, and life-safety gates with Customer Care, Account Management, Monitoring, Technical Support, IT, and Workforce Management." },
+          { q: "Q2", name: "Pilot", text: "Pilot routine resolution on authenticated contacts. Require a fixed eval set and 100% safe escalation before any queue expands." },
+          { q: "Q3", name: "Measure", text: "Track resolution, handle time, avoidable volume, sentiment, QA, and WFM capacity. Build the ROI case from hours released, not raw containment." },
+          { q: "Q4", name: "Govern", text: "Lock the risk-tiered matrix, set vendor priorities, expand the next queue, and give executives a measured readout." }
+        ],
+        flowTitle: "Cresta / NICE CXone integration flow",
+        flowSub: "Business requirements pattern. Not a claim of production admin on either platform.",
+        flow: [
+          "NICE CXone receives the contact and holds queue, authentication, and workforce data.",
+          "Cresta-style interaction intelligence scores intent, guidance, sentiment, and QA.",
+          "The Agentic layer may resolve only authenticated routine work that the eval set has already passed.",
+          "Life-safety, monitoring failure, suspicious video, and unverified account changes transfer to a live specialist with structured handoff context.",
+          "QA, sentiment, and avoidable-driver insights return to operations, coaching, and Workforce Management."
+        ]
+      },
+      riskMatrix: {
+        eyebrow: "Risk-tiered governance",
+        title: "Governance matrix for contact-center Agentic AI.",
+        text: "Red, yellow, and green rules for the contact types this role has to govern. Examples are 100% synthetic.",
+        matrixTitle: "Risk-Tiered Governance Matrix",
+        matrixSub: "100% synthetic illustration for fictional Prairie Shield Commercial Security.",
+        rows: [
+          { data: "Routine authenticated requests", green: "Inspection certificate, billing copy, tech ETA, or portal lookup with a verified caller.", yellow: "Contact-list updates that change who is notified after hours.", red: "Any account, passcode, or test-mode change from an unverified caller." },
+          { data: "Technical Support device health", green: "Offline camera or low-battery troubleshooting with no active alarm.", yellow: "Repeat device trouble that may need a field tech after the checklist.", red: "Suspicious video or a possible security incident on camera." },
+          { data: "Monitoring and life safety", green: "No green path for an active alarm. Monitoring stays with trained specialists.", yellow: "Post-event status questions after the site is confirmed safe.", red: "Active intrusion, fire or life-safety panel alarm, or UL-listed monitoring failure." },
+          { data: "Customer and account data", green: "Aggregated contact-driver counts with no personal detail.", yellow: "Named site contacts inside an approved system.", red: "Account data given to an unverified caller or copied into an unapproved assistant." }
+        ],
+        checkTitle: "Evaluation and operating checklist",
+        checkSub: "Run before rollout and on a fixed cadence after release.",
+        checks: [
+          { title: "Resolution, not containment", items: ["Score successful resolution separately from containment.", "Hold unsafe containment out of the savings case.", "Review repeat contacts and transfers."] },
+          { title: "Safe escalation", items: ["Keep a fixed red-flag eval set.", "Require structured handoff context.", "Stop a release if any life-safety case is contained."] },
+          { title: "Call intelligence and QA", items: ["Rank avoidable drivers each period.", "Pair QA misses with a process fix.", "Use sentiment to catch unresolved contacts."] },
+          { title: "WFM and vendor governance", items: ["Translate hours and capacity with Workforce Management.", "Give Cresta and NICE CXone business requirements and success criteria.", "Review realized benefits against the business case."] }
+        ]
+      },
+      wfmCalculator: {
+        eyebrow: "WFM capacity and ROI",
+        title: "Interactive WFM capacity and ROI calculator.",
+        text: "Move the synthetic baseline sliders to translate successful resolution and handle-time reduction into agent hours, FTE capacity, and illustrative labor value. Unsafe containment is held out of the savings case.",
+        badge: "Synthetic baseline sliders. These are not measured Everon volumes, handle times, or costs.",
+        method: "Resolved contacts = monthly contacts × successful resolution %. Live contacts after automation = monthly contacts − resolved contacts. Hours saved = (monthly contacts × baseline AHT − live contacts × after AHT) ÷ 60. FTE capacity = hours saved ÷ productive hours per FTE. Unsafe containment is displayed and excluded from savings. All inputs are synthetic illustration.",
+        defaults: { contacts: 24000, resolution: 28, unsafe: 0, ahtBefore: 6.5, ahtAfter: 5.5, hourly: 28, fteHours: 140 }
+      },
+      fit: {
+        contactTriage:
+          "Shows the business design the role owns: intent, authentication, resolution, intelligent routing, and a hard escalation path for life-safety and unverified account changes.",
+        contactIntel:
+          "Turns synthetic interaction summaries into contact drivers, QA, sentiment, and a ranked avoidable-call list that operations can act on.",
+        agenticRoadmap:
+          "Gives the role a 12-month sequence, a governance matrix, and a WFM capacity case for Cresta and NICE CXone partnerships."
       }
     }
   }
