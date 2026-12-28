@@ -26,6 +26,10 @@ class ForbiddenWordTests(unittest.TestCase):
             ROOT / "work" / "contact-center-triage" / "index.html",
             ROOT / "work" / "contact-driver-intel" / "index.html",
             ROOT / "work" / "agentic-ai-roadmap" / "index.html",
+            ROOT / "icm" / "index.html",
+            ROOT / "work" / "lakehouse-etl" / "index.html",
+            ROOT / "work" / "kpi-assistant" / "index.html",
+            ROOT / "work" / "data-platform-roadmap" / "index.html",
         ]
         for page in pages:
             self.assertEqual(forbidden_hits(page.read_text(encoding="utf-8")), [], page.name)

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t1i d1i">
+  <title id="t1i">Enterprise medallion lakehouse ETL prototype mapped to Fabric OneLake</title>
+  <desc id="d1i">Synthetic ERP and project extracts land in Bronze, clean to Silver, then a Gold star schema with data-quality checks. The local pattern maps to Microsoft Fabric OneLake and Power BI Direct Lake.</desc>
+  <defs>
+    <marker id="ar1i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 11.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.05em}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+    .n{font:700 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0E7C86}
+  </style>
+  <text x="14" y="20" class="lbl">100% SYNTHETIC EPC / MANUFACTURING DATA · FICTIONAL PLAINS BIOENERGY</text>
+  <rect x="10" y="30" width="740" height="188" rx="12" fill="#F4F6F9" stroke="#0E7C86" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="22" y="48" width="160" height="150" rx="10" class="box"/>
+  <text x="102" y="70" text-anchor="middle" class="n">BRONZE</text>
+  <text x="102" y="94" text-anchor="middle" class="h">Raw ERP extracts</text>
+  <text x="102" y="116" text-anchor="middle" class="s">Projects, costs, POs</text>
+  <text x="102" y="132" text-anchor="middle" class="s">Work orders, GL</text>
+  <text x="102" y="148" text-anchor="middle" class="s">Dirty keys and dates</text>
+  <text x="102" y="172" text-anchor="middle" class="s">OneLake landing zone</text>
+  <path d="M186 123 H214" class="ln" marker-end="url(#ar1i)"/>
+  <rect x="218" y="48" width="160" height="150" rx="10" class="box"/>
+  <text x="298" y="70" text-anchor="middle" class="n">SILVER</text>
+  <text x="298" y="94" text-anchor="middle" class="h">Clean and conform</text>
+  <text x="298" y="116" text-anchor="middle" class="s">Deduplicate PO lines</text>
+  <text x="298" y="132" text-anchor="middle" class="s">Quarantine blanks</text>
+  <text x="298" y="148" text-anchor="middle" class="s">Flag late dates</text>
+  <text x="298" y="172" text-anchor="middle" class="s">Lakehouse tables</text>
+  <path d="M382 123 H410" class="ln" marker-end="url(#ar1i)"/>
+  <rect x="414" y="48" width="160" height="150" rx="10" class="box"/>
+  <text x="494" y="70" text-anchor="middle" class="n">GOLD</text>
+  <text x="494" y="94" text-anchor="middle" class="h">Star schema</text>
+  <text x="494" y="116" text-anchor="middle" class="s">Project / plant dims</text>
+  <text x="494" y="132" text-anchor="middle" class="s">EPC financial facts</text>
+  <text x="494" y="148" text-anchor="middle" class="s">Mfg delivery facts</text>
+  <text x="494" y="172" text-anchor="middle" class="s">Direct Lake model</text>
+  <path d="M578 123 H606" class="ln" marker-end="url(#ar1i)"/>
+  <rect x="610" y="48" width="124" height="150" rx="10" class="box"/>
+  <text x="672" y="70" text-anchor="middle" class="n">GOVERN</text>
+  <text x="672" y="94" text-anchor="middle" class="h">DQ and RLS</text>
+  <text x="672" y="116" text-anchor="middle" class="s">Null checks</text>
+  <text x="672" y="132" text-anchor="middle" class="s">Referential integrity</text>
+  <text x="672" y="148" text-anchor="middle" class="s">Cost reconciliation</text>
+  <text x="672" y="172" text-anchor="middle" class="s">Finance vs Ops</text>
+</svg>

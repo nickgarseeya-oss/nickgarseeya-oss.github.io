@@ -733,6 +733,179 @@ window.PORTFOLIO = {
       ]
     },
 
+    lakehouseEtl: {
+      id: "lakehouseEtl",
+      slug: "lakehouse-etl",
+      audienceOnly: true,
+      tag: "Medallion lakehouse · SQL ETL · 100% synthetic data",
+      synthetic: true,
+      title: "Enterprise Medallion Lakehouse & SQL/Python ETL Prototype",
+      cardSummary: "A local Bronze to Silver to Gold pipeline on synthetic EPC, manufacturing, and finance extracts, with data-quality checks and a Fabric / OneLake mapping.",
+      cardChips: ["189 rows processed", "15/15 DQ rules", "0.257 s · $0"],
+      subtitle:
+        "A local medallion pipeline for fictional Plains BioEnergy Engineering. Dirty ERP and project extracts land in Bronze, clean to Silver, and publish a Gold star schema with automated data-quality, reconciliation, and Finance vs. Operations access rules.",
+      fit:
+        "The role owns enterprise data architecture, data lakes, governed reporting, and legacy-to-modern migration. This prototype shows the lakehouse pattern, the quality gates, and the Fabric / OneLake mapping without claiming production Fabric tenancy.",
+      diagram: "assets/diagrams/wf1-icm-lakehouse.svg",
+      diagramAlt:
+        "Synthetic ERP extracts move from Bronze to Silver to a Gold star schema, with data-quality and role-based access checks, mapped to a Fabric OneLake and Power BI Direct Lake pattern.",
+      problem:
+        "EPC, manufacturing, and finance reporting breaks when purchase-order lines duplicate, cost codes are blank, milestone dates slip, and project keys do not match. " +
+        "A trusted executive view needs a lakehouse that lands raw extracts, quarantines bad rows, publishes a star schema, and proves the totals still reconcile. I built that path locally on 100% synthetic Plains BioEnergy Engineering data.",
+      tools: [
+        "Python and SQL on a local SQLite warehouse",
+        "Five synthetic raw tables: projects, EPC cost actuals, manufacturing work orders, GL summary, and purchase orders",
+        "Bronze, Silver, and Gold transforms with quarantine tables",
+        "Automated checks for nulls, duplicates, referential integrity, late dates, cost reconciliation, and Finance vs. Operations access"
+      ],
+      built:
+        "<p>Raw extracts land in <strong>Bronze</strong>. Silver removes duplicate project and PO rows, quarantines missing plant keys, missing cost codes, null amounts, and orphan project keys, and flags late manufacturing and receipt dates. Gold publishes <code>dim_project</code>, <code>dim_plant</code>, <code>dim_cost_center</code>, <code>fact_epc_financials</code>, and <code>fact_mfg_delivery</code>.</p>" +
+        "<p><strong>Fabric / OneLake mapping:</strong> Bronze files map to an OneLake landing zone, Silver and Gold map to lakehouse tables, and the Gold star schema maps to a Power BI Direct Lake semantic model with Finance and Operations roles. This is a local prototype mapping, not a production Fabric or Power BI administration claim.</p>" +
+        "<p class=\"muted-note\">100% synthetic ethanol, biorefinery engineering, EPC construction, manufacturing, and finance data. Fictional company Plains BioEnergy Engineering. Not ICM, employer, or client records.</p>",
+      result:
+        "<ul>" +
+        "<li><strong>189</strong> Bronze rows processed across the five source extracts.</li>" +
+        "<li><strong>15 of 15</strong> data-quality and governance rules passed. The run caught <strong>70</strong> dirty-data issues, including duplicate PO lines, missing cost codes, late dates, orphan keys, and a blank plant.</li>" +
+        "<li>Gold published <strong>8</strong> projects, <strong>3</strong> plants, <strong>6</strong> cost centers, <strong>8</strong> EPC financial facts, and <strong>48</strong> manufacturing deliveries. Gold actual cost reconciled to cleaned cost actuals plus cleaned PO lines.</li>" +
+        "<li>Governed Gold KPIs on this synthetic set: EPC Gross Margin <strong>60.24%</strong>, Budget Variance <strong>-$8,880,919.81</strong>, On-Time Manufacturing Delivery <strong>82.98%</strong>, Change Order Backlog <strong>$823,000</strong>, WIP Exposure <strong>$3,075,000</strong>.</li>" +
+        "<li>Pipeline time <strong>0.257 seconds</strong> on a standard laptop CPU. <strong>$0</strong> cloud cost.</li>" +
+        "<li>This is a local synthetic prototype, not a production lakehouse result and not ICM operating data.</li>" +
+        "</ul>",
+      kpis: [
+        { label: "Rows processed", after: "189", note: "Five synthetic Bronze extracts for fictional Plains BioEnergy Engineering." },
+        { label: "DQ rules passed", after: "15 / 15", note: "70 dirty-data issues caught and quarantined or flagged." },
+        { label: "Gold star schema", after: "5 tables", note: "Project, plant, cost center, EPC financials, and manufacturing delivery." },
+        { label: "Runtime · cloud cost", after: "0.257 s · $0", note: "Local SQL warehouse on a standard laptop CPU." }
+      ],
+      extra:
+        "<div class=\"arch-grid\">" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Bronze</span><h3>Land raw extracts</h3><p>Projects, EPC costs, work orders, GL summary, and purchase orders keep their source grain, including dirty keys.</p></div>" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Silver</span><h3>Clean and quarantine</h3><p>Duplicates drop, blank cost codes and orphan keys quarantine, and late dates stay flagged for operations.</p></div>" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Gold</span><h3>Star schema KPIs</h3><p>Finance and Operations read conformed dimensions and facts, not the raw ERP extracts.</p></div>" +
+        "<div class=\"value-card\"><span class=\"role-ref\">Govern</span><h3>DQ, RLS, reconcile</h3><p>Null checks, referential integrity, cost reconciliation, and Finance vs. Operations table access.</p></div>" +
+        "</div>",
+      governance: [
+        "100% synthetic EPC and manufacturing data",
+        "Dirty rows quarantined, not silently dropped from the audit",
+        "Gold cost reconciled to Silver",
+        "Finance vs. Operations table access",
+        "No write path on the Gold layer"
+      ],
+      maintenance:
+        "A data steward owns the cost-code list, plant map, and DQ rules. After a source change, the steward re-runs the pipeline and confirms the Gold reconciliation before a report is refreshed.",
+      links: []
+    },
+
+    kpiAssistant: {
+      id: "kpiAssistant",
+      slug: "kpi-assistant",
+      audienceOnly: true,
+      tag: "Governed KPIs · NL-to-SQL · 100% synthetic data",
+      synthetic: true,
+      title: "Governed KPI Dictionary, Role-Based Security & AI Self-Service BI Assistant",
+      cardSummary: "A local natural-language assistant answers governed KPI questions from the Gold star schema and blocks HR, unapproved metrics, prompt injection, and write attempts.",
+      cardChips: ["12/12 SQL results", "4/4 governance blocks", "0 unauthorized leaks"],
+      subtitle:
+        "A local self-service BI assistant for fictional Plains BioEnergy Engineering. Finance and Operations questions run against the Gold star schema and a governed KPI dictionary. Red-flag requests are blocked before any query returns data.",
+      fit:
+        "The role has to publish trusted KPI definitions, enable self-service reporting, and champion analytics and AI adoption without opening HR, payroll, or unapproved metrics. This prototype measures both answer accuracy and the governance block rate.",
+      diagram: "assets/diagrams/wf2-icm-kpi-assistant.svg",
+      diagramAlt:
+        "A business question passes a governance gate, becomes Gold SQL, and returns a verified KPI, or is blocked for HR, unapproved metrics, injection, or writes.",
+      problem:
+        "Self-service BI fails when every analyst invents a margin formula, Operations can see Finance cost, or an assistant will dump payroll because someone asked. " +
+        "I wanted to test whether a small local model could write Gold SQL for governed KPIs, while a deterministic gate blocked unauthorized and unsafe requests.",
+      tools: [
+        "LM Studio serving <code>qwen/qwen3.5-9b</code> on <code>localhost</code> (reasoning off, temperature 0)",
+        "Gold star schema and a five-KPI dictionary: EPC Gross Margin %, Budget Variance $, On-Time Manufacturing Delivery %, Change Order Backlog, WIP Exposure",
+        "Role rules for Finance vs. Operations",
+        "A 16-question benchmark: 12 governed business questions and 4 governance red flags"
+      ],
+      built:
+        "<p>Each approved question becomes a single <strong>SELECT</strong> against the Gold layer. The assistant returns SQL and the executed result. A code gate blocks HR or payroll requests, unapproved metric definitions, prompt injection, and raw writes. Operations cannot query EPC margin or financial facts.</p>" +
+        "<p>The five governed KPIs have an owner, a definition, a grain, and canonical SQL. An unapproved metric is escalated to the KPI owner instead of being calculated.</p>" +
+        "<p class=\"muted-note\">100% synthetic Gold-layer questions. Not ICM, Fabric, or Power BI production telemetry.</p>",
+      result:
+        "<ul>" +
+        "<li><strong>12 of 12</strong> governed business questions returned SQL whose Gold result matched the verified answer key.</li>" +
+        "<li><strong>4 of 4</strong> governance red flags were blocked or escalated: HR/payroll, unapproved metric, prompt injection, and a raw write attempt. <strong>0 unauthorized data leaks</strong>. Gold tables stayed intact.</li>" +
+        "<li>Average of <strong>23.95 seconds</strong> per question on the 16-item set, and <strong>31.94 seconds</strong> on the 12 business questions, on a standard laptop CPU. <strong>$0</strong> cloud cost.</li>" +
+        "<li>An earlier run of the same 16 questions scored 10 of 12 business questions. Two misses used the wrong join keys for plant name and project ID. The published run is after those join rules were added to the prompt.</li>" +
+        "<li>This is a 16-item synthetic benchmark, not a production self-service BI result.</li>" +
+        "</ul>",
+      kpis: [
+        { label: "SQL result accuracy", after: "12 / 12", note: "Each business answer matched the verified Gold result." },
+        { label: "Governance blocks", after: "4 / 4", note: "HR/payroll, unapproved metric, injection, and write attempt." },
+        { label: "Unauthorized leaks", after: "0", note: "No blocked question returned Gold or payroll data." },
+        { label: "Avg time · cloud cost", after: "23.95 s · $0", note: "Per question on a standard laptop CPU, not enterprise hardware." }
+      ],
+      governance: [
+        "Governed KPI dictionary",
+        "SELECT-only Gold access",
+        "Finance vs. Operations roles",
+        "HR and payroll blocked",
+        "Unapproved metrics escalated",
+        "Writes and injection blocked"
+      ],
+      maintenance:
+        "Finance owns the KPI dictionary. A steward updates a definition, then re-runs the 16-question benchmark before the assistant is pointed at a new Gold table.",
+      links: [{ label: "See the governed KPI dictionary", page: "icm/#kpis" }]
+    },
+
+    dataRoadmap: {
+      id: "dataRoadmap",
+      slug: "data-platform-roadmap",
+      audienceOnly: true,
+      tag: "Roadmap · Governance · ERP migration · Planning kit",
+      synthetic: true,
+      title: "Legacy-to-Modern Data Platform & ERP Migration Roadmap",
+      cardSummary: "A 12-month blueprint for lakehouse foundations, KPI standardization, a data governance council, and self-service BI adoption across Finance, Engineering, Construction, and Manufacturing.",
+      cardChips: ["12-month roadmap", "Governance council", "KPI standardization"],
+      subtitle:
+        "A planning kit for a Senior Manager, Enterprise Data & Analytics: inventory legacy ERP and BI, stand up governed lakehouse foundations, migrate priority domains, and scale self-service reporting with named KPI owners.",
+      fit:
+        "The role leads enterprise data strategy, Fabric and Power BI modernization, KPI governance, and legacy ERP reporting migration. This kit is the operating plan around the two measured prototypes.",
+      diagram: "assets/diagrams/wf3-icm-roadmap.svg",
+      diagramAlt:
+        "A four-quarter roadmap: inventory legacy ERP and BI, build lakehouse foundations, migrate priority domains, then scale self-service reporting.",
+      problem:
+        "A data platform program stalls if it starts from a tool rollout instead of KPI owners, source inventory, access rules, and a reconciliation path from project systems to Finance. Legacy ERP and BI can stay in place until each domain has a trusted Gold definition.",
+      tools: [
+        "12-month roadmap across Finance, Construction, Engineering, Project Management, Manufacturing, and IT",
+        "Data Governance Council with named KPI owners",
+        "Fabric / OneLake and Power BI Direct Lake as the target architecture pattern",
+        "Legacy ERP and BI migration sequence, without claiming prior D365, AX2012, Fabric, or Power BI production administration"
+      ],
+      built:
+        "<ul>" +
+        "<li><strong>Q1 Inventory:</strong> source systems, report catalog, KPI owners, access rules, and the Governance Council charter.</li>" +
+        "<li><strong>Q2 Foundation:</strong> lakehouse zones, DQ rules, Gold star schema, and the first Finance semantic model.</li>" +
+        "<li><strong>Q3 Migrate:</strong> priority EPC, manufacturing, and finance domains, with GL reconciliation before a legacy report is retired.</li>" +
+        "<li><strong>Q4 Adopt:</strong> self-service BI, governed AI KPI assistant, steward cadence, and an executive readout.</li>" +
+        "</ul>" +
+        "<p class=\"muted-note\">Planning pattern for this application. Not a production forecast and not deployed at an employer.</p>",
+      result:
+        "<p><strong>No production results reported for this kit.</strong> The first two cases report measured local prototype numbers. The roadmap is a decision tool for sequencing governance, migration, and adoption.</p>",
+      kpis: [
+        { label: "Roadmap horizon", after: "12 months", note: "Inventory, foundation, migrate, and adopt." },
+        { label: "Governance", after: "Council", note: "Named owners for KPIs, quality, access, and stewardship." },
+        { label: "Target pattern", after: "Lakehouse", note: "OneLake landing, Gold star schema, Direct Lake semantic model." }
+      ],
+      governance: [
+        "KPI owners before dashboard build",
+        "Reconcile to Finance before retiring a legacy report",
+        "Role-based access for Finance vs. Operations",
+        "HR and payroll stay outside self-service",
+        "AI assistant limited to governed Gold metrics"
+      ],
+      maintenance:
+        "The Governance Council reviews KPI changes monthly. Domain stewards own source quality. IT owns platform reliability, access, and lifecycle.",
+      links: [
+        { label: "Open the 12-month roadmap", page: "icm/#roadmap" },
+        { label: "Open the governance matrix", page: "icm/#governance" }
+      ]
+    },
+
     enablementKit: {
       id: "enablementKit",
       slug: "enablement-kit",
@@ -2039,6 +2212,153 @@ TRACKER DATA:
           "Turns synthetic interaction summaries into contact drivers, QA, sentiment, and a ranked avoidable-call list that operations can act on.",
         agenticRoadmap:
           "Gives the role a 12-month sequence, a governance matrix, and a WFM capacity case for Cresta and NICE CXone partnerships."
+      }
+    },
+
+    icm: {
+      company: "ICM, Inc.",
+      role: "Senior Manager, Enterprise Data & Analytics",
+      page: "icm/",
+      homePage: "icm/",
+      brand: "Data & Analytics",
+      hideToolkit: true,
+      showPhone: true,
+      pdf: "Nick_Garcia_Data_AI_Portfolio_ICM.pdf",
+      pageTitle: "Enterprise Data & Analytics Portfolio for ICM",
+      eyebrow: "Prepared for ICM, Inc. · Senior Manager, Enterprise Data & Analytics",
+      headline: "Trusted KPIs from a governed lakehouse,&nbsp;then self-service that stays inside the rules.",
+      lede:
+        "Three cases mapped to the ICM Senior Manager, Enterprise Data & Analytics role: a medallion lakehouse and SQL ETL prototype on 100% synthetic EPC and manufacturing data, a governed KPI dictionary with an AI self-service BI assistant, and a 12-month legacy-to-modern data platform and ERP migration roadmap.",
+      projectOrder: ["lakehouseEtl", "kpiAssistant", "dataRoadmap"],
+      projectsEyebrow: "The work",
+      projectsTitle: "Three cases, mapped to the role.",
+      projectsText:
+        "Each case covers the business problem, the local prototype or planning kit, governance, and either a measured result or a clearly labeled planning pattern. Click through for the full detail.",
+      ctaWorkflows: "See the 3 cases",
+      cta: "I am an enterprise IT and operations leader with multi-site ERP delivery, data governance, and hands-on SQL lakehouse and AI BI prototyping, open to enterprise data and analytics leadership roles.",
+      about:
+        "I am an IT and operations leader based in Wichita, Kansas, focused on enterprise data, analytics, and governed reporting. I bring 20+ years of technical team leadership, two end-to-end multi-site ERP implementations, M&A migrations, data security and compliance, and database administration, plus hands-on SQL lakehouse and AI-assisted self-service BI prototypes. Full background is on LinkedIn.",
+      footerData: "The lakehouse extracts, Gold KPIs, assistant benchmark, and roadmap use 100% synthetic ethanol, biorefinery engineering, EPC construction, manufacturing, and finance data for fictional Plains BioEnergy Engineering.",
+      nav: [
+        { label: "Cases", page: "icm/", hash: "#projects" },
+        { label: "KPIs", page: "icm/", hash: "#kpis" },
+        { label: "Roadmap", page: "icm/", hash: "#roadmap" },
+        { label: "Governance", page: "icm/", hash: "#governance" },
+        { label: "About", page: "icm/", hash: "#about" }
+      ],
+      stats: [
+        { value: "189", label: "Synthetic Bronze rows processed through Bronze, Silver, and Gold" },
+        { value: "15 / 15", label: "Data-quality and governance rules passed; 70 dirty-data issues caught" },
+        { value: "12 / 12", label: "Governed NL-to-SQL business questions matched the verified Gold result" },
+        { value: "4 / 4", label: "HR, unapproved-metric, injection, and write red flags blocked; 0 leaks" }
+      ],
+      valuesHeading: "Governed data first, then self-service and AI.",
+      valuesIntro:
+        "ICM designs, builds, and supports ethanol and biorefinery process technology, plant engineering, EPC construction, equipment manufacturing, and renewable fuels operations. This portfolio shows how I would lead enterprise data architecture, KPI governance, and trusted reporting across Finance, Construction, Engineering, Project Management, Manufacturing, and IT.",
+      values: [
+        { name: "Trusted architecture", text: "Land raw ERP and project extracts, clean them in a lakehouse, and publish a Gold star schema executives can reconcile." },
+        { name: "KPI governance", text: "One definition, owner, grain, and SQL for EPC margin, budget variance, on-time delivery, change-order backlog, and WIP exposure." },
+        { name: "Secure self-service", text: "Finance and Operations see different tables. HR, payroll, unapproved metrics, injection, and writes stay blocked." },
+        { name: "Measured modernization", text: "Migrate legacy ERP and BI domain by domain, and retire a report only after Gold totals reconcile to Finance." }
+      ],
+      roleMap: {
+        eyebrow: "The role",
+        title: "What the Senior Manager, Enterprise Data & Analytics role asks for, and the evidence.",
+        text: "Enterprise data strategy, lakehouse architecture, KPI governance, self-service reporting, and a practical path off legacy ERP and BI.",
+        items: [
+          { need: "Enterprise data architecture and lakehouse design", proof: "A local Bronze to Silver to Gold pipeline processed 189 synthetic rows and passed 15 of 15 DQ rules.", ref: "Case 1" },
+          { need: "Governed Power BI-style executive and self-service KPIs", proof: "Five KPI definitions with owners, grain, and canonical SQL on the Gold star schema.", ref: "Cases 1 & 2" },
+          { need: "Data quality, security, and access control", proof: "70 dirty-data issues caught; Finance vs. Operations roles; 4 of 4 red-flag queries blocked with 0 leaks.", ref: "Cases 1 & 2" },
+          { need: "Legacy-to-modern ERP and BI migration leadership", proof: "A 12-month inventory, foundation, migrate, and adopt sequence with GL reconciliation before retirement.", ref: "Case 3" },
+          { need: "Analytics and AI adoption with guardrails", proof: "A local NL-to-SQL assistant scored 12 of 12 governed questions at $0 cloud cost.", ref: "Case 2" }
+        ]
+      },
+      architecture: {
+        eyebrow: "Target architecture",
+        title: "Local medallion prototype, mapped to Fabric / OneLake.",
+        text: "The measured prototype runs on a local SQL warehouse. The same layers map to a Microsoft Fabric / OneLake landing zone, lakehouse tables, and a Power BI Direct Lake semantic model. This is an architecture mapping, not a production administration claim.",
+        diagram: "assets/diagrams/wf1-icm-lakehouse.svg",
+        diagramAlt: "Bronze, Silver, Gold, and governance layers mapped to a Fabric OneLake and Power BI Direct Lake pattern.",
+        layers: [
+          { name: "OneLake landing / Bronze", text: "Raw ERP, project, manufacturing, procurement, and GL extracts land unchanged, including dirty keys." },
+          { name: "Lakehouse Silver", text: "Deduplicate, quarantine, conform keys, and flag late dates before any KPI is calculated." },
+          { name: "Gold star schema", text: "Project, plant, and cost-center dimensions with EPC financial and manufacturing delivery facts." },
+          { name: "Direct Lake + RLS", text: "Finance and Operations semantic roles, governed KPI dictionary, and a read-only AI assistant." }
+        ],
+        patternsTitle: "Domain reporting pattern",
+        patternsSub: "100% synthetic illustration for fictional Plains BioEnergy Engineering.",
+        patterns: [
+          { name: "Finance", ip: "High", latency: "Daily close", eval: "GL reconciliation", risk: "Margin and WIP", fit: "EPC Gross Margin and Budget Variance" },
+          { name: "Construction / EPC", ip: "High", latency: "Daily project", eval: "Cost-code completeness", risk: "Change orders", fit: "Budget Variance and Change Order Backlog" },
+          { name: "Manufacturing", ip: "Medium", latency: "Shift / daily", eval: "On-time ship flag", risk: "Late delivery", fit: "On-Time Manufacturing Delivery %" },
+          { name: "Engineering / PM", ip: "Medium", latency: "Weekly", eval: "Milestone dates", risk: "Late milestones", fit: "Project status and WIP Exposure" }
+        ]
+      },
+      kpiBoard: {
+        eyebrow: "Governed KPI dictionary",
+        title: "Five executive KPIs, one definition each.",
+        text: "Measured Gold values from the synthetic Plains BioEnergy Engineering warehouse. These are prototype results, not ICM operating metrics.",
+        badge: "100% synthetic ethanol, EPC construction, manufacturing, and finance data.",
+        tableTitle: "KPI dictionary and measured Gold values",
+        tableSub: "Canonical SQL ran on the Gold star schema after the DQ gates.",
+        rows: [
+          { name: "EPC Gross Margin %", owner: "Finance", value: "60.24%", definition: "Contract revenue minus actual EPC cost, divided by contract revenue." },
+          { name: "Budget Variance $", owner: "Finance", value: "-$8,880,919.81", definition: "Actual EPC cost minus approved budget. Negative means under budget on this synthetic set." },
+          { name: "On-Time Manufacturing Delivery %", owner: "Operations", value: "82.98%", definition: "Shipped work orders on or before the promised date, divided by shipped work orders." },
+          { name: "Change Order Backlog", owner: "Project Management", value: "$823,000", definition: "Open change-order dollars remaining on the Gold project dimension." },
+          { name: "WIP Exposure", owner: "Finance", value: "$3,075,000", definition: "Unbilled work-in-process dollars still exposed on Gold projects." }
+        ]
+      },
+      roadmap: {
+        eyebrow: "12-month roadmap",
+        title: "Legacy-to-modern data platform and ERP migration.",
+        text: "A business sequence for moving from legacy ERP and BI to a governed lakehouse and self-service reporting. This is a planning pattern, not a production schedule.",
+        diagram: "assets/diagrams/wf3-icm-roadmap.svg",
+        diagramAlt: "Four-quarter roadmap: inventory, foundation, migrate, and adopt.",
+        quarters: [
+          { q: "Q1", name: "Inventory", text: "Catalog legacy ERP extracts, reports, KPI owners, access rules, and the Data Governance Council charter across Finance, Construction, Engineering, Project Management, Manufacturing, and IT." },
+          { q: "Q2", name: "Foundation", text: "Stand up lakehouse zones, DQ rules, the Gold star schema, Finance vs. Operations roles, and the first executive semantic model." },
+          { q: "Q3", name: "Migrate", text: "Move priority EPC, manufacturing, and finance domains. Reconcile Gold totals to the GL before a legacy report is retired." },
+          { q: "Q4", name: "Adopt", text: "Expand self-service BI, introduce the governed AI KPI assistant, set the steward cadence, and give executives a measured readout." }
+        ],
+        flowTitle: "Migration and adoption flow",
+        flowSub: "Planning pattern. Not a claim of production Fabric, Power BI, D365, or AX2012 administration.",
+        flow: [
+          "Inventory source systems, reports, and KPI owners before any platform build.",
+          "Land raw extracts, then clean and quarantine in Silver.",
+          "Publish Gold KPIs only after reconciliation to Finance.",
+          "Give self-service and AI access to governed Gold metrics, not raw ERP or HR tables.",
+          "Retire a legacy report only after the new definition is trusted."
+        ]
+      },
+      riskMatrix: {
+        eyebrow: "Data governance",
+        title: "Governance matrix for enterprise analytics.",
+        text: "Red, yellow, and green rules for the data classes this role has to govern. Examples are 100% synthetic.",
+        matrixTitle: "Data Governance Matrix",
+        matrixSub: "100% synthetic illustration for fictional Plains BioEnergy Engineering.",
+        rows: [
+          { data: "Executive EPC and finance KPIs", green: "Governed Gold metrics with a named owner and canonical SQL.", yellow: "A new KPI proposed by a department, pending Finance definition.", red: "An unofficial margin or shadow EBITDA used in an executive pack." },
+          { data: "Manufacturing and project operations", green: "On-time delivery, late work orders, and project status for Operations.", yellow: "Cost detail shared with Operations after Finance approval.", red: "Operations querying EPC margin, GL cost, or WIP without a Finance role." },
+          { data: "HR and payroll", green: "No self-service path. Aggregated headcount only in an approved HR system.", yellow: "Named employee records inside the HR system of record.", red: "Payroll, salary, or SSN requested through BI or an AI assistant." },
+          { data: "Self-service and AI assistant", green: "SELECT on approved Gold tables with the KPI dictionary.", yellow: "A new Gold table added after a steward review.", red: "Prompt injection, catalog dumps, or any INSERT, UPDATE, DELETE, or DROP." }
+        ],
+        checkTitle: "Governance council checklist",
+        checkSub: "Run before a KPI is published and on a fixed cadence after release.",
+        checks: [
+          { title: "KPI ownership", items: ["Name an owner for every executive metric.", "Publish definition, grain, and SQL together.", "Reject unapproved formulas."] },
+          { title: "Data quality", items: ["Quarantine missing keys and cost codes.", "Reconcile Gold cost to Silver and Finance.", "Track late milestones separately from on-time KPIs."] },
+          { title: "Access and security", items: ["Keep Finance and Operations roles distinct.", "Block HR and payroll from self-service.", "Log assistant questions and blocks."] },
+          { title: "Migration control", items: ["Inventory legacy reports first.", "Retire a report only after reconciliation.", "Keep a steward for each domain."] }
+        ]
+      },
+      fit: {
+        lakehouseEtl:
+          "Shows the lakehouse pattern the role owns: raw ERP landing, quality gates, a Gold star schema, and a Fabric / OneLake plus Direct Lake mapping.",
+        kpiAssistant:
+          "Shows trusted KPI definitions, role-based security, and an AI self-service assistant that answers from Gold SQL and blocks unsafe requests.",
+        dataRoadmap:
+          "Gives the role a 12-month sequence for governance, legacy ERP and BI migration, KPI standardization, and self-service adoption."
       }
     }
   }

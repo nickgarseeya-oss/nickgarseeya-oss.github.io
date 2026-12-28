@@ -176,7 +176,7 @@
     const p = P.person;
     const cta = (AUD && AUD.cta) || "I'm open to AI Enablement, AI Operations, and IT leadership roles (remote or relocation).";
     return `<section class="block cta-block"><div class="container cta-inner">
-      <div><h2>${heading || "Let's talk about AI enablement on your team."}</h2>
+      <div><h2>${heading || (AUD ? "Let's talk about the " + esc(AUD.role) + " role." : "Let's talk about AI enablement on your team.")}</h2>
       <p>${esc(cta)}</p></div>
       <div class="cta-row">
         <a class="btn primary" href="mailto:${esc(p.email)}">Email me</a>
@@ -664,6 +664,7 @@
       a.principles && ((alt) => principlesBlock(a.principles, alt)),
       a.architecture && ((alt) => architectureBlock(a.architecture, alt)),
       a.driverBoard && ((alt) => driverBoardBlock(a.driverBoard, alt)),
+      a.kpiBoard && ((alt) => kpiBoardBlock(a.kpiBoard, alt)),
       a.roadmap && ((alt) => roadmapBlock(a.roadmap, alt)),
       a.riskMatrix && ((alt) => riskMatrixBlock(a.riskMatrix, alt)),
       a.archScorer && ((alt) => archScorerBlock(a.archScorer, alt)),
@@ -718,6 +719,20 @@ ${a.about ? `      <section class="block" id="about"><div class="container about
           <div class="calc-table-wrap"><table class="arch-table">
             <thead><tr><th scope="col">Rank</th><th scope="col">Avoidable driver</th><th scope="col">Synthetic contacts</th><th scope="col">Avoidable flags</th><th scope="col">Avg QA</th><th scope="col">Proactive fix</th></tr></thead>
             <tbody>${m.rows.map((x, i) => `<tr><th scope="row">${i + 1}</th><td>${esc(x.driver)}</td><td>${esc(x.contacts)}</td><td>${esc(x.avoidable)}</td><td>${esc(x.avgQa)}</td><td>${esc(x.fix)}</td></tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+      </div></section>`;
+  }
+
+  function kpiBoardBlock(m, alt) {
+    return `<section class="block${alt}" id="kpis"><div class="container">
+        ${sectionHead(m.eyebrow, m.title, esc(m.text))}
+        <span class="badge-synthetic">${esc(m.badge)}</span>
+        <div class="panel">
+          <div class="panel-head"><h3>${esc(m.tableTitle)}</h3><span class="panel-sub">${esc(m.tableSub)}</span></div>
+          <div class="calc-table-wrap"><table class="arch-table">
+            <thead><tr><th scope="col">KPI</th><th scope="col">Owner</th><th scope="col">Measured Gold value</th><th scope="col">Definition</th></tr></thead>
+            <tbody>${m.rows.map((x) => `<tr><th scope="row">${esc(x.name)}</th><td>${esc(x.owner)}</td><td>${esc(x.value)}</td><td>${esc(x.definition)}</td></tr>`).join("")}</tbody>
           </table></div>
         </div>
       </div></section>`;

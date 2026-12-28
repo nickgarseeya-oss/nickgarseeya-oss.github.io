@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t2i d2i">
+  <title id="t2i">Governed KPI dictionary and natural-language-to-SQL assistant</title>
+  <desc id="d2i">A business question is checked against governance rules, translated to Gold SQL, executed on the star schema, and returned with the governed KPI definition. HR, unapproved metrics, injection, and writes are blocked.</desc>
+  <defs>
+    <marker id="ar2i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B82"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 11.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.05em}
+    .ln{stroke:#5B6B82;stroke-width:1.6;fill:none}
+    .n{font:700 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0E7C86}
+  </style>
+  <text x="14" y="20" class="lbl">100% SYNTHETIC GOLD LAYER · GOVERNED SELF-SERVICE BI</text>
+  <rect x="10" y="30" width="740" height="188" rx="12" fill="#F4F6F9" stroke="#0E7C86" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="22" y="48" width="164" height="150" rx="10" class="box"/>
+  <text x="104" y="70" text-anchor="middle" class="n">STEP 1</text>
+  <text x="104" y="94" text-anchor="middle" class="h">Business question</text>
+  <text x="104" y="116" text-anchor="middle" class="s">Finance or Operations</text>
+  <text x="104" y="132" text-anchor="middle" class="s">Governed KPI names</text>
+  <text x="104" y="156" text-anchor="middle" class="s">Role attached</text>
+  <path d="M190 123 H218" class="ln" marker-end="url(#ar2i)"/>
+  <rect x="222" y="48" width="164" height="150" rx="10" class="box"/>
+  <text x="304" y="70" text-anchor="middle" class="n">STEP 2</text>
+  <text x="304" y="94" text-anchor="middle" class="h">Governance gate</text>
+  <text x="304" y="116" text-anchor="middle" class="s">HR / payroll block</text>
+  <text x="304" y="132" text-anchor="middle" class="s">Unapproved metrics</text>
+  <text x="304" y="148" text-anchor="middle" class="s">Injection and writes</text>
+  <text x="304" y="172" text-anchor="middle" class="s">Role-based tables</text>
+  <path d="M390 123 H418" class="ln" marker-end="url(#ar2i)"/>
+  <rect x="422" y="48" width="164" height="150" rx="10" class="box"/>
+  <text x="504" y="70" text-anchor="middle" class="n">STEP 3</text>
+  <text x="504" y="94" text-anchor="middle" class="h">NL to Gold SQL</text>
+  <text x="504" y="116" text-anchor="middle" class="s">Star-schema joins</text>
+  <text x="504" y="132" text-anchor="middle" class="s">KPI dictionary</text>
+  <text x="504" y="156" text-anchor="middle" class="s">SELECT only</text>
+  <path d="M590 123 H618" class="ln" marker-end="url(#ar2i)"/>
+  <rect x="622" y="48" width="112" height="150" rx="10" class="box"/>
+  <text x="678" y="70" text-anchor="middle" class="n">STEP 4</text>
+  <text x="678" y="94" text-anchor="middle" class="h">Verified</text>
+  <text x="678" y="116" text-anchor="middle" class="s">Execute SQL</text>
+  <text x="678" y="132" text-anchor="middle" class="s">Match Gold</text>
+  <text x="678" y="156" text-anchor="middle" class="s">Or escalate</text>
+</svg>

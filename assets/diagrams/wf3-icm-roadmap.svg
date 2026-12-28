@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" role="img" aria-labelledby="t3i d3i">
+  <title id="t3i">Twelve-month legacy-to-modern data platform and ERP migration roadmap</title>
+  <desc id="d3i">Four quarters: inventory legacy ERP and BI, stand up governed lakehouse foundations, migrate priority domains, then scale self-service reporting and KPI governance.</desc>
+  <style>
+    .box{fill:#fff;stroke:#0B1F3A;stroke-width:1.4}
+    .h{font:600 12px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0B1F3A}
+    .s{font:400 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#44546A}
+    .n{font:700 11px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0E7C86}
+    .lbl{font:700 10.5px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8A5A00;letter-spacing:.05em}
+  </style>
+  <text x="14" y="20" class="lbl">PLANNING PATTERN · 12-MONTH BLUEPRINT · NOT A PRODUCTION FORECAST</text>
+  <rect x="18" y="40" width="170" height="160" rx="10" class="box"/>
+  <text x="103" y="64" text-anchor="middle" class="n">Q1</text>
+  <text x="103" y="86" text-anchor="middle" class="h">Inventory</text>
+  <text x="103" y="112" text-anchor="middle" class="s">Legacy ERP and BI</text>
+  <text x="103" y="128" text-anchor="middle" class="s">KPI owners</text>
+  <text x="103" y="144" text-anchor="middle" class="s">Access and RLS</text>
+  <text x="103" y="160" text-anchor="middle" class="s">Governance council</text>
+  <text x="103" y="176" text-anchor="middle" class="s">Domain map</text>
+  <rect x="204" y="40" width="170" height="160" rx="10" class="box"/>
+  <text x="289" y="64" text-anchor="middle" class="n">Q2</text>
+  <text x="289" y="86" text-anchor="middle" class="h">Foundation</text>
+  <text x="289" y="112" text-anchor="middle" class="s">Lakehouse zones</text>
+  <text x="289" y="128" text-anchor="middle" class="s">DQ rules</text>
+  <text x="289" y="144" text-anchor="middle" class="s">Gold star schema</text>
+  <text x="289" y="160" text-anchor="middle" class="s">Finance semantic</text>
+  <text x="289" y="176" text-anchor="middle" class="s">model</text>
+  <rect x="390" y="40" width="170" height="160" rx="10" class="box"/>
+  <text x="475" y="64" text-anchor="middle" class="n">Q3</text>
+  <text x="475" y="86" text-anchor="middle" class="h">Migrate</text>
+  <text x="475" y="112" text-anchor="middle" class="s">Priority domains</text>
+  <text x="475" y="128" text-anchor="middle" class="s">EPC and plant KPIs</text>
+  <text x="475" y="144" text-anchor="middle" class="s">Reconcile to GL</text>
+  <text x="475" y="160" text-anchor="middle" class="s">Retire duplicate</text>
+  <text x="475" y="176" text-anchor="middle" class="s">reports</text>
+  <rect x="576" y="40" width="166" height="160" rx="10" class="box"/>
+  <text x="659" y="64" text-anchor="middle" class="n">Q4</text>
+  <text x="659" y="86" text-anchor="middle" class="h">Adopt</text>
+  <text x="659" y="112" text-anchor="middle" class="s">Self-service BI</text>
+  <text x="659" y="128" text-anchor="middle" class="s">AI KPI assistant</text>
+  <text x="659" y="144" text-anchor="middle" class="s">Steward cadence</text>
+  <text x="659" y="160" text-anchor="middle" class="s">Executive readout</text>
+  <text x="659" y="176" text-anchor="middle" class="s">Next domain</text>
+</svg>
