@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supplier invoice exceptions: a working demo | Nickolas J. Garcia</title>
+  <meta name="description" content="A working demo that explains supplier invoice mismatches and drafts the follow-up for an accountant to approve. Synthetic data.">
+  <meta name="author" content="Nickolas J. Garcia">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fbfaf7'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='32' fill='%2396552f' text-anchor='middle'%3ENG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="briefing.css">
+</head>
+<body>
+<main class="wrap">
+  <p class="byline"><strong>Nickolas J. Garcia</strong><br>Prepared for Legence, Corporate AI Transformation Lead</p>
+
+  <h1>Accounts payable staff lose time chasing supplier invoices that don’t match the purchase order or what arrived on site.</h1>
+  <p class="lede">This working demo finds the mismatch, explains it using the PO and receipt lines, and drafts the note to the supplier. An accountant decides what happens next.</p>
+
+  <div class="demo" id="demo">
+    <div class="demo-top"><span><b>AP exception queue</b>, Prairie Mechanical Services</span><span>Fictional company, synthetic data</span></div>
+    <div class="demo-body">
+      <nav class="queue" aria-label="Recorded invoices">
+        <div class="queue-list" id="queue-list"></div>
+        <label class="queue-pick">Choose a recorded invoice<select id="queue-select"></select></label>
+      </nav>
+      <div class="case" id="case" aria-live="polite"><noscript>The recorded examples need JavaScript. The chiller invoice below is shown in full without it.</noscript></div>
+    </div>
+  </div>
+  <p class="small under-demo">These are recorded results from a real run. On 12 test invoices, it identified all 8 exceptions and routed every invoice as expected, taking 51 seconds on average to explain an exception on a laptop. An automatic check withheld 1 of the 7 AI drafts because it misquoted an invoice number. I wrote the test invoices for this demo, so the result shows that the design works. It is not an accuracy rate for real invoices.</p>
+
+  <section>
+    <h2>One invoice, start to finish</h2>
+    <p class="text">A chiller for job 26-114 arrives on site. A few days later the supplier’s invoice comes in above the PO price.</p>
+    <div class="walk">
+      <div>
+        <div class="invoice" role="img" aria-label="Sample invoice CW-55120 from Cottonwood Chiller Works. The chiller is billed at $193,850.00 against a PO price of $186,400.00.">
+          <div class="invoice-head"><div><div class="name">Cottonwood Chiller Works</div>Bill to: Prairie Mechanical Services</div><div class="kind"><div class="name">Invoice</div>CW-55120</div></div>
+          <dl><dt>Date</dt><dd>Dec 7, 2026</dd><dt>PO</dt><dd>PO-7702</dd><dt>Job number</dt><dd>26-114</dd><dt>Cost code</dt><dd>23-64-00</dd></dl>
+          <table>
+            <tr><th>Item</th><th>Qty</th><th>Amount</th></tr>
+            <tr><td>200-ton air-cooled chiller</td><td>1</td><td class="mark">$193,850.00</td></tr>
+            <tr><td>Vibration isolator set</td><td>1</td><td>$2,150.00</td></tr>
+            <tr class="total"><td>Total due</td><td></td><td>$196,000.00</td></tr>
+          </table>
+          <div class="po-slip">PO-7702 line 1: 200-ton air-cooled chiller, 1 at $186,400.00. <b>Billed $7,450.00 over.</b></div>
+        </div>
+        <p class="sample">Synthetic invoice. The shaded line is the matching purchase order line.</p>
+      </div>
+      <div class="steps">
+        <div><h3>What the AI did</h3><p>Ordinary code ran the three-way match first. It found the $7,450.00 difference, confirmed on receipt RCV-3290 that the chiller had arrived, and found no approved change order. The AI then explained that in plain language, cited both lines and drafted a note asking for a corrected invoice or the change order.</p></div>
+        <div><h3>Where the accountant steps in</h3><p>The accountant opens the draft with the PO and receipt lines beside it. They might check with the project manager for a change order that hasn’t been entered yet. Then they edit the note, send it themselves or discard it.</p></div>
+        <div><h3>What the AP manager sees</h3><p>One line in the queue: the supplier, the reason it stopped and who it is waiting on. The manager can see why a large invoice is on hold without asking around.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What I deliberately did not automate</h2>
+    <dl class="plain">
+      <div><dt>Approving payment</dt><dd>Paying an invoice commits company money, and one person has to be accountable for that. The workflow has no approve or pay function, even for a perfect match.</dd></div>
+      <div><dt>Changing bank details</dt><dd>A request to change a supplier’s account is a common form of payment fraud. A fixed rule sends it to the AP manager, who calls the number already on file. The AI never sees the request, so a persuasive message can’t sway it.</dd></div>
+      <div><dt>Sending anything to a supplier</dt><dd>A wrong or badly worded note can hurt a relationship the job depends on. Every draft waits for an accountant. If a draft cites the wrong record or an amount that isn’t in the file, the code withholds it.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>How this could run in your approved tools</h2>
+    <p class="text">This is a proposed approach. The demo runs on a laptop with a local model, and I have not built it in the tools below.</p>
+    <ol class="flow">
+      <li><h3>Invoice arrives</h3>The AP mailbox saves it to SharePoint. PO and receipt lines come from a read-only ERP export.</li>
+      <li><h3>Code checks it</h3>The matching rules are small scripts, written and tested with Claude Code and reviewed by IT.</li>
+      <li><h3>AI explains it</h3>A company-approved model writes the explanation and draft, then saves both to the exception list.</li>
+      <li><h3>Accountant decides</h3>They review in Microsoft 365, use Copilot to ask questions or adjust the wording, and send from Outlook.</li>
+    </ol>
+    <p class="text">Approval and payment stay in the ERP, under the controls already there. Data access and model choice would follow the governance leadership has set, and I would raise any gaps before the pilot starts.</p>
+  </section>
+
+  <section>
+    <h2>A small pilot with one AP team</h2>
+    <dl class="plain">
+      <div><dt>Take a baseline</dt><dd>Before anything changes, record cycle time (invoice received to ready for approval) and rework (how often an invoice is reopened or sent back).</dd></div>
+      <div><dt>Train on real work</dt><dd>Run one hands-on session using the team’s own recent exceptions. Each person reviews, corrects and rejects a few drafts.</dd></div>
+      <div><dt>Keep help close</dt><dd>Give everyone a one-page job aid: what the tool checks, what it can’t do and when to stop and call someone. Hold weekly office hours to fix what gets in the way.</dd></div>
+      <div><dt>Compare and decide</dt><dd>Measure cycle time and rework again on the same kinds of invoices. Look at how many drafts were used, edited or rejected, then expand, adjust or stop.</dd></div>
+    </dl>
+    <p class="text" style="margin-top:22px">The pattern carries over: code checks the facts, AI explains the gap and a person decides. HR could use it for incomplete new-hire documents, and procurement for quotes that don’t match the request.</p>
+  </section>
+
+  <footer>
+    <p>I’m Nick Garcia, an IT leader in Wichita, Kansas. I have led two multi-site ERP implementations, and I now build practical AI workflows and help business users put them to work.</p>
+    <p><a href="mailto:nickolasj.garcia@gmail.com">nickolasj.garcia@gmail.com</a><br><a href="https://www.linkedin.com/in/nickbutonline">linkedin.com/in/nickbutonline</a><br><a href="Nick_Garcia_AI_Portfolio_Legence.pdf">Two-page PDF of this briefing</a></p>
+    <p class="small">This is an independent demo and is not affiliated with or endorsed by Legence. Prairie Mechanical Services, its suppliers, jobs and invoices are fictional. No employer, client or proprietary data was used.</p>
+  </footer>
+</main>
+<script src="examples.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
