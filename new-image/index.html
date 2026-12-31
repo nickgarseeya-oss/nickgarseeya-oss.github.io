@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roofing lead follow-up: a working demo | Nickolas J. Garcia</title>
+  <meta name="description" content="A working demo that ranks roofing leads after a storm and drafts follow-up texts for staff to approve. Synthetic data.">
+  <meta name="author" content="Nickolas J. Garcia">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Roofing lead follow-up: a working demo">
+  <meta property="og:description" content="Leads and estimates go cold when the phones get busy after a storm. This demo ranks the callback list and drafts a text for staff to approve.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nickgarseeya-oss.github.io/new-image/">
+  <meta property="og:image" content="https://nickgarseeya-oss.github.io/new-image/og-image.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7f6f2'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='32' fill='%233d5666' text-anchor='middle'%3ENG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="briefing.css">
+</head>
+<body>
+<main class="wrap">
+  <p class="byline"><strong>Nickolas J. Garcia</strong><br>Prepared for New Image Roofing &amp; Construction</p>
+
+  <h1>Leads and estimates go cold when the phones get busy after a storm.</h1>
+  <p class="lede">This working demo sorts the morning callback list, holds anything about price, coverage, or a complaint for a person, and drafts a short text for staff to approve. Nothing is sent from the list.</p>
+
+  <div class="demo" id="demo">
+    <div class="demo-top"><span><b>Today’s callback list</b>, Prairie Ridge Roofing</span><span>Fictional company, synthetic data · as of June 16, 2026</span></div>
+    <div class="demo-body">
+      <nav class="queue" aria-label="Recorded leads">
+        <div class="queue-list" id="queue-list"></div>
+        <label class="queue-pick">Choose a recorded lead<select id="queue-select"></select></label>
+      </nav>
+      <div class="case" id="case" aria-live="polite"><noscript>The recorded examples need JavaScript.</noscript></div>
+    </div>
+  </div>
+  <p class="small under-demo">These are recorded results from a real run. On 16 test leads, the code found the duplicate, placed every lead in or out of the service area, and routed all 16 as expected. Three leads went straight to a person. The model wrote 11 drafts. An automatic check withheld 1 of those drafts because it offered “this morning” when the lead only said she could do mornings. Average time with the model was 33.6 seconds on a laptop. I wrote the test leads for this demo, so the result shows that the design works. It is not an accuracy rate for real customers.</p>
+
+  <section>
+    <h2>One lead, start to finish</h2>
+    <p class="text">James Ortega in El Dorado called on June 15. Hail hit the back slope, and the adjuster is coming June 18. He wants a roofer to look at it first.</p>
+    <div class="walk">
+      <div>
+        <div class="leadcard">
+          <div class="leadcard-head"><div><div class="name">James Ortega</div>Homeowner · El Dorado</div><div class="kind"><div class="name">Call note</div>June 15, 2026</div></div>
+          <dl>
+            <dt>Address</dt><dd>1408 S Washington St</dd>
+            <dt>Adjuster</dt><dd>June 18, 2026</dd>
+            <dt>Last contact</dt><dd>1 day ago</dd>
+            <dt>Ask</dt><dd>Inspection before the adjuster visit</dd>
+          </dl>
+          <div class="slip">Code ranked this lead high because a storm claim has an adjuster date on file. The note does not ask about a claim amount or coverage, so a draft is allowed.</div>
+        </div>
+        <p class="sample">Synthetic lead. Prairie Ridge Roofing is a fictional contractor.</p>
+      </div>
+      <div class="steps">
+        <div><h3>What the AI did</h3><p>Ordinary code checked the service area, counted the days since the call, and raised the priority because the adjuster date is two days out. The model then wrote a one-line summary and drafted a text: “James, Prairie Ridge Roofing can inspect the hail damage on your back slope at 1408 S Washington St before your adjuster visits on June 18.”</p></div>
+        <div><h3>Where a person stepped in</h3><p>The draft waits. An office person reads it against the call note, edits the wording if needed, and sends it themselves or discards it. The demo has no send button.</p></div>
+        <div><h3>What the owner sees in the morning</h3><p>James is on the callback list with the adjuster date, the address, and a draft ready for review. The owner can see why he is ahead of a routine inspection request without listening to every voicemail again.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What I deliberately did not automate</h2>
+    <dl class="plain">
+      <div><dt>Insurance and coverage</dt><dd>A question about a claim amount or whether insurance will cover a full roof stays with a person. The model never sees that lead, so a draft cannot wander into coverage advice.</dd></div>
+      <div><dt>Prices</dt><dd>A “how much for a roof?” message is a sales conversation. The list flags it for a callback. No price is drafted or sent.</dd></div>
+      <div><dt>Complaints</dt><dd>An angry customer needs a manager, not a cheerful follow-up text. The complaint goes to a person with no AI draft.</dd></div>
+      <div><dt>Sending anything</dt><dd>A wrong name, address, or date can lose a job. Every draft waits for staff. If a draft misstates a fact on the lead record, the code withholds it.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>How this could sit next to the work you already do</h2>
+    <p class="text">This is a proposed approach. The demo runs on a laptop. I have not connected it to a phone system or a CRM.</p>
+    <ol class="flow">
+      <li><h3>Lead arrives</h3>A web form, voicemail, or call note lands in the inbox or spreadsheet the office already uses.</li>
+      <li><h3>Code checks it</h3>Duplicates, service area, days since last contact, and priority are ordinary rules. Adjuster dates and aging estimates rise to the top.</li>
+      <li><h3>AI drafts</h3>For routine follow-up, the model writes a one-line summary and a short text. Price, coverage, and complaints skip this step.</li>
+      <li><h3>Staff decide</h3>Someone on the desk reviews the draft, makes the call, and sends or discards the text.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>A fixed-price pilot, two to four weeks</h2>
+    <dl class="plain">
+      <div><dt>Keep the current tools</dt><dd>The pilot runs alongside the CRM or spreadsheet already in use. Nothing is ripped out on day one.</dd></div>
+      <div><dt>Take a baseline</dt><dd>Before anything changes, record how long a new lead waits for a first callback, and how many estimates sit unanswered after a week.</dd></div>
+      <div><dt>Train on real mornings</dt><dd>One hands-on session with the people who answer the phones. They review, correct, and reject a few drafts from recent leads.</dd></div>
+      <div><dt>Compare and decide</dt><dd>Measure the same waits again. Look at how many drafts were used, edited, or rejected, then keep it, change it, or stop. No price is stated here.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <p>I’m Nick Garcia, an IT leader in Wichita, Kansas. I build practical workflows that take the repetitive sorting off a busy desk and leave the customer conversation with a person.</p>
+    <p>Nick Garcia<br><a href="mailto:nickolasj.garcia@gmail.com">nickolasj.garcia@gmail.com</a><br><a href="https://www.linkedin.com/in/nickbutonline">linkedin.com/in/nickbutonline</a></p>
+    <p class="small">This is an independent demo and is not affiliated with or endorsed by New Image Roofing &amp; Construction. Prairie Ridge Roofing and every lead on this page are fictional. No employer, client, or customer data was used.</p>
+  </footer>
+</main>
+<script src="examples.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
